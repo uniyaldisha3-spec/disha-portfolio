@@ -1,0 +1,26 @@
+{
+  "name": "disha-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.6.0"
+  }
+}

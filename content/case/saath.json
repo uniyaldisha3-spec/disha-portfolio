@@ -1,0 +1,1999 @@
+[
+ {
+  "id": "1:4803",
+  "name": "02 · Summary",
+  "kids": [
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "row",
+      "kids": [
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "eyebrow",
+          "t": "The problem",
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Ageing parents in India manage money alone while their NRI children live abroad. Deadlines slip and scams land in the gap between calls.",
+          "m": false,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "eyebrow",
+          "t": "What I designed",
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "One system, three views. A calm app for the parent; updates reach the child and a Saath money guide only with the parent’s say.",
+          "m": false,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "eyebrow",
+          "t": "Key decisions",
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "One loud thing per screen · sharing per item · a pause before money moves · a receipt, not an alarm · a risk-ranked guide console",
+          "m": false,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "eyebrow",
+          "t": "Outcome",
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "An 11-screen prototype across three apps, a consent and escalation model, and a measurement plan, ready to test with five families.",
+          "m": false,
+          "sm": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4817",
+  "name": "03 · Between the Sunday calls",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Between the Sunday calls."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Every Sunday, Riya calls her father in Lucknow from Toronto. He says everything is fine. Meanwhile an FD matures and rolls over at a lower rate, the health insurance renewal sits in an unopened email, and the pension office is waiting for his yearly life certificate.",
+      "m": true
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "p",
+        "t": "He doesn’t mention any of it. He doesn’t want to worry her, and he doesn’t want to feel he can’t manage his own money. She finds out weeks later from a forwarded bank SMS, or worse, after a call from someone pretending to be the police.",
+        "m": true
+       },
+       {
+        "r": "p",
+        "t": "The real gap wasn’t access, it was the conversation: getting the right small update to the right person, with the parent still in charge, before a deadline or a scammer gets there first.",
+        "m": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4825",
+  "name": "04 · The friction",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "The friction we couldn’t ignore."
+   },
+   {
+    "r": "p",
+    "t": "Goal: keep the family in the loop early, without taking control away from the parent.",
+    "m": true
+   },
+   {
+    "r": "title",
+    "t": "What the research showed:"
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "p",
+      "t": "36% of older parents in India have at least one migrant child, and 35% live as empty nesters.",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "p",
+      "t": "₹4,057 crore was lost to “digital arrest” scams from 2022 to May 2026. Seniors are the prime targets.",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "p",
+      "t": "Pensions can be held up if the yearly life certificate isn’t in by 30 November.",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "p",
+      "t": "RBI already lets NRIs share accounts with a resident relative. The access exists; the coordination doesn’t.",
+      "m": true,
+      "sm": true
+     }
+    ]
+   },
+   {
+    "r": "note",
+    "t": "Sources: Sarkar & Kasemi, SSM Population Health, 2023 (LASI) · Government data via News18, 2026 · DoPPW, Jeevan Pramaan · RBI FAQ on NRI accounts"
+   }
+  ]
+ },
+ {
+  "id": "1:4840",
+  "name": "05 · Research",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "How do families really handle money across borders?"
+   },
+   {
+    "r": "p",
+    "t": "I combined published research, police and government data on senior fraud, RBI rules for NRI accounts, a review of four tools families already use, proto-personas and a journey map of one year of a parent’s money.",
+    "m": true
+   },
+   {
+    "r": "lede",
+    "t": "Two strong patterns emerged."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "The “sab theek hai” reflex."
+       },
+       {
+        "r": "quote",
+        "t": "“Everything is okay. Don’t worry about me.”"
+       },
+       {
+        "r": "p",
+        "t": "Parents underreport to protect their children and their own independence. “Anything due this month?” on a call rarely surfaces the FD maturing next week.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Help arrives late, through the wrong channel."
+       },
+       {
+        "r": "quote",
+        "t": "“I only hear about it when it’s already a problem.”"
+       },
+       {
+        "r": "p",
+        "t": "Children want to help but see problems after the fact. Full account access feels like being watched, so most families settle for nothing in between.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "eyebrow",
+      "t": "What existing tools miss",
+      "sm": true
+     },
+     {
+      "r": "table",
+      "rows": [
+       [
+        "Bank apps",
+        "The parent’s own net banking",
+        "Gap: Built for one user; family helps by sharing passwords"
+       ],
+       [
+        "WhatsApp",
+        "Where families coordinate today",
+        "Gap: Bank SMSs forwarded late; no due dates or context"
+       ],
+       [
+        "KulDhan",
+        "Family vault for parents’ affairs",
+        "Gap: A record of documents; no live money events or scam safety"
+       ],
+       [
+        "Care4Parents",
+        "Elder care for NRI families",
+        "Gap: Health first; money stays outside"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4873",
+  "name": "06 · One system",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "One update, three people, one consent gate."
+   },
+   {
+    "r": "p",
+    "t": "Before any screens, I mapped how one money event travels through the product. Everything routes through the parent’s consent, except a suspected scam, which always reaches a human.",
+    "m": true
+   },
+   {
+    "r": "diagram",
+    "kids": [
+     {
+      "r": "eyebrow",
+      "t": "Everyday path · routed through the parent’s consent",
+      "sm": true
+     },
+     {
+      "r": "flow",
+      "kids": [
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Money event in India"
+         },
+         {
+          "r": "p",
+          "t": "FD maturing · pension credit · renewal due · big debit (via Account Aggregator)",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Saath reads it"
+         },
+         {
+          "r": "p",
+          "t": "Plain-language update · due date · one next step",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": true,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Parent’s consent gate"
+         },
+         {
+          "r": "p",
+          "t": "Per item, per person · reversible any time",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "branch",
+        "kids": [
+         {
+          "r": "row",
+          "kids": [
+           {
+            "r": "label",
+            "t": "RV"
+           },
+           {
+            "r": "stack",
+            "kids": [
+             {
+              "r": "label",
+              "t": "Parent"
+             },
+             {
+              "r": "note",
+              "t": "One thing to do, in their language"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "r": "row",
+          "kids": [
+           {
+            "r": "label",
+            "t": "R"
+           },
+           {
+            "r": "stack",
+            "kids": [
+             {
+              "r": "label",
+              "t": "NRI child"
+             },
+             {
+              "r": "note",
+              "t": "Only what he allows · his asks"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "r": "row",
+          "kids": [
+           {
+            "r": "label",
+            "t": "N"
+           },
+           {
+            "r": "stack",
+            "kids": [
+             {
+              "r": "label",
+              "t": "Money guide"
+             },
+             {
+              "r": "note",
+              "t": "Risk-ranked queue · on the ground"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "r": "eyebrow",
+      "t": "Safety override · never blocked by sharing settings",
+      "sm": true
+     },
+     {
+      "r": "flow",
+      "kids": [
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Scam signal"
+         },
+         {
+          "r": "p",
+          "t": "Big transfer to a new payee · “police” call",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "shots",
+        "items": [
+         {
+          "id": "1-4921",
+          "w": 460,
+          "h": 218,
+          "alt": "Node · Pause screen"
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Family + Saath alerted"
+         },
+         {
+          "r": "p",
+          "t": "Overrides sharing settings · he is told why at setup",
+          "m": true,
+          "sm": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4933",
+  "name": "08 · What success meant",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What success really meant."
+   },
+   {
+    "r": "p",
+    "t": "Before designing a screen, I set one north-star metric, the signals that it’s working, and the guardrails it must never cross.",
+    "m": false
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "North star"
+       },
+       {
+        "r": "p",
+        "t": "Days between a money event and the family knowing",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Measured from a due date, maturity or large debit to the update being seen",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "The one number the whole system is built to shorten",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Leading indicators"
+       },
+       {
+        "r": "p",
+        "t": "Parent opens Saath weekly at month 2, unprompted",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Sharing kept switched on at 60 days",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Deadlines closed before the due date",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Guardrails"
+       },
+       {
+        "r": "p",
+        "t": "No rise in parents feeling watched",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "“Is this call real?” in ≤ 2 taps, from any screen",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "No data shared outside the parent’s choices",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4958",
+  "name": "09 · Principles",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Design principles."
+   },
+   {
+    "r": "p",
+    "t": "Four rules I checked every screen against:",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Dignity over control"
+       },
+       {
+        "r": "p",
+        "t": "The parent stays in charge. The child is invited in, never handed the keys.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "His money, his call"
+       },
+       {
+        "r": "p",
+        "t": "Sharing is per item and per person, never one switch.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Big, slow and clear"
+       },
+       {
+        "r": "p",
+        "t": "Large type, one task per screen, Hindi and English, voice for everything.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Help in one tap"
+       },
+       {
+        "r": "p",
+        "t": "“Is this call real?” sits on every screen.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4975",
+  "name": "10 · Visual language",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Visual direction"
+   },
+   {
+    "r": "h2",
+    "t": "Finding the visual language."
+   },
+   {
+    "r": "p",
+    "t": "The content was settled before the look. I explored five visual directions on the same screens, using fintech references from Behance, Cosmos and Pinterest, and kept the one that lets an older parent see a single thing at a time.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "num",
+        "t": "01"
+       },
+       {
+        "r": "title",
+        "t": "Soft pastel"
+       },
+       {
+        "r": "p",
+        "t": "Carried over from my health case studies.",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "label",
+        "t": "Why I moved on"
+       },
+       {
+        "r": "p",
+        "t": "It read as a wellness app. Money needed more weight and contrast.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "num",
+        "t": "02"
+       },
+       {
+        "r": "title",
+        "t": "Lime on ink"
+       },
+       {
+        "r": "p",
+        "t": "A bold fintech look: neon accent and dark slabs.",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "label",
+        "t": "Why I moved on"
+       },
+       {
+        "r": "p",
+        "t": "Too loud. Every card competed for attention.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "num",
+        "t": "03"
+       },
+       {
+        "r": "title",
+        "t": "Calm blue"
+       },
+       {
+        "r": "p",
+        "t": "Soft gradient, white cards, one blue accent.",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "label",
+        "t": "Why I moved on"
+       },
+       {
+        "r": "p",
+        "t": "Peaceful, but it looked like every bank app.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "num",
+        "t": "04"
+       },
+       {
+        "r": "title",
+        "t": "Dark hero"
+       },
+       {
+        "r": "p",
+        "t": "Monochrome, with the balance on a black panel.",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "label",
+        "t": "Why I moved on"
+       },
+       {
+        "r": "p",
+        "t": "Strong, but big numbers on black felt heavy for older eyes.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": true,
+      "kids": [
+       {
+        "r": "num",
+        "t": "05"
+       },
+       {
+        "r": "title",
+        "t": "White top, black base"
+       },
+       {
+        "r": "p",
+        "t": "Inspired by the Swapie concept by Alireza (Cosmos).",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "label",
+        "t": "Why I kept it"
+       },
+       {
+        "r": "p",
+        "t": "One loud thing on white; everything else quiet on black.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Hierarchy you can see"
+       },
+       {
+        "r": "p",
+        "t": "The white top holds one number or question in large type. The black base holds the options, as outlined pills.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Contrast for older eyes"
+       },
+       {
+        "r": "p",
+        "t": "Black on white and white on black, with 17 px body text and 54 px tap targets in the parent app.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Colour that means something"
+       },
+       {
+        "r": "p",
+        "t": "Colour lives only in card art and small status dots, so a red dot always means risk.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-5020",
+      "w": 1600,
+      "h": 553,
+      "alt": "Style board"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:5099",
+  "name": "11 · Parent app",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Parent app"
+   },
+   {
+    "r": "h2",
+    "t": "For the parent who says “Everything is okay”."
+   },
+   {
+    "r": "p",
+    "t": "Ramesh ji is 72, a retired principal in Lucknow living on a pension and FDs. Every decision in his app had to respect that it’s his money.",
+    "m": true
+   },
+   {
+    "r": "split",
+    "side": "right",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 01 · Parent app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "One loud thing per screen."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "A dashboard of every account, FD and policy looks complete but reads like a bank statement. For a 72-year-old, that’s a reason to close the app and call his daughter.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "Full dashboard · a monthly checklist → chose a white top with only his balance, and one task below the seam",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "The white top holds his balance in large type and two outlined pills: Call check and Pay bill. Account cards bridge into a black lower half, where “Needs you” shows one task with a single Start pill.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "One clear next step is easier to act on than a list, and doing it himself keeps it his money.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "Less overview at a glance. Every account is one tap away under My money.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5125",
+       "w": 786,
+       "h": 1376,
+       "alt": "P1 · Home"
+      }
+     ]
+    }
+   },
+   {
+    "r": "split",
+    "side": "left",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 02 · Parent app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "Share the dates, not the balances."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "One “share with family” switch is all or nothing. Most parents would choose nothing, and the child stays in the dark.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "Joint account or power of attorney · one sharing switch → chose sharing per item and per person, through Account Aggregator consent",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "Ramesh ji picks a person, then switches items on or off: due dates, FD maturities, pension. Balances stay private by default, and a line tells him when Riya last looked.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "Riya doesn’t need balances to help, only what’s coming. Sharing dates feels like keeping her informed, not being checked on.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "More setup. Suggested defaults keep it to one screen.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5235",
+       "w": 786,
+       "h": 1376,
+       "alt": "P4 · Sharing"
+      }
+     ]
+    }
+   },
+   {
+    "r": "split",
+    "side": "right",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 03 · Parent app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "A pause before money moves."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "“Digital arrest” scams work by keeping a senior on a call, scared and alone, until the money is sent.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "Warnings in an FAQ · blocking transfers (Saath can’t; the bank holds the money) → chose a check that’s one tap away during the call",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "“Is this call real?” is the first pill on Home. It opens a quiet, all-black screen: three plain truths in outlined pills, one-tap calls to Riya, Neha or 1930, and one white button to call Riya.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "It breaks the isolation the scam depends on, without asking him to judge the caller alone.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "It can’t stop a transfer. It’s built for the minutes before and right after, when reporting fast matters most.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5351",
+       "w": 786,
+       "h": 1376,
+       "alt": "P5 · Is this call real"
+      }
+     ]
+    }
+   },
+   {
+    "r": "split",
+    "side": "left",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 04 · Parent app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "A receipt, not an alarm."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "When a large debit appears, a flashing red warning would scare a 72-year-old into freezing, or into trusting the next caller who promises to fix it.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "Full-screen red alert · a silent notice to the family → chose a calm receipt of the facts and one question: was this you?",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "The amount sits large on white. A receipt card across the seam lists from, when and how. Below, one filled pill (No, help me now) and one outlined pill (Yes, it was me).",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "Facts first lowers panic. A yes-or-no question is easy to answer even mid-call, and “No” starts the 1930 report with Riya and Neha straight away.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "Some genuine big payments get questioned. One tap clears it, and regular payees can be marked as known.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5407",
+       "w": 786,
+       "h": 1376,
+       "alt": "P6 · Was this you"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1:5467",
+  "name": "12 · Child app",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Child app"
+   },
+   {
+    "r": "h2",
+    "t": "For the child who wants to help from across the world."
+   },
+   {
+    "r": "p",
+    "t": "Riya lives in Toronto, 10.5 hours behind Lucknow. She wants to know what’s coming without checking up on her father.",
+    "m": true
+   },
+   {
+    "r": "split",
+    "side": "right",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 05 · Child app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "A weekly note, not a live feed."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "Live alerts for every rupee would turn a daughter into an auditor and make her father feel watched.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "Real-time feed · no updates at all → chose a weekly note of what Papa shares, with alerts only for deadlines and scams",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "Riya’s home leads with one line on white, “All good.”, built only from what Papa shares. Cards show what’s due; Papa’s asks and both clocks sit below, with a dot when it’s a good time to call.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "It gives their Sunday call something real to talk about, instead of replacing it.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "Slower news on routine things. Anything urgent skips the queue.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5493",
+       "w": 786,
+       "h": 1376,
+       "alt": "C1 · Riya home"
+      }
+     ]
+    }
+   },
+   {
+    "r": "split",
+    "side": "left",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 06 · Child app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "Offer help, don’t take over."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "When children can act directly, parents feel sidelined and quietly stop sharing.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "Let Riya act on his accounts · an open chat → chose structured offers that Papa accepts or declines",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "Riya picks how to help: a reminder on their call, a video walkthrough or a visit from Saath. Papa sees one plain message and taps Yes, Another time or I’ll do it myself.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "Nothing happens without his yes, so help feels like support, not supervision.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "Slower than doing it herself. For scams, the safety path skips this step.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5597",
+       "w": 786,
+       "h": 1376,
+       "alt": "C2 · Offer help"
+      }
+     ]
+    }
+   },
+   {
+    "r": "split",
+    "side": "right",
+    "text": {
+     "r": "stack",
+     "kids": [
+      {
+       "r": "eyebrow",
+       "t": "Decision 07 · Child app",
+       "sm": true
+      },
+      {
+       "r": "h3",
+       "t": "Facts in order, not panic."
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "The problem"
+        },
+        {
+         "r": "p",
+         "t": "Hearing about a scam from the other side of the world, a child’s first instinct is to call in a panic, which can leave a parent more confused.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Options considered"
+        },
+        {
+         "r": "p",
+         "t": "A push notification only · an open chat with the guide → chose a live timeline of what happened, with two calm actions",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "What I did"
+        },
+        {
+         "r": "p",
+         "t": "A one-line headline on white, then a timestamped timeline on black: the debit, Papa opening the call check, his “No, help me”, and Neha’s 1930 call in progress.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Why it works"
+        },
+        {
+         "r": "p",
+         "t": "Riya can see help is already moving, so she calls Papa to reassure him rather than to investigate.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      },
+      {
+       "r": "stack",
+       "kids": [
+        {
+         "r": "label",
+         "t": "Trade-off accepted"
+        },
+        {
+         "r": "p",
+         "t": "Less detail than a bank statement. Exact references stay with Neha and the bank.",
+         "m": true,
+         "sm": true
+        }
+       ]
+      }
+     ]
+    },
+    "shot": {
+     "r": "shots",
+     "items": [
+      {
+       "id": "1-5697",
+       "w": 786,
+       "h": 1376,
+       "alt": "C3 · Scam alert"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1:5757",
+  "name": "13 · Money guide web",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Money guide web"
+   },
+   {
+    "r": "h2",
+    "t": "For the money guide with 200 families."
+   },
+   {
+    "r": "p",
+    "t": "Neha is a Saath money guide in Gurugram, one of the people who help families on the ground. Her console had to answer one question: which family needs me first, and why?",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "eyebrow",
+        "t": "Decision 08 · Money guide web",
+        "sm": true
+       },
+       {
+        "r": "h3",
+        "t": "Ranked by risk, not by inbox."
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "label",
+          "t": "The problem"
+         },
+         {
+          "r": "p",
+          "t": "An inbox puts the loudest request first, so a scam in progress can wait behind a routine question.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "label",
+          "t": "Options considered"
+         },
+         {
+          "r": "p",
+          "t": "Inbox order · raw account data → chose a queue ranked by risk, then by days to the deadline",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "label",
+          "t": "What I did"
+         },
+         {
+          "r": "p",
+          "t": "The white top shows four numbers and the actions for the live case. The live alert sits as a receipt card across the seam, so it’s seen first. Below, the queue ranks families by risk, then by days to the deadline.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "label",
+          "t": "Why it works"
+         },
+         {
+          "r": "p",
+          "t": "She can act in the first hour after a scam, when reporting matters most, and still catch every life certificate before 30 November.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "label",
+          "t": "Trade-off accepted"
+         },
+         {
+          "r": "p",
+          "t": "Less room for relationship tasks. Routine check-ins move to a weekly view.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-5785",
+      "w": 1600,
+      "h": 1195,
+      "alt": "Doctor dashboard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:5978",
+  "name": "13b · Rest of the flow",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Supporting screens"
+   },
+   {
+    "r": "h2",
+    "t": "The rest of the flow."
+   },
+   {
+    "r": "p",
+    "t": "Screens that hold the decisions above together, built in the same language.",
+    "m": true
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-5983",
+      "w": 600,
+      "h": 1300,
+      "alt": "Frame",
+      "cap": [
+       "Welcome",
+       "Riya’s invite and a language choice come before any money is shown, so the first screen builds trust, not anxiety."
+      ]
+     },
+     {
+      "id": "1-6028",
+      "w": 600,
+      "h": 1300,
+      "alt": "Frame",
+      "cap": [
+       "My money",
+       "The total on white; money in and out as a simple six-month chart; FDs as pills with their maturity dates."
+      ]
+     },
+     {
+      "id": "1-6109",
+      "w": 600,
+      "h": 1300,
+      "alt": "Frame",
+      "cap": [
+       "Life certificate",
+       "The face scan sits in a card across the seam, with two tips and a way to do it with Neha at home."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:6159",
+  "name": "14 · Real-world moments",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Designing for real-world moments."
+   },
+   {
+    "r": "p",
+    "t": "A money product for older parents is tested on its worst days. I designed around the moments most likely to go wrong.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "A “police” video call."
+       },
+       {
+        "r": "p",
+        "t": "“Is this call real?” is on every screen. One tap shows three plain checks and calls Riya or Saath while the caller is still on the line.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Not ready to share."
+       },
+       {
+        "r": "p",
+        "t": "Balances are private by default. Papa can share only due dates, and every choice can be changed or undone later.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "No child on Saath."
+       },
+       {
+        "r": "p",
+        "t": "Every flow works for the parent alone, with Saath as backup. The child’s view is an invitation, never a requirement.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:6175",
+  "name": "15 · Outcomes",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "How I’ll validate it."
+   },
+   {
+    "r": "p",
+    "t": "Saath hasn’t shipped, so these are targets, not results. Each phase has a bar to clear before the next:",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "0 missed"
+       },
+       {
+        "r": "p",
+        "t": "life certificates and renewals across pilot families",
+        "m": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "≤ 2 taps"
+       },
+       {
+        "r": "p",
+        "t": "to reach “Is this call real?” from any screen",
+        "m": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "60 days"
+       },
+       {
+        "r": "p",
+        "t": "of sharing kept switched on: the trust signal",
+        "m": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "p",
+    "t": "Phase 1: usability with five parent–child pairs · Phase 2: money-guide and compliance review of the consent and scam flows · Phase 3: a pilot with 30 families",
+    "m": true
+   }
+  ]
+ },
+ {
+  "id": "1:6189",
+  "name": "17 · What this taught me",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What this project taught me?"
+   },
+   {
+    "r": "p",
+    "t": "Dignity is a design decision. Every version that gave the child more control looked safer on paper and felt worse to parents, so the parent stayed in charge.",
+    "m": true
+   },
+   {
+    "r": "p",
+    "t": "Designing the scam call first made everything else simpler. Once the worst five minutes worked, the monthly reminders almost designed themselves.",
+    "m": true
+   },
+   {
+    "r": "p",
+    "t": "What I’d do differently: bring in money guides and a compliance reviewer at the framing stage, to check what Account Aggregator consent can and can’t cover, instead of at the end.",
+    "m": true
+   }
+  ]
+ }
+]

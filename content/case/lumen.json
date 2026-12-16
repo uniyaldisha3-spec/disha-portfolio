@@ -1,0 +1,1739 @@
+[
+ {
+  "id": "1:9715",
+  "name": "02 · Summary",
+  "kids": [
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "row",
+      "kids": [
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "p",
+          "t": "The problem",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Consultations are too short for an older patient to understand their condition. They remember the treatment, not the reason for it.",
+          "m": false
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "p",
+          "t": "What I designed",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "One system in three places: a reception tablet, a 60-second “look inside” in the consult, and a calm explainer chair in the headset.",
+          "m": false
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "p",
+          "t": "Key decisions",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Whole body, then zoom to the pain · one window, words and body together · the real room stays visible · check understanding before moving on",
+          "m": false
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "p",
+          "t": "Outcome",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "A coded Quest 2 prototype, 172 wireframe variants across eight rounds, a spatial design system and a plan to test with patients and doctors.",
+          "m": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9729",
+  "name": "03 · Two minutes, then home",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Two minutes, then home."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "p",
+        "t": "An older patient with knee pain sees the doctor, gets an X-ray, hears “osteoarthritis” and a plan — exercise, an injection, maybe surgery — and is out of the room in minutes.",
+        "m": false
+       },
+       {
+        "r": "p",
+        "t": "At home, the family asks what the doctor said. The patient remembers the treatment, but not what is actually wrong with the knee, or why the plan will help.",
+        "m": false
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "p",
+        "t": "Doctors know this. They don’t have the time, and words alone don’t land with someone who has never seen inside a knee.",
+        "m": false
+       },
+       {
+        "r": "p",
+        "t": "The real gap wasn’t information. It was understanding — showing a patient their own body, at their pace, without taking more of the doctor’s time.",
+        "m": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9738",
+  "name": "04 · The friction",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "The friction we couldn’t ignore."
+   },
+   {
+    "r": "title",
+    "t": "Goal: help a patient understand why, without adding to the doctor’s two minutes or overwhelming someone who has never used a headset."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "~2 min"
+       },
+       {
+        "r": "p",
+        "t": "average primary-care consultation in India — among the shortest of 67 countries (BMJ Open, 2017).",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "1 : 811"
+       },
+       {
+        "r": "p",
+        "t": "official doctor–population ratio, counting AYUSH and assuming 80% availability (MoHFW, 2024).",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "47%"
+       },
+       {
+        "r": "p",
+        "t": "of elderly people in India have knee osteoarthritis (meta-analysis, J Fam Med Prim Care, 2025).",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9751",
+  "name": "05 · Research",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What happens after the doctor says “osteoarthritis”?"
+   },
+   {
+    "r": "p",
+    "t": "I combined published research, the Meta Horizon, IxDF and UX Planet spatial-UI guidance, a review of how consults run in India, and my own tests of the first prototype in a Meta Quest 2.",
+    "m": true
+   },
+   {
+    "r": "eyebrow",
+    "t": "Two strong patterns emerged."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "They remember “what”, not “why”."
+       },
+       {
+        "r": "p",
+        "t": "“The doctor said exercise. I don’t know what is wrong inside.”",
+        "m": false,
+        "lg": true
+       },
+       {
+        "r": "p",
+        "t": "Patients trust the doctor and accept the plan, but can’t explain their own condition — so they stop the exercises when the pain eases.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "More screen made it worse."
+       },
+       {
+        "r": "quote",
+        "t": "“Even I felt dizzy — and I’m in my twenties.”"
+       },
+       {
+        "r": "p",
+        "t": "My first build put three panels of text, a virtual room and moving cameras in the headset. It overwhelmed a young, tech-comfortable user; an older patient would have no chance.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "p",
+      "t": "What my headset test showed",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "table",
+      "rows": [
+       [
+        "Too much to read",
+        "Three panels of paragraphs at once",
+        "→ Few words per screen; voice + captions"
+       ],
+       [
+        "3D room adds load",
+        "Virtual room, doctor and patient figures",
+        "→ No virtual room — the real room, via passthrough"
+       ],
+       [
+        "Motion → discomfort",
+        "Fly-through camera, sway, panels flying in",
+        "→ The view never moves; only the anatomy does"
+       ],
+       [
+        "Scattered UI",
+        "Five surfaces spread across ±45°",
+        "→ One window, words and body together, within ±30°"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9784",
+  "name": "06 · One system",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "One story, three places, the doctor in charge."
+   },
+   {
+    "r": "p",
+    "t": "Before any screens, I mapped where understanding can happen without taking the doctor’s time. Each place does one job; the doctor’s tablet controls what the headset shows.",
+    "m": true
+   },
+   {
+    "r": "diagram",
+    "kids": [
+     {
+      "r": "flow",
+      "kids": [
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Reception tablet"
+         },
+         {
+          "r": "note",
+          "t": "Language · tap where it hurts · how long · consent"
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Consult · 60 s"
+         },
+         {
+          "r": "note",
+          "t": "Doctor shows the knee inside on the headset"
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Explainer chair"
+         },
+         {
+          "r": "note",
+          "t": "Headset · body → pain point → plan · voice + captions"
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Leave"
+         },
+         {
+          "r": "note",
+          "t": "First step sent to phone, with consent"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "r": "flow",
+      "kids": [
+       {
+        "r": "card",
+        "dark": true,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Doctor’s tablet"
+         },
+         {
+          "r": "note",
+          "t": "Pain card · pick problem & plan · send to chair · comfort controls · flags"
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Understanding check"
+         },
+         {
+          "r": "note",
+          "t": "Point to the worn part; a miss replays the step and flags the doctor"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "r": "note",
+      "t": "Solid: the patient’s path · Dashed: the doctor’s tablet controls the headset, and the check flags the doctor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9814",
+  "name": "07 · Information architecture",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "One idea per screen."
+   },
+   {
+    "r": "p",
+    "t": "The explainer is ten headset screens. Everything a patient doesn’t need — dashboards, vitals, catalogues, procedure timelines — stays on the doctor’s side.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "label",
+        "t": "Reception tablet"
+       },
+       {
+        "r": "note",
+        "t": "01 Language"
+       },
+       {
+        "r": "note",
+        "t": "02 Where it hurts"
+       },
+       {
+        "r": "note",
+        "t": "03 How much"
+       },
+       {
+        "r": "note",
+        "t": "04 Since when"
+       },
+       {
+        "r": "note",
+        "t": "05 Consent"
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "label",
+        "t": "Doctor’s tablet"
+       },
+       {
+        "r": "note",
+        "t": "01 Pain card"
+       },
+       {
+        "r": "note",
+        "t": "02 Show inside"
+       },
+       {
+        "r": "note",
+        "t": "03 Problem & plan"
+       },
+       {
+        "r": "note",
+        "t": "04 Live steps"
+       },
+       {
+        "r": "note",
+        "t": "05 Comfort · flags"
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "label",
+        "t": "Headset explainer"
+       },
+       {
+        "r": "note",
+        "t": "01 Comfort check"
+       },
+       {
+        "r": "note",
+        "t": "02 Your knee"
+       },
+       {
+        "r": "note",
+        "t": "03 What’s worn · why"
+       },
+       {
+        "r": "note",
+        "t": "04 Plan · fixes · road back"
+       },
+       {
+        "r": "note",
+        "t": "05 Check · feel · first step"
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "label",
+        "t": "Support layer"
+       },
+       {
+        "r": "note",
+        "t": "01 Pause / resume"
+       },
+       {
+        "r": "note",
+        "t": "02 Captions & voice"
+       },
+       {
+        "r": "note",
+        "t": "03 Bigger text"
+       },
+       {
+        "r": "note",
+        "t": "04 Lost hands"
+       },
+       {
+        "r": "note",
+        "t": "05 Stop → tablet"
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "label",
+        "t": "After"
+       },
+       {
+        "r": "note",
+        "t": "01 Phone recap"
+       },
+       {
+        "r": "note",
+        "t": "02 Teach-back score"
+       },
+       {
+        "r": "note",
+        "t": "03 Headset time"
+       },
+       {
+        "r": "note",
+        "t": "04 Doctor flags"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9852",
+  "name": "08 · What success meant",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What success really meant."
+   },
+   {
+    "r": "p",
+    "t": "Before designing a screen, I set one north-star metric, the signals that it’s working, and the guardrails it must never cross.",
+    "m": false
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "North star"
+       },
+       {
+        "r": "p",
+        "t": "Patients who can explain, in their own words, what is wrong with their knee and why the plan helps",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Measured with a teach-back question at the end of the session",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "The one number the whole system is built to raise",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Leading indicators"
+       },
+       {
+        "r": "p",
+        "t": "Understanding check passed on the first try",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Sessions finished without pausing for discomfort",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Doctors sending patients to the explainer chair unprompted",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Guardrails"
+       },
+       {
+        "r": "p",
+        "t": "No added doctor time beyond the 60-second look inside",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "No dizziness: the view never moves on its own",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Nothing shared without the patient’s consent",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:9875",
+  "name": "09 · Principles",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Design principles."
+   },
+   {
+    "r": "p",
+    "t": "Five rules I checked every screen against, taken from my own headset tests and the Meta spatial-UI guidelines:",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "One place at a time"
+       },
+       {
+        "r": "p",
+        "t": "The whole body first, then the view zooms to the pain point. Never two things at once.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "One window, few words"
+       },
+       {
+        "r": "p",
+        "t": "One calm window: a short title, one or two lines, the body beside it, voice and captions.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "The room stays real"
+       },
+       {
+        "r": "p",
+        "t": "No virtual set. The patient sees their own room; nothing moves except the anatomy.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "The doctor stays in charge"
+       },
+       {
+        "r": "p",
+        "t": "The doctor picks what the patient sees, from a tablet. The patient can always pause.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "End on hope"
+       },
+       {
+        "r": "p",
+        "t": "Every session ends with what the treatment will fix and one first step.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:10307",
+  "name": "10 · Designing for the headset",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Designing for the headset."
+   },
+   {
+    "r": "p",
+    "t": "Every screen sits inside the same spatial frame, measured in the coded build on a Quest 2. The patient never turns their head, the view never moves on its own, and everything they need is within one calm glance.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "1.1 m"
+       },
+       {
+        "r": "title",
+        "t": "Panel distance"
+       },
+       {
+        "r": "p",
+        "t": "Comfortable focus for Quest 2 lenses",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "±30°"
+       },
+       {
+        "r": "title",
+        "t": "Head-turn limit"
+       },
+       {
+        "r": "p",
+        "t": "No content the patient must turn to see",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "≥ 18 px"
+       },
+       {
+        "r": "title",
+        "t": "Smallest text"
+       },
+       {
+        "r": "p",
+        "t": "Readable for older eyes, captions larger",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "3.8°"
+       },
+       {
+        "r": "title",
+        "t": "Smallest target"
+       },
+       {
+        "r": "p",
+        "t": "Easy to point at with hand or controller",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "The view never moves"
+       },
+       {
+        "r": "p",
+        "t": "Only the anatomy animates. No camera moves, no panels flying in — so no dizziness.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "The real room stays"
+       },
+       {
+        "r": "p",
+        "t": "Passthrough, not a virtual set. The patient always knows where they are.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Help is always one look away"
+       },
+       {
+        "r": "p",
+        "t": "Pause, captions, bigger text, help and stop live on a fixed rail.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:10337",
+  "name": "11 · Explainer chair (headset)",
+  "kids": [
+   {
+    "r": "p",
+    "t": "Explainer chair · Meta Quest 2",
+    "m": true,
+    "sm": true
+   },
+   {
+    "r": "h2",
+    "t": "For the patient who has never seen inside a knee."
+   },
+   {
+    "r": "p",
+    "t": "Mr. Victor, 64, has had knee pain for months. He trusts the doctor, rarely asks questions and is more at ease in Hindi than in English. Every decision in the headset is checked against him.",
+    "m": true
+   },
+   {
+    "r": "stack",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Decision 01 · Headset",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "h3",
+      "t": "Whole body first, then zoom to the pain point."
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-10347",
+      "w": 1600,
+      "h": 901,
+      "alt": "Whole body first, then zoom to the pain point."
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "The problem"
+       },
+       {
+        "r": "p",
+        "t": "Opening straight on a knee model confused people: they didn’t know whose knee, or which side.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "What I did"
+       },
+       {
+        "r": "p",
+        "t": "The session opens on his whole body, with a warm glow on the left knee and the pain score he gave at reception. “Look inside” zooms into the knee; Back zooms out. He can switch between skin, muscles and bones at his own pace.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Why it works"
+       },
+       {
+        "r": "p",
+        "t": "The patient connects the model to their own body before seeing anything clinical.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Trade-off accepted"
+       },
+       {
+        "r": "p",
+        "t": "One extra screen at the start, in return for orientation.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "stack",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Decision 02 · Headset",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "h3",
+      "t": "One window beside him, not five around him."
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-10475",
+      "w": 1600,
+      "h": 901,
+      "alt": "One panel beside the body, not five around it."
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "The problem"
+       },
+       {
+        "r": "p",
+        "t": "My first build spread five surfaces across ±45°, with a virtual room and moving cameras. It made me dizzy.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Options considered"
+       },
+       {
+        "r": "p",
+        "t": "Floating cards around the patient · a head-locked HUD · one fixed panel.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "What I did"
+       },
+       {
+        "r": "p",
+        "t": "One window, 15° right at 1.1 m and slightly below eye level: a few words on the left, his body or knee on the right, so reading and looking happen in one glance. Captions sit on their own strip and the help rail is fixed at the window’s edge. Passthrough shows the real room; nothing moves but the anatomy.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Why it works"
+       },
+       {
+        "r": "p",
+        "t": "Everything sits inside ±30°, so there is no head turning — and it follows Meta’s comfort guidance.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "stack",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Decision 03 · Headset",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "h3",
+      "t": "Check understanding before moving on."
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-10600",
+      "w": 1600,
+      "h": 901,
+      "alt": "Check understanding before moving on."
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "The problem"
+       },
+       {
+        "r": "p",
+        "t": "A nod isn’t understanding. Doctors had no way to know if anything landed.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "What I did"
+       },
+       {
+        "r": "p",
+        "t": "One question: point to the part that has worn thin. A wrong answer replays the step; a second miss quietly flags the doctor’s tablet.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Why it works"
+       },
+       {
+        "r": "p",
+        "t": "It turns a passive slideshow into teach-back, the method clinicians already trust.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Trade-off accepted"
+       },
+       {
+        "r": "p",
+        "t": "Some patients take longer — never a score, never a fail screen.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "stack",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Decision 04 · Headset",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "h3",
+      "t": "End on hope, honestly."
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-10712",
+      "w": 1600,
+      "h": 901,
+      "alt": "End on hope, honestly."
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "The problem"
+       },
+       {
+        "r": "p",
+        "t": "Patients remembered the treatment but not what it would fix, so they stopped exercising when pain eased.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "What I did"
+       },
+       {
+        "r": "p",
+        "t": "What the plan will fix, how it is done and the road back, in four plan variants. The muscle layer lights up the thigh muscles the exercises will strengthen — then “How do you feel?” and one first step sent to the phone.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Why it works"
+       },
+       {
+        "r": "p",
+        "t": "People leave with a reason and a next step, not just a prescription.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Trade-off accepted"
+       },
+       {
+        "r": "p",
+        "t": "Copy is deliberately modest (“calmer, for a while”), never a promise.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:10838",
+  "name": "12 · Doctor’s tablet",
+  "kids": [
+   {
+    "r": "p",
+    "t": "Doctor’s tablet",
+    "m": true,
+    "sm": true
+   },
+   {
+    "r": "h2",
+    "t": "For the doctor with two minutes."
+   },
+   {
+    "r": "p",
+    "t": "Dr. Morgan sees dozens of patients a day. The tablet lets her explain in under a minute and know whether it landed.",
+    "m": true
+   },
+   {
+    "r": "stack",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Decision 05 · Doctor’s tablet",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "h3",
+      "t": "The doctor stays in charge."
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-10848",
+      "w": 1600,
+      "h": 903,
+      "alt": "The doctor stays in charge."
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "The problem"
+       },
+       {
+        "r": "p",
+        "t": "A headset that runs on its own takes the conversation away from the doctor.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "What I did"
+       },
+       {
+        "r": "p",
+        "t": "The doctor sees the pain card, shows the knee inside for 60 seconds, picks the problem and plan, and sends the patient to the explainer chair. Live steps, Pause, comfort controls and flags stay on the tablet.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Why it works"
+       },
+       {
+        "r": "p",
+        "t": "The doctor decides what the patient sees; the headset does the explaining afterwards.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:10968",
+  "name": "13 · Reception tablet",
+  "kids": [
+   {
+    "r": "p",
+    "t": "Reception tablet",
+    "m": true,
+    "sm": true
+   },
+   {
+    "r": "h2",
+    "t": "For the minutes spent waiting."
+   },
+   {
+    "r": "stack",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Decision 06 · Reception",
+      "m": true,
+      "sm": true
+     },
+     {
+      "r": "h3",
+      "t": "Collect the pain before the consult."
+     }
+    ]
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-10977",
+      "w": 1600,
+      "h": 903,
+      "alt": "Collect the pain before the consult."
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "The problem"
+       },
+       {
+        "r": "p",
+        "t": "The doctor’s first minute went on “where does it hurt, since when?”",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "What I did"
+       },
+       {
+        "r": "p",
+        "t": "Pick a language, tap where it hurts on a body, rate it with faces, say how long, and give consent — with a family member or staff helping if needed.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "label",
+        "t": "Why it works"
+       },
+       {
+        "r": "p",
+        "t": "The doctor starts with a pain card, and the headset knows which body part to show.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:11064",
+  "name": "14 · Real-world moments",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Designing for real-world moments."
+   },
+   {
+    "r": "p",
+    "t": "A first-time headset user in a busy clinic will hit every edge case. I designed for them up front.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "The headset comes off."
+       },
+       {
+        "r": "p",
+        "t": "The session pauses; putting it back on shows “Welcome back” on the same step.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Hands aren’t tracked."
+       },
+       {
+        "r": "p",
+        "t": "A three-second toast says how to point; the controller ray always works.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Can’t wear a headset."
+       },
+       {
+        "r": "p",
+        "t": "The same screens run on a tablet, with the same voice and captions.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Wrong answer."
+       },
+       {
+        "r": "p",
+        "t": "The step replays once; a second miss flags the doctor, never the patient.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Worried or in pain."
+       },
+       {
+        "r": "p",
+        "t": "“How do you feel?” with faces; a low score asks what’s on their mind and tells the doctor.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Reads little English."
+       },
+       {
+        "r": "p",
+        "t": "Hindi, Tamil, Bengali or English voice where available; captions always on.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Family can’t be there."
+       },
+       {
+        "r": "p",
+        "t": "With his consent, his daughter joins from home, sees the same steps and can pause or replay for herself.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:11090",
+  "name": "15 · Outcomes",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "How I’ll validate it."
+   },
+   {
+    "r": "p",
+    "t": "Lumen hasn’t been tested with patients yet, so these are targets, not results. The first study: 5–8 older patients and 2 doctors at one orthopaedic OPD.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "≥ 4 in 5"
+       },
+       {
+        "r": "p",
+        "t": "patients explain their knee problem correctly in a teach-back question",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "≤ 60 s"
+       },
+       {
+        "r": "p",
+        "t": "of added doctor time for the “look inside” in the consult",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "stat",
+        "t": "0"
+       },
+       {
+        "r": "p",
+        "t": "sessions stopped for dizziness or discomfort",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "p",
+    "t": "What I’ve measured so far, in the coded build: main panel 15° right and 3° below eye level, captions 22° below, all text ≥ 18 px, smallest target 3.8°, and a full click-through from reception to finish with no errors.",
+    "m": true,
+    "sm": true
+   }
+  ]
+ },
+ {
+  "id": "1:11104",
+  "name": "16 · What this taught me",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What this project taught me?"
+   },
+   {
+    "r": "p",
+    "t": "Spatial isn’t about adding space. My best version removed the room, the figures, the camera moves and four of five panels. Calm was the feature.",
+    "m": true
+   },
+   {
+    "r": "p",
+    "t": "Testing in the headset myself changed everything. Feeling dizzy in my own prototype taught me more than any guideline — then the guidelines told me why.",
+    "m": true
+   },
+   {
+    "r": "p",
+    "t": "Designing the doctor’s side first made the patient’s side simpler. Once the doctor could choose what to show, the headset only had to explain.",
+    "m": true
+   },
+   {
+    "r": "p",
+    "t": "What I’d do differently: put a doctor and an older patient in the headset in week one, not after eight rounds of wireframes.",
+    "m": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,905 @@
+[
+ {
+  "id": "1:3351",
+  "name": "The shift",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "The shift to agent shopping."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "p",
+      "t": "India’s quick-commerce apps are opening up to AI agents. Swiggy has opened Instamart’s catalogue to AI assistants and Zepto has built an agent-friendly interface. Khwaaish sits on top of both.",
+      "m": false,
+      "lg": true
+     },
+     {
+      "r": "p",
+      "t": "That creates a new kind of shopper: someone who no longer browses one app, but hands their cart to an agent. The cart stops being a list you built and becomes a decision you approve. That was the problem.",
+      "m": false,
+      "lg": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:3356",
+  "name": "Friction",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "The friction we couldn’t ignore."
+   },
+   {
+    "r": "p",
+    "t": "We needed people to trust a cart they didn’t build themselves.",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "title",
+    "t": "The risks we designed against:"
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "title",
+      "t": "People couldn’t tell what the agent had added to their cart."
+     },
+     {
+      "r": "title",
+      "t": "Two apps meant two sets of fees, offers and delivery times."
+     },
+     {
+      "r": "title",
+      "t": "Out-of-stock items quietly broke carts at checkout."
+     },
+     {
+      "r": "title",
+      "t": "An unexplained app choice felt like an ad, not advice."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:3392",
+  "name": "Behaviours",
+  "kids": [
+   {
+    "r": "p",
+    "t": "We looked at how people actually shop quick commerce.",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "h2",
+    "t": "Two ways people build a grocery cart."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "h3",
+        "t": "Quick top-up behaviour."
+       },
+       {
+        "r": "p",
+        "t": "People ordering a few items want speed. They know what they want, and any extra decision feels like friction.",
+        "m": true
+       },
+       {
+        "r": "quote",
+        "t": "“Just get me milk and coke, fast.”"
+       },
+       {
+        "r": "p",
+        "t": "So the agent asks in taps, not paragraphs, and keeps checkout one tap away.",
+        "m": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "h3",
+        "t": "Price-hunting behaviour."
+       },
+       {
+        "r": "p",
+        "t": "Many shoppers open two or three apps to compare prices before ordering. It’s tedious, but it saves money.",
+        "m": true
+       },
+       {
+        "r": "quote",
+        "t": "“Why is it ₹12 cheaper over there?”"
+       },
+       {
+        "r": "p",
+        "t": "So the agent does the comparing, and always shows its reasoning.",
+        "m": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:3410",
+  "name": "System concept",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "One agent, one cart. Two ways to save."
+   },
+   {
+    "r": "p",
+    "t": "Instead of a cart that only lists items, we designed a cart that explains itself.\nThe agent builds it; the shopper reviews, adjusts and approves.",
+    "m": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Mode 1: Best value"
+       },
+       {
+        "r": "p",
+        "t": "The agent splits the order across Zepto and Instamart, picking the cheaper app for each item and showing why.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "title",
+        "t": "Mode 2: One app"
+       },
+       {
+        "r": "p",
+        "t": "For people who value one delivery over a small saving, a single tap switches to Zepto only or Instamart only.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "p",
+    "t": "The agent recommends. The shopper is always one tap away from overriding it.",
+    "m": true,
+    "sm": true
+   }
+  ]
+ },
+ {
+  "id": "1:3429",
+  "name": "Stakes",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "This was bigger than a cart screen."
+   },
+   {
+    "r": "eyebrow",
+    "t": "Trust at the moment money changes hands."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "title",
+      "t": "Real money on every order"
+     },
+     {
+      "r": "title",
+      "t": "Two apps, one order"
+     },
+     {
+      "r": "title",
+      "t": "The agent makes the choices"
+     },
+     {
+      "r": "title",
+      "t": "Low tolerance for surprises"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:3460",
+  "name": "Frame",
+  "kids": [
+   {
+    "r": "p",
+    "t": "If people couldn’t see what the agent did, they wouldn’t hand it their money again. A confusing first cart wouldn’t just lose one order; it would break trust in the whole idea of an AI shopper. That made the cart the product’s most important screen.",
+    "m": false,
+    "lg": true
+   }
+  ]
+ },
+ {
+  "id": "1:3466",
+  "name": "Success",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What success really meant."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "stack",
+      "kids": [
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Commercial metrics"
+         },
+         {
+          "r": "p",
+          "t": "Higher cart-to-checkout rate",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Multi-app cart acceptance",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Higher average order value",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "card",
+        "dark": false,
+        "kids": [
+         {
+          "r": "title",
+          "t": "Experience metrics"
+         },
+         {
+          "r": "p",
+          "t": "Fewer typed replies to the agent",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Faster time from request to checkout",
+          "m": true,
+          "sm": true
+         },
+         {
+          "r": "p",
+          "t": "Positive feedback on the agent’s choices",
+          "m": true,
+          "sm": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Behavioural metrics"
+       },
+       {
+        "r": "p",
+        "t": "More orders started from Reorder",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Fewer items removed after the agent adds them",
+        "m": true,
+        "sm": true
+       },
+       {
+        "r": "p",
+        "t": "Higher “Rate Khwaaish” scores",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "p",
+    "t": "Khwaaish had no analytics in place at handoff, so these are the outcomes the design was built to move, not reported results.",
+    "m": true,
+    "sm": true
+   }
+  ]
+ },
+ {
+  "id": "1:3491",
+  "name": "Principles",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Design principles."
+   },
+   {
+    "r": "p",
+    "t": "To keep an AI-built cart trustworthy under real conditions, we set four principles:",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "row",
+      "kids": [
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Show the agent’s work"
+         },
+         {
+          "r": "p",
+          "t": "Every automated choice gets a visible reason.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Ask, don’t make them type"
+         },
+         {
+          "r": "p",
+          "t": "Questions become taps, with free text as an escape.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "One number, then detail"
+         },
+         {
+          "r": "p",
+          "t": "Lead with what you pay and save.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Never trap the user"
+         },
+         {
+          "r": "p",
+          "t": "The agent recommends; the user can always override.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:3523",
+  "name": "Introducing",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Introducing Khwaaish Cart"
+   },
+   {
+    "r": "p",
+    "t": "An agent-built cart that shows what changed, explains every choice and keeps the saving front and centre.",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-3527",
+      "w": 1600,
+      "h": 933,
+      "alt": "Intro devices"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:3876",
+  "name": "Built into the conversation",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Built into the conversation."
+   },
+   {
+    "r": "p",
+    "t": "The cart lives inside the chat. After the shopper asks for something, the agent asks one or two tappable questions, then shows the cart with exactly what it just added.",
+    "m": false,
+    "lg": true
+   },
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "shots",
+      "items": [
+       {
+        "id": "1-3880",
+        "w": 832,
+        "h": 1526,
+        "alt": "01 Preference question"
+       },
+       {
+        "id": "1-3960",
+        "w": 832,
+        "h": 1526,
+        "alt": "02 Cart"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4065",
+  "name": "Path 1",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Path 1"
+   },
+   {
+    "r": "h2",
+    "t": "For people who want the best price."
+   },
+   {
+    "r": "p",
+    "t": "For shoppers who’d normally compare apps themselves, we let the agent do it and show its working.",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "h3",
+    "t": "It starts with a cart that splits itself."
+   },
+   {
+    "r": "p",
+    "t": "The agent picks the cheaper app for each item and groups them by app. Every item carries a reason (“₹12 cheaper here”, “Only in stock here”) and the footer leads with the total and the saving.",
+    "m": false
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-4074",
+      "w": 912,
+      "h": 1690,
+      "alt": "03 Best value split cart"
+     }
+    ]
+   },
+   {
+    "r": "h3",
+    "t": "Comparing with one tap."
+   },
+   {
+    "r": "p",
+    "t": "Any item opens a comparison sheet: both apps side by side, the same four facts for each, then one sentence of verdict and one button. People get the answer, not a spreadsheet.",
+    "m": false
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-4197",
+      "w": 912,
+      "h": 1690,
+      "alt": "04 Compare prices sheet"
+     }
+    ]
+   },
+   {
+    "r": "card",
+    "dark": false,
+    "kids": [
+     {
+      "r": "h3",
+      "t": "Built for control."
+     },
+     {
+      "r": "row",
+      "kids": [
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Three modes"
+         },
+         {
+          "r": "p",
+          "t": "Best value, Zepto only or Instamart only, one tap apart.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Honest totals"
+         },
+         {
+          "r": "p",
+          "t": "Labelled “estimated”, because prices and stock can change.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "Visible savings"
+         },
+         {
+          "r": "p",
+          "t": "Strike-through MRPs and a saving in every footer.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       },
+       {
+        "r": "stack",
+        "kids": [
+         {
+          "r": "title",
+          "t": "App tags everywhere"
+         },
+         {
+          "r": "p",
+          "t": "Every price shows which app it comes from.",
+          "m": true,
+          "sm": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4311",
+  "name": "Path 2",
+  "kids": [
+   {
+    "r": "eyebrow",
+    "t": "Path 2"
+   },
+   {
+    "r": "h2",
+    "t": "For people who just want it again."
+   },
+   {
+    "r": "p",
+    "t": "Grocery shopping repeats every week, so order history was designed around the next order, not the last one.",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "h3",
+    "t": "Reordering the usual."
+   },
+   {
+    "r": "p",
+    "t": "The agent spots a weekly pattern and offers it back: “Milk, Maggi and Diet Coke. ₹147 at today’s best prices.” Every past order has Reorder as its main action, and ratings ask about Khwaaish itself, not the delivery.",
+    "m": false
+   },
+   {
+    "r": "shots",
+    "items": [
+     {
+      "id": "1-4320",
+      "w": 912,
+      "h": 1690,
+      "alt": "05 Orders and reorder"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4445",
+  "name": "Real-world conditions",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "Designing for real-world conditions."
+   },
+   {
+    "r": "p",
+    "t": "Agent shopping fails in messy ways. We designed for them up front.",
+    "m": true,
+    "lg": true
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Item out of stock."
+       },
+       {
+        "r": "p",
+        "t": "Instead of a silent failure, a single amber row with Find swap, so the agent can suggest a replacement without breaking checkout.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Payment failed."
+       },
+       {
+        "r": "p",
+        "t": "Failed orders turn red with a clear Retry payment action. Red is used only for problems, so it’s never confused with an action.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Prices change."
+       },
+       {
+        "r": "p",
+        "t": "Totals across apps are labelled estimated, with a note that pricing and stock can change before checkout.",
+        "m": false,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4469",
+  "name": "What the design changed",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What the design changed."
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "17%"
+       },
+       {
+        "r": "p",
+        "t": "shorter final cart than the v2 design, with the total and checkout always on screen.",
+        "m": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "2 taps"
+       },
+       {
+        "r": "p",
+        "t": "to answer the agent’s follow-up questions. No typing needed.",
+        "m": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "1 tap"
+       },
+       {
+        "r": "p",
+        "t": "to rebuild a past order at today’s best prices.",
+        "m": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "r": "p",
+    "t": "These are design outcomes measured from the screens themselves. Live product metrics will be added once available.",
+    "m": true,
+    "sm": true
+   }
+  ]
+ },
+ {
+  "id": "1:4482",
+  "name": "Next",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What we’d improve next?"
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Smart swaps"
+       },
+       {
+        "r": "p",
+        "t": "Let the agent propose a like-for-like replacement when an item is out of stock.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Shopping memory"
+       },
+       {
+        "r": "p",
+        "t": "Remember preferred brands and pack sizes so questions disappear over time.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     },
+     {
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "title",
+        "t": "Split-cart testing"
+       },
+       {
+        "r": "p",
+        "t": "Test whether people accept two deliveries for a ₹20–30 saving, and tune the default.",
+        "m": true,
+        "sm": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1:4506",
+  "name": "Learnings",
+  "kids": [
+   {
+    "r": "h2",
+    "t": "What this project taught me?"
+   },
+   {
+    "r": "row",
+    "kids": [
+     {
+      "r": "p",
+      "t": "Designing for an agent is designing for delegation. The interface’s main job isn’t helping people find products; it’s helping them check and approve what the agent found.\n\nA small line like “₹12 cheaper here” did more for trust than any animation could.",
+      "m": false,
+      "lg": true
+     },
+     {
+      "r": "p",
+      "t": "Building the long v2 cart first was worth it. It showed which information earned a place on screen, and made the final version shorter without losing trust.\n\nThe best agent UX doesn’t hide the machine. It shows its reasoning and keeps the human in control.",
+      "m": false,
+      "lg": true
+     }
+    ]
+   }
+  ]
+ }
+]
