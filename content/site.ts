@@ -26,7 +26,7 @@ export const site = {
   resume: "",
   description:
     "Disha Uniyal is a product designer working across health, fintech, AI shopping and mixed reality — from research to a working prototype.",
-  url: "https://dishauniyal.in",
+  url: "https://www.dishauniyal.in",
 };
 
 export const about = {
