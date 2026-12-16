@@ -142,7 +142,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .board-intro p { font-size: 16px; line-height: 24px; letter-spacing: .32px; }
 .board-intro .soft { color: var(--c32); }
 .board-hint { margin-top: 22px; color: #c0392b; font-size: 15px; }
-.sketch-stack { display: none; }
+.sketch-scatter { display: none; }
 .mobile-only-intro { display: none; }
 
 @media (max-width: 760px) {
@@ -159,8 +159,8 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 }
 @media (max-width: 760px), (pointer: coarse) {
   .board { display: none; }
-  .sketch-stack { display: grid; gap: 20px; padding: 0 16px 96px; justify-items: center; }
-  .sketch-stack > * { max-width: 100%; }
+  .sketch-scatter { --u: calc(100vw / 390); display: block; position: relative; overflow: hidden; margin-bottom: 40px; background-image: linear-gradient(rgba(19,19,19,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(19,19,19,.05) 1px, transparent 1px); background-size: 40px 40px; }
+  .sketch-scatter .sketch { position: absolute; cursor: default; touch-action: auto; }
   .mobile-only-intro { display: grid; padding: 130px 16px 32px; text-align: center; gap: 14px; font-family: var(--display); }
   .mobile-only-intro h1 { font-size: 30px; }
 }
@@ -222,7 +222,6 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 
 .so-books:hover .book .tip, .so-books:focus-within .book .tip { opacity: 0; transform: translate(-50%, 4px); }
 .so-books .book:hover .tip, .so-books .book:focus-visible .tip { opacity: 1; transform: translate(-50%, 0); }
-.sketch-stack video { display: block; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
 
 .sketch .sk { display: block; height: auto; pointer-events: none; }
 .sketch .sk-ui { filter: drop-shadow(0 1px 1px rgba(0,0,0,.05)) drop-shadow(0 12px 28px rgba(20,20,20,.10)); }
@@ -230,4 +229,3 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .sketch .sk-dark { box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 22px 44px -14px rgba(0,0,0,.35); }
 .sketch .sk-icon { filter: drop-shadow(0 10px 18px rgba(20,20,20,.18)); }
 .sketch .sk-video { border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 16px 36px -14px rgba(20,20,20,.2); }
-.sketch-stack .sk { display: block; max-width: 100%; height: auto; margin: 0 auto; }
