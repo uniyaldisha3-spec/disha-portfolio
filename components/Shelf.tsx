@@ -78,7 +78,7 @@ function Books() {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 
-// Paramore "Hard Times": Apple's official 30-second preview, looked up in the visitor's browser
+// Eagles "Hotel California": Apple's official 30-second preview, looked up in the visitor's browser
 function usePreview() {
   const a = useRef<HTMLAudioElement | null>(null);
   const fade = useRef<number>(0);
@@ -90,7 +90,7 @@ function usePreview() {
       const el = new Audio(url); el.loop = true; el.volume = 0; el.preload = "auto"; a.current = el;
     };
     const sc = document.createElement("script");
-    sc.src = "https://itunes.apple.com/search?term=paramore+hard+times&entity=song&limit=1&callback=__pmPreview";
+    sc.src = "https://itunes.apple.com/search?term=eagles+hotel+california&entity=song&limit=1&callback=__pmPreview";
     document.body.appendChild(sc);
     return () => { sc.remove(); a.current?.pause(); };
   }, []);
@@ -127,7 +127,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <span className="tip">Meta Quest 2</span>
           <img src={img("quest")} alt="" />
         </div>
-        <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hard Times by Paramore" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} style={{ left: 340, top: 582, width: 240, height: 158 }}>
+        <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hotel California by the Eagles" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} style={{ left: 340, top: 582, width: 240, height: 158 }}>
           <img src={img("turntable")} alt="" />
           <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>
