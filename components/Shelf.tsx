@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site, about } from "@/content/site";
 import { asset } from "./proto/asset";
@@ -92,10 +91,10 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
         <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" style={{ left: 650, top: 320, width: 181, height: 200 }}>
           <img src={img("bonsai")} alt="" />
         </div>
-        <Link href="/work/lumen" className="so so-vm" aria-label="VR headset — open the Lumen case study" style={{ left: 95, top: 639, width: 170, height: 101 }}>
-          <span className="tip">Lumen · mixed reality →</span>
+        <div className="so so-vm" tabIndex={0} aria-label="A Meta Quest 2 headset" style={{ left: 95, top: 639, width: 170, height: 101 }}>
+          <span className="tip">Meta Quest 2</span>
           <img src={img("quest")} alt="" />
-        </Link>
+        </div>
         <div className="so so-record" tabIndex={0} aria-label="Record player" style={{ left: 340, top: 582, width: 240, height: 158 }}>
           <span className="tip">Now playing</span>
           <img src={img("turntable")} alt="" />
