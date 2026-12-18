@@ -137,32 +137,21 @@ export default function Board({ images, children }: { images?: string[]; childre
   const [held, setHeld] = useState<string | null>(null);
   const [grab, setGrab] = useState(false);
   const wallRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLCanvasElement>(null);
   const cells = useRef<Record<string, HTMLDivElement | null>>({});
   // Motion lives in refs and a requestAnimationFrame loop, so nothing re-renders while moving
   const m = useRef({ x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, W: 1440, H: 600, down: false, moved: false, hold: false, id: "", px: 0, py: 0, lx: 0, ly: 0, lt: 0, ox: 0, oy: 0, off: {} as Record<string, { x: number; y: number }>, idleAt: 0 });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const geo = () => {
-    const B = m.current.H * 0.34, gx = B * 1.2, gy = B * 1.12;
-    return { B, gx, gy, lx: Math.max(0, ((COLS - 0.5) * gx) / 2 - m.current.W * 0.3), ly: Math.max(0, ((ROWS - 1) * gy) / 2 - m.current.H * 0.18) };
+    const B = Math.min(m.current.W, m.current.H) * 0.24, gx = B * 1.2, gy = B * 1.12;
+    return { B, gx, gy, lx: Math.max(0, ((COLS - 0.5) * gx) / 2 - m.current.W * 0.15), ly: Math.max(0, ((ROWS - 1) * gy) / 2 - m.current.H * 0.1) };
   };
   const clampT = () => {
     const g = geo(), s = m.current;
     s.tx = Math.max(-g.lx, Math.min(g.lx, s.tx));
     s.ty = Math.max(-g.ly, Math.min(g.ly, s.ty));
   };
-  // ease the nearest piece into the centre, like the Watch
-  const snap = () => {
-    const g = geo(), s = m.current;
-    let best = { d: Infinity, x: s.tx, y: s.ty };
-    for (const c of CELLS) {
-      const x = (c.col - (COLS - 0.5) / 2) * g.gx - g.gx * 0.25, y = (c.row - (ROWS - 1) / 2) * g.gy;
-      const d = Math.hypot(x - s.tx, y - s.ty);
-      if (d < best.d) best = { d, x, y };
-    }
-    s.tx = best.x; s.ty = best.y; clampT();
-  };
-
   useEffect(() => {
     const el = wallRef.current;
     if (!el) return;
@@ -176,22 +165,47 @@ export default function Board({ images, children }: { images?: string[]; childre
       if (!s.down) {
         // momentum after a flick, then settle
         if (Math.abs(s.vx) + Math.abs(s.vy) > 0.05) { s.tx += s.vx; s.ty += s.vy; s.vx *= 0.88; s.vy *= 0.88; clampT(); s.idleAt = performance.now(); }
-        else if (s.idleAt && performance.now() - s.idleAt > 140) { snap(); s.idleAt = 0; }
+        
       }
       s.x += (s.tx - s.x) * 0.16; s.y += (s.ty - s.y) * 0.16;
-      const g = geo(), cx = s.W / 2, cy = s.H / 2, R = Math.hypot(s.W / 2, s.H / 2) * 0.6;
+      const R0 = Math.hypot(s.W / 2, s.H / 2) * 0.62, HX = Math.min(330, s.W * 0.3), HY = 125;
+      // fisheye: compress towards the edges, then bulge around the heading in the middle
+      const lens = (vx: number, vy: number) => {
+        const r = Math.hypot(vx, vy), d = r / R0, f = r ? 1 / (1 + 0.38 * d) : 1;
+        let x = vx * f, y = vy * f;
+        const nx = x / HX, ny = y / HY, n = Math.hypot(nx, ny);
+        const push = n < 1e-4 ? 1e4 : Math.sqrt(n * n + 1) / n;
+        x *= push; y *= push;
+        return { x, y, d };
+      };
+      const cv = gridRef.current, ctx = cv?.getContext("2d");
+      if (cv && ctx) {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        if (cv.width !== Math.round(s.W * dpr)) { cv.width = Math.round(s.W * dpr); cv.height = Math.round(s.H * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, s.W, s.H);
+        ctx.strokeStyle = "rgba(19,19,19,.07)"; ctx.lineWidth = 1; ctx.beginPath();
+        const S = 48, ext = Math.max(s.W, s.H) * 1.6, ox = ((s.x % S) + S) % S, oy = ((s.y % S) + S) % S;
+        for (let a = -ext - ox; a <= ext; a += S) {
+          for (let b = -ext; b <= ext; b += 24) { const p = lens(a, b); if (b === -ext) ctx.moveTo(s.W / 2 + p.x, s.H / 2 + p.y); else ctx.lineTo(s.W / 2 + p.x, s.H / 2 + p.y); }
+        }
+        for (let b = -ext - oy; b <= ext; b += S) {
+          for (let a = -ext; a <= ext; a += 24) { const p = lens(a, b); if (a === -ext) ctx.moveTo(s.W / 2 + p.x, s.H / 2 + p.y); else ctx.lineTo(s.W / 2 + p.x, s.H / 2 + p.y); }
+        }
+        ctx.stroke();
+      }
+      const g = geo(), cx = s.W / 2, cy = s.H / 2;
       for (const c of CELLS) {
         const node = cells.current[c.p.src];
         if (!node) continue;
         const vx = (c.col - (COLS - 0.5) / 2) * g.gx - g.gx * 0.25 - s.x, vy = (c.row - (ROWS - 1) / 2) * g.gy - s.y;
-        const d = Math.min(1.7, Math.hypot(vx, vy) / R);
-        const k = Math.max(0.34, 1 - 0.42 * d * d), pull = 1 - 0.1 * d * d;
+        const L = lens(vx, vy), d = Math.min(2.2, L.d);
+        const k = Math.max(0.3, 1 / (1 + 0.55 * d * d));
         const ar = AR[c.p.src] ?? 1, w = ar > 1 ? g.B / ar : g.B, h = w * ar;
         const o = s.off[c.p.src] ?? { x: 0, y: 0 };
         const lifted = s.hold && s.id === c.p.src;
         node.style.width = `${w}px`;
-        node.style.transform = `translate3d(${cx + vx * pull - w / 2 + o.x}px, ${cy + vy * pull - h / 2 + o.y}px, 0) scale(${lifted ? Math.max(k, 0.9) * 1.06 : k})`;
-        node.style.opacity = String(Math.min(1, Math.max(0, (1.55 - d) * 1.4)));
+        node.style.transform = `translate3d(${cx + L.x - w / 2 + o.x}px, ${cy + L.y - h / 2 + o.y}px, 0) scale(${lifted ? Math.max(k, 0.9) * 1.06 : k})`;
+        node.style.opacity = String(Math.min(1, Math.max(0, (2.1 - d) * 1.6)));
         node.style.zIndex = lifted ? "999" : String(Math.round(k * 100));
       }
       raf = requestAnimationFrame(tick);
@@ -249,8 +263,9 @@ export default function Board({ images, children }: { images?: string[]; childre
   return (
     <>
       <div className="board">
-        {children}
         <div ref={wallRef} className={`wall hive${grab ? " panning" : ""}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          <canvas ref={gridRef} className="hive-grid" aria-hidden />
+          <div className="hive-title">{children}</div>
           {CELLS.map(({ p }) => (
             <div key={p.src} data-id={p.src} ref={(n) => { cells.current[p.src] = n; }} className={`hive-cell${held === p.src ? " held" : ""}`}>
               {pieceNode(p, "100%")}

@@ -306,3 +306,10 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .tip-book b { display: block; color: #fff; font-weight: 500; }
 .tip-book em { display: block; font-style: normal; color: rgba(255,255,255,.55); margin-bottom: 4px; }
 .so-books .book { cursor: default; }
+
+/* sketches: full-screen fisheye board, heading in the middle */
+.board .wall.hive { height: 100vh; min-height: 560px; background-image: none;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent); mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent); }
+.hive-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hive-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; pointer-events: none; width: min(560px, 60vw); }
+.hive-title .board-intro { padding: 0; width: 100%; }
