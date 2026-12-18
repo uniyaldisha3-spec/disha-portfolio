@@ -17,7 +17,34 @@ function useNow() {
    Positions are in a 900 × 900 scene. */
 const img = (n: string) => asset(`shelf/${n}.webp`);
 
-function Clock() {
+type Act = { active: string | null; toggle: (id: string) => void };
+
+/** A small glass note that pops up next to an object */
+function Note({ x, y, w = 240, children, onClose }: { x: number; y: number; w?: number; children: React.ReactNode; onClose: () => void }) {
+  return (
+    <div className="so-note" style={{ left: x, top: y, width: w }} role="dialog" onClick={(e) => e.stopPropagation()}>
+      <button type="button" className="so-note-x" onClick={onClose} aria-label="Close">×</button>
+      {children}
+    </div>
+  );
+}
+
+const DAY = [
+  ["9:00", "Sketching on paper, coffee first"],
+  ["11:00", "Research calls and notes"],
+  ["14:00", "Prototyping in Figma"],
+  ["18:00", "Testing with real people"],
+  ["23:00", "One more iteration…"],
+];
+const PROCESS = ["Listen first", "Find the hardest moment", "Sketch many, keep one", "Prototype early", "Test with real people", "Keep it calm"];
+const TAKEAWAYS = [
+  "Good design outlives its trend. I try to make things that still make sense in ten years.",
+  "Design shapes how people feel before it shapes what they decide, so I design for the feeling first.",
+  "“The details are not the details. They make the design.” — Charles Eames",
+];
+const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
+
+function Clock({ active, toggle }: Act) {
   const now = useNow();
   let h = 0, m = 0, s = 0, label = "";
   if (now) {
@@ -29,7 +56,8 @@ function Clock() {
     label = new Intl.DateTimeFormat("en-US", { timeZone: site.timeZone, hour: "numeric", minute: "2-digit" }).format(now);
   }
   return (
-    <div className="so so-clock" role="img" aria-label={label ? `My local time is ${label} in ${site.cityLabel}` : "Clock"} style={{ left: 375, top: 6 }}>
+    <div className={`so so-clock${active === "clock" ? " spin" : ""}`} role="button" tabIndex={0} aria-label={label ? `My local time is ${label} in ${site.cityLabel}. Open a day in my life` : "Clock"} style={{ left: 375, top: 6 }} onClick={() => toggle("clock")}>
+      <span className="tip">A day in my life</span>
       <div className="face">
         <img src={img("clock")} alt="" />
         <svg viewBox="0 0 100 100" aria-hidden>
@@ -40,6 +68,12 @@ function Clock() {
         </svg>
       </div>
       <span className="clock-label"><span aria-hidden>{site.flag}</span> {label || "—"}</span>
+      {active === "clock" && (
+        <Note x={190} y={10} w={250} onClose={() => toggle("clock")}>
+          <b className="so-note-t">A day in my life</b>
+          <ul className="so-day">{DAY.map(([t, d]) => <li key={t}><span>{t}</span>{d}</li>)}</ul>
+        </Note>
+      )}
     </div>
   );
 }
@@ -55,7 +89,7 @@ function Lamp() {
   );
 }
 
-function Books() {
+function Books({ active, toggle }: Act) {
   // positions inside the 260 × 148 group, measured from the photo; How Design sits behind Eames
   const books = [
     { n: "book-design", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
@@ -65,12 +99,19 @@ function Books() {
   return (
     <div className="so so-books" style={{ left: 330, top: 372, width: 260, height: 148 }}>
       {about.shelf.books.slice(0, 3).map((b, i) => (
-        <a key={b.title} href={b.href} target="_blank" rel="noopener noreferrer" className="book"
+        <button type="button" key={b.title} className={`book${active === `book${i}` ? " open" : ""}`}
           style={{ left: books[i].l, top: books[i].t, width: books[i].w, height: books[i].h, ["--tilt" as string]: `${books[i].tilt}deg`, zIndex: i + 1 }}
-          aria-label={`A book I love: ${b.title}`}>
-          <span className="tip">{b.title} ↗</span>
+          aria-label={`A book I love: ${b.title}. Read what I took from it`} onClick={() => toggle(`book${i}`)}>
+          <span className="tip">{b.title}</span>
           <img src={img(books[i].n)} alt="" />
-        </a>
+        </button>
+      ))}
+      {about.shelf.books.slice(0, 3).map((b, i) => active === `book${i}` && (
+        <Note key={b.title} x={-10 + i * 20} y={-150} w={280} onClose={() => toggle(`book${i}`)}>
+          <span className="so-note-k">What I took from it</span>
+          <b className="so-note-t">{b.title}</b>
+          <p>{TAKEAWAYS[i]}</p>
+        </Note>
       ))}
     </div>
   );
@@ -78,30 +119,75 @@ function Books() {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
+  const [active, setActive] = useState<string | null>(null);
+  const [steps, setSteps] = useState(0);
+  const [chirps, setChirps] = useState(0);
+  const [hop, setHop] = useState(0);
+  const toggle = (id: string) => setActive((a) => (a === id ? null : id));
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  const act = { active, toggle };
   return (
     <section className="shelf-wrap" aria-label="My shelf — things I like">
-      <div className="scene">
+      <div className={`scene${active === "mr" ? " mr" : ""}`} onClick={(e) => { if (e.target === e.currentTarget) setActive(null); }}>
         <div className="gs" aria-hidden>
           {[40, 320, 600, 880].map((x) => <i key={x} className="post" style={{ left: x }} />)}
           {[300, 520, 740].map((y) => [44, 324, 604].map((x) => <b key={`${x}-${y}`} className="glass" style={{ left: x, top: y, width: 272 }} />))}
         </div>
-        <Clock />
+        <Clock {...act} />
         <Lamp />
-        <Books />
-        <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" style={{ left: 650, top: 320, width: 181, height: 200 }}>
+        <Books {...act} />
+        <div className={`so so-plant${active === "plant" ? " grow" : ""}`} role="button" tabIndex={0} aria-label="A juniper bonsai. Click to see how I work" style={{ left: 650, top: 320, width: 181, height: 200 }}
+          onClick={() => { setActive("plant"); setSteps((n) => Math.min(PROCESS.length, n + 1)); }} key={`plant-${steps}`}>
+          <span className="tip">How I work</span>
           <img src={img("bonsai")} alt="" />
         </div>
-        <div className="so so-vm" tabIndex={0} aria-label="A Meta Quest 2 headset" style={{ left: 95, top: 639, width: 170, height: 101 }}>
-          <span className="tip">Meta Quest 2</span>
+        {active === "plant" && (
+          <Note x={560} y={140} w={250} onClose={() => setActive(null)}>
+            <span className="so-note-k">How I work · {steps} of {PROCESS.length}</span>
+            <ol className="so-steps">{PROCESS.slice(0, steps).map((t, i) => <li key={t} className={i === steps - 1 ? "new" : ""}>{t}</li>)}</ol>
+            {steps < PROCESS.length ? <span className="so-note-hint">Click the bonsai again to grow the next step</span> : <span className="so-note-hint">That’s the whole tree 🌱</span>}
+          </Note>
+        )}
+        <div className="so so-vm" role="button" tabIndex={0} aria-label="A Meta Quest 2 headset. Click to step into mixed reality" style={{ left: 95, top: 639, width: 170, height: 101 }} onClick={() => toggle("mr")}>
+          <span className="tip">Put it on</span>
           <img src={img("quest")} alt="" />
         </div>
-        <div className="so so-record" tabIndex={0} aria-label="Record player" style={{ left: 340, top: 582, width: 240, height: 158 }}>
-          <span className="tip">Now playing</span>
+        {active === "mr" && (
+          <div className="so-mr" onClick={(e) => e.stopPropagation()}>
+            <span className="so-mr-dot" />
+            <b>Hi, I’m Disha 👋</b>
+            <p>This is how my mixed-reality work feels: calm glass panels floating in your own room, one thing at a time.</p>
+            <button type="button" onClick={() => setActive(null)}>Take it off</button>
+          </div>
+        )}
+        <div className={`so so-record${active === "record" ? " playing" : ""}`} role="button" tabIndex={0} aria-label="Record player. Click to play my design song" style={{ left: 340, top: 582, width: 240, height: 158 }} onClick={() => toggle("record")}>
+          <span className="tip">{active === "record" ? "Stop" : "Play my design song"}</span>
           <img src={img("turntable")} alt="" />
+          <i className="vinyl" aria-hidden />
         </div>
-        <div className="so so-bird" tabIndex={0} aria-label="An Eames House Bird" style={{ left: 705, top: 656, width: 71, height: 84 }}>
-          <img src={img("bird")} alt="" />
+        {active === "record" && (
+          <Note x={350} y={470} w={220} onClose={() => setActive(null)}>
+            <span className="so-note-k">Now playing <span className="eq" aria-hidden><i /><i /><i /><i /></span></span>
+            <b className="so-note-t">{SONG.title}</b>
+            <p className="so-note-sub">{SONG.artist} · on loop while I design</p>
+            <a href={SONG.href} target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a>
+          </Note>
+        )}
+        <div className="so so-bird" role="button" tabIndex={0} aria-label="An Eames House Bird" style={{ left: 705, top: 656, width: 71, height: 84 }}
+          onClick={() => { setHop((h) => h + 1); setChirps((c) => { const n = c + 1; if (n >= 5) setActive("bird"); return n; }); }}>
+          <span className="tip">{chirps === 0 ? "Hello?" : chirps < 4 ? "Tweet!".repeat(1) + " (" + (5 - chirps) + " more)" : "One more…"}</span>
+          <img key={hop} className={hop ? "hop" : ""} src={img("bird")} alt="" />
         </div>
+        {active === "bird" && (
+          <Note x={600} y={520} w={240} onClose={() => { setActive(null); setChirps(0); }}>
+            <span className="so-note-k">You found the secret 🐦</span>
+            <p>Fun fact: I can’t design without Paramore on loop.</p>
+          </Note>
+        )}
       </div>
     </section>
   );

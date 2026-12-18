@@ -263,3 +263,51 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .hive-cell.held { cursor: grabbing; filter: drop-shadow(0 18px 30px rgba(0,0,0,.18)); }
 .hive-open { width: min(80vw, 720px); max-height: calc(100vh - 120px); display: grid; place-items: center; cursor: default; }
 .hive-open .sk { width: auto !important; max-width: 100%; max-height: calc(100vh - 120px); height: auto; border-radius: 12px; }
+
+/* Shelf: every object does something */
+.so-note { position: absolute; z-index: 60; padding: 14px 16px 14px; border-radius: 14px; display: grid; gap: 6px; text-align: left; font-family: var(--display);
+  background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(255,255,255,.78)); --bf: blur(18px) saturate(1.4); backdrop-filter: var(--bf);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.06), 0 18px 40px -12px rgba(0,0,0,.22); animation: noteIn .35s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes noteIn { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.so-note-x { position: absolute; right: 8px; top: 6px; width: 22px; height: 22px; border: 0; background: none; font-size: 18px; line-height: 1; color: var(--c44); cursor: pointer; }
+.so-note-k { font-size: 11px; letter-spacing: .4px; text-transform: uppercase; color: var(--c44); display: flex; align-items: center; gap: 8px; }
+.so-note-t { font-size: 16px; font-weight: 600; color: var(--ink); padding-right: 18px; }
+.so-note p { margin: 0; font-size: 14px; line-height: 20px; color: #333; }
+.so-note-sub { color: var(--c56) !important; }
+.so-note a { font-size: 13px; font-weight: 500; color: #fa2d48; margin-top: 2px; }
+.so-note-hint { font-size: 12px; color: var(--c44); }
+.so-day { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: #333; }
+.so-day li { display: grid; grid-template-columns: 44px 1fr; animation: noteIn .4s both; }
+.so-day li:nth-child(2) { animation-delay: .06s; } .so-day li:nth-child(3) { animation-delay: .12s; } .so-day li:nth-child(4) { animation-delay: .18s; } .so-day li:nth-child(5) { animation-delay: .24s; }
+.so-day span { color: var(--c44); font-variant-numeric: tabular-nums; }
+.so-steps { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; color: #333; }
+.so-steps li.new { animation: noteIn .4s both; font-weight: 600; color: var(--ink); }
+.so-clock { cursor: pointer; }
+.so-clock.spin svg line { animation: handSpin .9s cubic-bezier(.3,.1,.2,1); transform-box: view-box; transform-origin: 50px 50px; }
+@keyframes handSpin { from { rotate: -360deg; } }
+.so-plant.grow > img { animation: sway 1.4s ease-in-out, grow .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes grow { 40% { transform: scale(1.06); } }
+.so-books .book { padding: 0; border: 0; background: none; cursor: pointer; }
+.so-books .book.open { transform: translateY(-16px) rotate(var(--tilt)); z-index: 5 !important; }
+.so-record { cursor: pointer; }
+.so-record .vinyl { position: absolute; left: 22%; top: 38%; width: 37%; aspect-ratio: 1 / .42; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 20%, rgba(255,255,255,.35) 25%, transparent 30% 70%, rgba(255,255,255,.3) 75%, transparent 80%); mix-blend-mode: screen; transition: opacity .4s; }
+.so-record.playing .vinyl { opacity: 1; animation: spinFlat 1.8s linear infinite; }
+@keyframes spinFlat { to { transform: rotate(360deg); } }
+.eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+.eq i { width: 2px; background: #fa2d48; border-radius: 1px; animation: eq .9s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: .2s; } .eq i:nth-child(3) { animation-delay: .4s; } .eq i:nth-child(4) { animation-delay: .1s; }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+.so-vm { cursor: pointer; }
+.scene.mr > .so, .scene.mr > .gs { filter: blur(3px) brightness(.9); transition: filter .5s; }
+.scene > .so, .scene > .gs { transition: filter .5s; }
+.so-mr { position: absolute; left: 50%; top: 300px; transform: translateX(-50%); width: 360px; z-index: 70; padding: 22px 24px; border-radius: 24px; display: grid; gap: 8px; text-align: left; font-family: var(--display); color: #fff;
+  background: linear-gradient(150deg, rgba(255,255,255,.2), rgba(255,255,255,0)), rgba(98,104,112,.55); --bf: blur(28px) saturate(1.5); backdrop-filter: var(--bf);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 30px 60px -20px rgba(0,0,0,.35); animation: mrIn .6s cubic-bezier(.2,.9,.3,1.1) both; }
+@keyframes mrIn { from { opacity: 0; transform: translateX(-50%) translateY(30px) scale(.92) perspective(600px) rotateX(12deg); } }
+.so-mr b { font-size: 20px; font-weight: 600; }
+.so-mr p { margin: 0; font-size: 15px; line-height: 21px; color: rgba(255,255,255,.86); }
+.so-mr button { justify-self: start; margin-top: 6px; height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: #fff; color: #131313; font-weight: 500; cursor: pointer; }
+.so-mr-dot { width: 8px; height: 8px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 4px rgba(52,199,89,.25); }
+.so-bird { cursor: pointer; }
+.so-bird img.hop { animation: hop .6s var(--ease); }
