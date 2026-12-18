@@ -136,7 +136,11 @@ export default function Board({ images, children }: { images?: string[]; childre
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [size, setSize] = useState({ w: 1440, h: 600 });
   const [moving, setMoving] = useState(false);
-  const start = useRef({ px: 0, py: 0, ox: 0, oy: 0, moved: false });
+  const [off, setOff] = useState<Record<string, { x: number; y: number }>>({});
+  const [held, setHeld] = useState<string | null>(null);
+  const [open, setOpen] = useState<Piece | null>(null);
+  const start = useRef({ px: 0, py: 0, ox: 0, oy: 0, moved: false, id: "" as string, hold: false });
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wallRef = useRef<HTMLDivElement>(null);
 
   const B = size.h * 0.4;            // full size of a piece at the centre
@@ -163,18 +167,45 @@ export default function Board({ images, children }: { images?: string[]; childre
     return () => { ro.disconnect(); el.removeEventListener("wheel", onWheel); };
   }, []);
 
+  // Tap a piece to open it, press and hold to pick it up and move it, drag anywhere else to move the grid
   const onDown = (e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    start.current = { px: e.clientX, py: e.clientY, ox: pan.x, oy: pan.y, moved: false };
+    const id = (e.target as HTMLElement).closest<HTMLElement>("[data-id]")?.dataset.id ?? "";
+    const o = off[id] ?? { x: 0, y: 0 };
+    start.current = { px: e.clientX, py: e.clientY, ox: pan.x, oy: pan.y, moved: false, id, hold: false };
+    if (id) {
+      timer.current = setTimeout(() => { start.current.hold = true; start.current.ox = o.x; start.current.oy = o.y; setHeld(id); }, 260);
+    }
     setMoving(true);
   };
   const onMove = (e: React.PointerEvent) => {
     if (!moving) return;
     const dx = e.clientX - start.current.px, dy = e.clientY - start.current.py;
-    if (Math.abs(dx) + Math.abs(dy) > 3) start.current.moved = true;
-    setPan(clamp({ x: start.current.ox - dx, y: start.current.oy - dy }));
+    if (!start.current.moved && Math.abs(dx) + Math.abs(dy) > 4) {
+      start.current.moved = true;
+      if (!start.current.hold && timer.current) clearTimeout(timer.current);
+    }
+    if (start.current.hold) {
+      const id = start.current.id;
+      setOff((m) => ({ ...m, [id]: { x: start.current.ox + dx, y: start.current.oy + dy } }));
+    } else if (start.current.moved) {
+      setPan(clamp({ x: start.current.ox - dx, y: start.current.oy - dy }));
+    }
   };
-  const onUp = () => setMoving(false);
+  const onUp = () => {
+    if (timer.current) clearTimeout(timer.current);
+    const { id, moved, hold } = start.current;
+    if (id && !moved && !hold) setOpen(PIECES.find((p) => p.src === id) ?? null);
+    setMoving(false);
+    setHeld(null);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open]);
 
   const cx = size.w / 2, cy = size.h / 2;
   const R = Math.hypot(size.w / 2, size.h / 2) * 0.62;
@@ -196,16 +227,25 @@ export default function Board({ images, children }: { images?: string[]; childre
             return (
               <div
                 key={p.src}
-                className="hive-cell"
-                style={{ transform: `translate(${cx + vx * pull - w / 2}px, ${cy + vy * pull - h / 2}px) scale(${s})`, width: w, zIndex: Math.round(s * 100), opacity: Math.min(1, s * 1.6) }}
+                data-id={p.src}
+                className={`hive-cell${held === p.src ? " held" : ""}`}
+                style={{ transform: `translate(${cx + vx * pull - w / 2 + (off[p.src]?.x ?? 0)}px, ${cy + vy * pull - h / 2 + (off[p.src]?.y ?? 0)}px) scale(${held === p.src ? Math.max(s, 0.9) * 1.06 : s})`, width: w, zIndex: held === p.src ? 999 : Math.round(s * 100), opacity: Math.min(1, s * 1.6) }}
               >
                 {pieceNode(p, "100%")}
               </div>
             );
           })}
-          <span className="hive-hint" aria-hidden>Drag to explore</span>
+          <span className="hive-hint" aria-hidden>Drag to explore · tap to open · hold to move a piece</span>
         </div>
       </div>
+      {open && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={open.alt} onClick={() => setOpen(null)}>
+          <div className="hive-open" onClick={(e) => e.stopPropagation()}>{pieceNode(open, "100%")}</div>
+          <button type="button" className="lightbox-x" onClick={() => setOpen(null)} aria-label="Close">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+          </button>
+        </div>
+      )}
 
       {/* Phones: a scattered (not draggable) version of the board */}
       <div className="sketch-scatter" style={{ height: `calc(var(--u) * ${Math.round(MOBILE.height)})` }}>
