@@ -96,8 +96,8 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <img src={img("quest")} alt="" />
         </div>
         <div className="so so-record" tabIndex={0} aria-label="Record player" style={{ left: 340, top: 582, width: 240, height: 158 }}>
-          <span className="tip">Now playing</span>
           <img src={img("turntable")} alt="" />
+          <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>
         <div className="so so-bird" tabIndex={0} aria-label="An Eames House Bird" style={{ left: 705, top: 656, width: 71, height: 84 }}>
           <img src={img("bird")} alt="" />
