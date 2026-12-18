@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { coverMedia } from "@/lib/media";
 import CoverVideo from "./CoverVideo";
-import Proto from "./proto";
+import CardPreview from "./CardPreview";
 import { hasProto } from "./proto/has";
 
 export default function ProjectCard({ p }: { p: Project }) {
@@ -15,7 +15,7 @@ export default function ProjectCard({ p }: { p: Project }) {
           {video ? (
             <CoverVideo src={video} poster={image} />
           ) : hasProto(p.slug) ? (
-            <Proto slug={p.slug} mode="card" />
+            <CardPreview slug={p.slug} />
           ) : image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="cover-img" src={image} alt="" loading="lazy" decoding="async" />
