@@ -55,12 +55,12 @@ function sfx(kind: "click" | "chirp") {
     o.connect(g); g.connect(ctx.destination);
     if (kind === "click") {
       o.type = "square"; o.frequency.setValueAtTime(1800, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.03);
-      g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); o.start(t); o.stop(t + 0.06);
+      g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); o.start(t); o.stop(t + 0.06);
     } else {
       o.type = "sine";
       [0, 0.13].forEach((d) => {
         o.frequency.setValueAtTime(2600, t + d); o.frequency.exponentialRampToValueAtTime(4200, t + d + 0.06); o.frequency.exponentialRampToValueAtTime(3000, t + d + 0.1);
-        g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.06, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.1);
+        g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.2, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.1);
       });
       o.start(t); o.stop(t + 0.26);
     }
@@ -133,17 +133,17 @@ function usePreview() {
     cancelAnimationFrame(fade.current);
     if (target > 0 && el.paused) el.play().catch(() => {});
     const step = () => {
-      el.volume = Math.max(0, Math.min(1, el.volume + (target > el.volume ? 0.04 : -0.04)));
-      if (Math.abs(el.volume - target) > 0.04) fade.current = requestAnimationFrame(step);
+      el.volume = Math.max(0, Math.min(1, el.volume + (target > el.volume ? 0.015 : -0.015)));
+      if (Math.abs(el.volume - target) > 0.015) fade.current = requestAnimationFrame(step);
       else { el.volume = target; if (target === 0) el.pause(); }
     };
     step();
   };
   return {
     playing, unlocked,
-    play: () => { if (unlocked) to(0.6); },
+    play: () => { if (unlocked) to(0.22); },
     stop: () => to(0),
-    toggle: () => { const el = a.current; if (!el) return; if (el.paused || el.volume < 0.3) to(0.6); else to(0); },
+    toggle: () => { const el = a.current; if (!el) return; if (el.paused || el.volume < 0.1) to(0.22); else to(0); },
   };
 }
 
