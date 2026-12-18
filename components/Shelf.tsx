@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site, about } from "@/content/site";
 import { asset } from "./proto/asset";
 
@@ -43,6 +43,43 @@ const TAKEAWAYS = [
   "“The details are not the details. They make the design.” — Charles Eames",
 ];
 const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
+
+/** Tiny mixed-reality game: pop the glass bubbles before time runs out */
+function BubbleGame() {
+  const [state, setState] = useState<"idle" | "play" | "done">("idle");
+  const [score, setScore] = useState(0);
+  const [left, setLeft] = useState(15);
+  const [bubbles, setBubbles] = useState<{ id: number; x: number; s: number; d: number; hue: number }[]>([]);
+  const nid = useRef(0);
+  useEffect(() => {
+    if (state !== "play") return;
+    const spawn = setInterval(() => {
+      const id = ++nid.current;
+      setBubbles((b) => [...b.slice(-14), { id, x: 6 + Math.random() * 80, s: 26 + Math.random() * 26, d: 2.6 + Math.random() * 1.8, hue: [200, 140, 320, 40][id % 4] }]);
+    }, 420);
+    const t = setInterval(() => setLeft((l) => { if (l <= 1) { setState("done"); return 0; } return l - 1; }), 1000);
+    return () => { clearInterval(spawn); clearInterval(t); };
+  }, [state]);
+  const start = () => { setScore(0); setLeft(15); setBubbles([]); setState("play"); };
+  return (
+    <div className="bg">
+      <div className="bg-bar"><span>Score {score}</span><span>{state === "play" ? `${left}s` : "Pop the bubbles"}</span></div>
+      <div className="bg-field">
+        {state === "play" && bubbles.map((b) => (
+          <button key={b.id} type="button" className="bg-b" aria-label="Pop" style={{ left: `${b.x}%`, width: b.s, height: b.s, animationDuration: `${b.d}s`, ["--h" as string]: b.hue }}
+            onClick={() => { setScore((x) => x + 1); setBubbles((arr) => arr.filter((z) => z.id !== b.id)); }}
+            onAnimationEnd={() => setBubbles((arr) => arr.filter((z) => z.id !== b.id))} />
+        ))}
+        {state !== "play" && (
+          <div className="bg-msg">
+            {state === "done" && <b>{score} popped! {score >= 15 ? "Spatial pro 🏆" : score >= 8 ? "Nice reflexes ✨" : "Try again?"}</b>}
+            <button type="button" onClick={start}>{state === "idle" ? "Start · 15 seconds" : "Play again"}</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function Clock({ active, toggle }: Act) {
   const now = useNow();
@@ -160,7 +197,8 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <div className="so-mr" onClick={(e) => e.stopPropagation()}>
             <span className="so-mr-dot" />
             <b>Hi, I’m Disha 👋</b>
-            <p>This is how my mixed-reality work feels: calm glass panels floating in your own room, one thing at a time.</p>
+            <p>Glass panels floating in your room, like my mixed-reality work. Quick game while you’re in here?</p>
+            <BubbleGame />
             <button type="button" onClick={() => setActive(null)}>Take it off</button>
           </div>
         )}
