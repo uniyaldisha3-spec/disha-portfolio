@@ -265,23 +265,26 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .hive-open .sk { width: auto !important; max-width: 100%; max-height: calc(100vh - 120px); height: auto; border-radius: 12px; }
 
 /* Shelf: every object does something */
-.so-note { position: absolute; z-index: 60; padding: 14px 16px 14px; border-radius: 14px; display: grid; gap: 6px; text-align: left; font-family: var(--display);
-  color: #fff; border-radius: 22px; padding: 16px 18px;
-  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02)), rgba(74,80,88,.62); --bf: blur(30px) saturate(1.8); backdrop-filter: var(--bf);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.14), 0 28px 50px -20px rgba(20,24,30,.45); animation: noteIn .35s cubic-bezier(.2,.9,.3,1.2) both; }
+.so-note { position: absolute; z-index: 60; display: grid; gap: 4px; text-align: left; font-family: var(--display); color: #fff;
+  padding: 14px 16px 15px; border-radius: 12px;
+  background: rgba(19, 19, 19, 0.88); --bf: blur(20px) saturate(1.4); backdrop-filter: var(--bf);
+  box-shadow: rgba(92,92,92,.12) 0 4px 9px 0, rgba(92,92,92,.1) 0 16px 16px 0, rgba(92,92,92,.06) 0 37px 22px 0;
+  animation: noteIn .3s cubic-bezier(.2,.9,.3,1.1) both; }
+.so-note::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: rgba(19,19,19,.88); transform: rotate(45deg); border-radius: 2px; }
 @keyframes noteIn { from { opacity: 0; transform: translateY(8px) scale(.96); } }
-.so-note-x { position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); font-size: 15px; line-height: 1; color: #fff; cursor: pointer; }
-.so-note-k { font-size: 11px; letter-spacing: .4px; text-transform: uppercase; color: rgba(255,255,255,.6); display: flex; align-items: center; gap: 8px; }
-.so-note-t { font-size: 17px; font-weight: 600; color: #fff; padding-right: 24px; }
-.so-note p { margin: 0; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.88); }
+.so-note-x { position: absolute; right: 8px; top: 8px; width: 20px; height: 20px; border: 0; background: none; font-size: 16px; line-height: 1; color: rgba(255,255,255,.44); cursor: pointer; transition: color .2s; }
+.so-note-x:hover { color: #fff; }
+.so-note-k { font-size: 12px; letter-spacing: -.1px; color: rgba(255,255,255,.44); display: flex; align-items: center; gap: 8px; }
+.so-note-t { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: -.3px; color: #fff; padding-right: 20px; }
+.so-note p { margin: 2px 0 0; font-size: 13px; line-height: 18px; letter-spacing: -.1px; color: rgba(255,255,255,.72); }
 .so-note-sub { color: rgba(255,255,255,.6) !important; }
 .so-note a { font-size: 13px; font-weight: 500; color: #ff8a9b; margin-top: 2px; }
-.so-note-hint { font-size: 12px; color: rgba(255,255,255,.6); }
+.so-note-hint { font-size: 12px; color: rgba(255,255,255,.44); margin-top: 2px; }
 .so-day { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: #333; }
 .so-day li { display: grid; grid-template-columns: 44px 1fr; animation: noteIn .4s both; }
 .so-day li:nth-child(2) { animation-delay: .06s; } .so-day li:nth-child(3) { animation-delay: .12s; } .so-day li:nth-child(4) { animation-delay: .18s; } .so-day li:nth-child(5) { animation-delay: .24s; }
 .so-day span { color: var(--c44); font-variant-numeric: tabular-nums; }
-.so-steps { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; color: rgba(255,255,255,.75); }
+.so-steps { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.6); }
 .so-steps li.new { animation: noteIn .4s both; font-weight: 600; color: #fff; }
 @keyframes handSpin { from { rotate: -360deg; } }
 .so-plant.grow > img { animation: sway 1.4s ease-in-out, grow .5s cubic-bezier(.3,1.6,.5,1); }
@@ -331,8 +334,8 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .bg-msg b { font-size: 18px; font-weight: 600; }
 .bg-msg span { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 10px; }
 .so-fact { animation: noteIn .35s both; }
-.so-more { justify-self: start; margin-top: 6px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); font-size: 13px; font-weight: 500; color: #fff; cursor: pointer; }
-.so-more:hover { background: rgba(255,255,255,.26); }
+.so-more { justify-self: start; margin-top: 6px; padding: 6px 10px; border: 0; border-radius: 6px; background: rgba(255,255,255,.33); font: 500 13px var(--display); color: #fff; cursor: pointer; transition: background .25s, color .25s; }
+.so-more:hover { background: #fff; color: var(--ink); }
 .mg { position: relative; display: grid; gap: 10px; margin-top: 4px; }
 .mg-bar { display: flex; justify-content: space-between; }
 .mg-bar .cap { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
@@ -357,3 +360,4 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
   background: rgba(74,80,88,.72); --bf: blur(10px); backdrop-filter: var(--bf); animation: noteIn .4s both; }
 .mg-done b { font-size: 18px; font-weight: 600; }
 .mg-done span { font-size: 13px; color: rgba(255,255,255,.75); margin-bottom: 10px; }
+.scene:has(.so-note) .tip, .scene:has(.so-mr-wrap) .tip { opacity: 0 !important; }
