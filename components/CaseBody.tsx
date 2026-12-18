@@ -8,7 +8,7 @@ import ZoomImg from "./ZoomImg";
 type N = any;
 
 /* Browser-window screens that already have their own frame: no grey panel behind them */
-const BARE = new Set(["1-2435", "1-2735", "1-5785"]);
+const BARE = new Set(["1-2435", "1-2735", "1-5785", "1-5020"]);
 
 const cols = (n: number) => (n <= 3 ? n : n === 4 ? 2 : 3);
 
@@ -119,6 +119,41 @@ function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
         </div>
       );
     case "row": {
+      // Explored directions: the ones left behind as a light list, the kept one as a dark band
+      if (n.kids.length >= 4 && n.kids.every((k: N) => k.r === "card") && n.kids.filter((k: N) => k.dark).length === 1) {
+        const kept = n.kids.find((k: N) => k.dark);
+        const rest = n.kids.filter((k: N) => !k.dark);
+        const part = (c: N, r: string) => c.kids.filter((k: N) => k.r === r);
+        const kp = part(kept, "p");
+        return (
+          <div className="cb-dirs">
+            <div className="cb-dirs-list" style={{ ["--cols" as string]: rest.length }}>
+              {rest.map((c: N, i: number) => {
+                const ps = part(c, "p");
+                return (
+                  <div className="cb-dir" key={i}>
+                    <span className="cb-num">{part(c, "num")[0]?.t}</span>
+                    <h4 className="cb-title">{part(c, "title")[0]?.t}</h4>
+                    <p className="cb-p m">{ps[0]?.t}</p>
+                    <p className="cb-dir-why"><span>Moved on</span>{ps[1]?.t}</p>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="cb-dir-kept">
+              <div>
+                <span className="cb-num">{part(kept, "num")[0]?.t} · Chosen</span>
+                <h4 className="cb-title">{part(kept, "title")[0]?.t}</h4>
+                <p className="cb-p m">{kp[0]?.t}</p>
+              </div>
+              <div>
+                <h5 className="cb-label">{part(kept, "label")[0]?.t}</h5>
+                <p className="cb-p">{kp[1]?.t}</p>
+              </div>
+            </div>
+          </div>
+        );
+      }
       const cells = n.kids.every(isText);
       return (
         <div className={`cb-row${cells ? " cells" : ""}`} data-cols={cols(n.kids.length)} style={{ ["--cols" as string]: cols(n.kids.length) }}>
