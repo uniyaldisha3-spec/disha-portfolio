@@ -72,7 +72,7 @@ function BubbleGame() {
         ))}
         {state !== "play" && (
           <div className="bg-msg">
-            {state === "done" && <b>{score} popped! {score >= 15 ? "Spatial pro 🏆" : score >= 8 ? "Nice reflexes ✨" : "Try again?"}</b>}
+            {state === "done" && <b>{score} popped! {score >= 15 ? "Spatial pro" : score >= 8 ? "Nice reflexes" : "Try again?"}</b>}
             <button type="button" onClick={start}>{state === "idle" ? "Start · 15 seconds" : "Play again"}</button>
           </div>
         )}
@@ -186,7 +186,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <Note x={560} y={140} w={250} onClose={() => setActive(null)}>
             <span className="so-note-k">How I work · {steps} of {PROCESS.length}</span>
             <ol className="so-steps">{PROCESS.slice(0, steps).map((t, i) => <li key={t} className={i === steps - 1 ? "new" : ""}>{t}</li>)}</ol>
-            {steps < PROCESS.length ? <span className="so-note-hint">Click the bonsai again to grow the next step</span> : <span className="so-note-hint">That’s the whole tree 🌱</span>}
+            {steps < PROCESS.length ? <span className="so-note-hint">Click the bonsai again to grow the next step</span> : <span className="so-note-hint">That’s the whole tree.</span>}
           </Note>
         )}
         <div className="so so-vm" role="button" tabIndex={0} aria-label="A Meta Quest 2 headset. Click to step into mixed reality" style={{ left: 95, top: 639, width: 170, height: 101 }} onClick={() => toggle("mr")}>
@@ -196,7 +196,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
         {active === "mr" && (
           <div className="so-mr" onClick={(e) => e.stopPropagation()}>
             <span className="so-mr-dot" />
-            <b>Hi, I’m Disha 👋</b>
+            <b>Hi, I’m Disha</b>
             <p>Glass panels floating in your room, like my mixed-reality work. Quick game while you’re in here?</p>
             <BubbleGame />
             <button type="button" onClick={() => setActive(null)}>Take it off</button>
@@ -222,7 +222,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
         </div>
         {active === "bird" && (
           <Note x={600} y={520} w={240} onClose={() => { setActive(null); setChirps(0); }}>
-            <span className="so-note-k">You found the secret 🐦</span>
+            <span className="so-note-k">You found the secret</span>
             <p>Fun fact: I can’t design without Paramore on loop.</p>
           </Note>
         )}
