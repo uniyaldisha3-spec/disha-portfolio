@@ -71,7 +71,7 @@ function BubbleGame() {
   const [state, setState] = useState<"idle" | "play" | "done">("idle");
   const [score, setScore] = useState(0);
   const [left, setLeft] = useState(15);
-  const [bubbles, setBubbles] = useState<{ id: number; x: number; s: number; d: number; hue: number }[]>([]);
+  const [bubbles, setBubbles] = useState<{ id: number; x: number; s: number; d: number; hue: number; pop?: boolean }[]>([]);
   const nid = useRef(0);
   useEffect(() => {
     if (state !== "play") return;
@@ -85,17 +85,19 @@ function BubbleGame() {
   const start = () => { setScore(0); setLeft(15); setBubbles([]); setState("play"); };
   return (
     <div className="bg">
-      <div className="bg-bar"><span>Score {score}</span><span>{state === "play" ? `${left}s` : "Pop the bubbles"}</span></div>
+      <div className="bg-bar"><span className="cap">{score} popped</span>{state === "play" && <span className="cap">{left}s</span>}</div>
       <div className="bg-field">
         {state === "play" && bubbles.map((b) => (
           <button key={b.id} type="button" className="bg-b" aria-label="Pop" style={{ left: `${b.x}%`, width: b.s, height: b.s, animationDuration: `${b.d}s`, ["--h" as string]: b.hue }}
-            onClick={() => { setScore((x) => x + 1); setBubbles((arr) => arr.filter((z) => z.id !== b.id)); }}
-            onAnimationEnd={() => setBubbles((arr) => arr.filter((z) => z.id !== b.id))} />
+            data-pop={b.pop ? "" : undefined} disabled={b.pop}
+            onClick={() => { setScore((x) => x + 1); setBubbles((arr) => arr.map((z) => (z.id === b.id ? { ...z, pop: true } : z))); setTimeout(() => setBubbles((arr) => arr.filter((z) => z.id !== b.id)), 260); }}
+            onAnimationEnd={(e) => e.animationName === "rise" && setBubbles((arr) => arr.filter((z) => z.id !== b.id))} />
         ))}
         {state !== "play" && (
           <div className="bg-msg">
-            {state === "done" && <b>{score} popped! {score >= 15 ? "Spatial pro" : score >= 8 ? "Nice reflexes" : "Try again?"}</b>}
-            <button type="button" onClick={start}>{state === "idle" ? "Start · 15 seconds" : "Play again"}</button>
+            {state === "idle" && <><b>Pop the bubbles</b><span>As many as you can in 15 seconds</span></>}
+            {state === "done" && <><b>{score} popped</b><span>{score >= 15 ? "Spatial pro." : score >= 8 ? "Nice reflexes." : "Warm-up round. Try again?"}</span></>}
+            <button type="button" className="glass-btn" onClick={start}>{state === "idle" ? "Start" : "Play again"}</button>
           </div>
         )}
       </div>
@@ -216,12 +218,14 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <img src={img("quest")} alt="" />
         </div>
         {active === "mr" && (
-          <div className="so-mr" onClick={(e) => e.stopPropagation()}>
-            <span className="so-mr-dot" />
-            <b>Hi, I’m Disha</b>
-            <p>Glass panels floating in your room, like my mixed-reality work. Quick game while you’re in here?</p>
-            <BubbleGame />
-            <button type="button" onClick={() => setActive(null)}>Take it off</button>
+          <div className="so-mr-wrap" onClick={(e) => e.stopPropagation()}>
+            <div className="so-mr">
+              <span className="so-mr-k">Mixed reality</span>
+              <b>Hi, I’m Disha</b>
+              <p>Glass windows in your own room, like the ones I design for Meta Quest. A quick game while you’re here?</p>
+              <BubbleGame />
+            </div>
+            <button type="button" className="so-mr-orn" onClick={() => setActive(null)}>Take it off</button>
           </div>
         )}
         <div className={`so so-record${active === "record" ? " playing" : ""}`} role="button" tabIndex={0} aria-label="Record player. Click to play my design song" style={{ left: 340, top: 582, width: 240, height: 158 }} onClick={() => toggle("record")}>
