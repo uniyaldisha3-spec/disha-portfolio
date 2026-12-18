@@ -59,38 +59,47 @@ const FACTS = [
 
 const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
 
-/** Tiny mixed-reality game: pop the glass bubbles before time runs out */
-function BubbleGame() {
-  const [state, setState] = useState<"idle" | "play" | "done">("idle");
-  const [score, setScore] = useState(0);
-  const [left, setLeft] = useState(15);
-  const [bubbles, setBubbles] = useState<{ id: number; x: number; s: number; d: number; hue: number; pop?: boolean }[]>([]);
-  const nid = useRef(0);
-  useEffect(() => {
-    if (state !== "play") return;
-    const spawn = setInterval(() => {
-      const id = ++nid.current;
-      setBubbles((b) => [...b.slice(-14), { id, x: 6 + Math.random() * 80, s: 26 + Math.random() * 26, d: 2.6 + Math.random() * 1.8, hue: [200, 140, 320, 40][id % 4] }]);
-    }, 420);
-    const t = setInterval(() => setLeft((l) => { if (l <= 1) { setState("done"); return 0; } return l - 1; }), 1000);
-    return () => { clearInterval(spawn); clearInterval(t); };
-  }, [state]);
-  const start = () => { setScore(0); setLeft(15); setBubbles([]); setState("play"); };
+/** Memory game: six pairs of tiles showing my own designs */
+const FACES = ["icon-blu", "blu-cloud", "blu-breathe", "blu-watch", "saath-fd", "calendar"];
+const deal = () => [...FACES, ...FACES].map((f, i) => ({ f, k: i, r: Math.random() })).sort((x, y) => x.r - y.r);
+function MemoryGame() {
+  const [cards, setCards] = useState(() => deal());
+  const [up, setUp] = useState<number[]>([]);
+  const [won, setWon] = useState<string[]>([]);
+  const [moves, setMoves] = useState(0);
+  const flip = (i: number) => {
+    if (up.length === 2 || up.includes(i) || won.includes(cards[i].f)) return;
+    const next = [...up, i];
+    setUp(next);
+    if (next.length === 2) {
+      setMoves((m) => m + 1);
+      const [a, b] = next;
+      if (cards[a].f === cards[b].f) setTimeout(() => { setWon((w) => [...w, cards[a].f]); setUp([]); }, 450);
+      else setTimeout(() => setUp([]), 900);
+    }
+  };
+  const done = won.length === FACES.length;
+  const reset = () => { setCards(deal()); setUp([]); setWon([]); setMoves(0); };
   return (
-    <div className="bg">
-      <div className="bg-bar"><span className="cap">{score} popped</span>{state === "play" && <span className="cap">{left}s</span>}</div>
-      <div className="bg-field">
-        {state === "play" && bubbles.map((b) => (
-          <button key={b.id} type="button" className="bg-b" aria-label="Pop" style={{ left: `${b.x}%`, width: b.s, height: b.s, animationDuration: `${b.d}s`, ["--h" as string]: b.hue }}
-            data-pop={b.pop ? "" : undefined} disabled={b.pop}
-            onClick={() => { setScore((x) => x + 1); setBubbles((arr) => arr.map((z) => (z.id === b.id ? { ...z, pop: true } : z))); setTimeout(() => setBubbles((arr) => arr.filter((z) => z.id !== b.id)), 260); }}
-            onAnimationEnd={(e) => e.animationName === "rise" && setBubbles((arr) => arr.filter((z) => z.id !== b.id))} />
-        ))}
-        {state !== "play" && (
-          <div className="bg-msg">
-            {state === "idle" && <><b>Pop the bubbles</b><span>As many as you can in 15 seconds</span></>}
-            {state === "done" && <><b>{score} popped</b><span>{score >= 15 ? "Spatial pro." : score >= 8 ? "Nice reflexes." : "Warm-up round. Try again?"}</span></>}
-            <button type="button" className="glass-btn" onClick={start}>{state === "idle" ? "Start" : "Play again"}</button>
+    <div className="mg">
+      <div className="mg-bar"><span className="cap">{won.length} of {FACES.length} pairs</span><span className="cap">{moves} moves</span></div>
+      <div className="mg-grid">
+        {cards.map((c, i) => {
+          const shown = up.includes(i) || won.includes(c.f);
+          return (
+            <button key={c.k} type="button" className={`mg-t${shown ? " up" : ""}${won.includes(c.f) ? " won" : ""}`} onClick={() => flip(i)} aria-label={shown ? c.f : "Hidden tile"}>
+              <span className="mg-in">
+                <span className="mg-back" />
+                <span className="mg-face"><img src={asset(`sketches/${c.f}.webp`)} alt="" /></span>
+              </span>
+            </button>
+          );
+        })}
+        {done && (
+          <div className="mg-done">
+            <b>All matched in {moves} moves</b>
+            <span>{moves <= 8 ? "Sharp memory." : moves <= 12 ? "Nicely done." : "Got there!"}</span>
+            <button type="button" className="glass-btn" onClick={reset}>Play again</button>
           </div>
         )}
       </div>
@@ -208,8 +217,8 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
             <div className="so-mr">
               <span className="so-mr-k">Mixed reality</span>
               <b>Hi, I’m Disha</b>
-              <p>Glass windows in your own room, like the ones I design for Meta Quest. A quick game while you’re here?</p>
-              <BubbleGame />
+              <p>Glass windows in your own room, like the ones I design for Meta Quest. Fancy a quick round of memory with tiles from my work?</p>
+              <MemoryGame />
             </div>
             <button type="button" className="so-mr-orn" onClick={() => setActive(null)}>Take it off</button>
           </div>

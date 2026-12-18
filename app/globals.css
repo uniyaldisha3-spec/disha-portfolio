@@ -332,3 +332,21 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .so-fact { animation: noteIn .35s both; }
 .so-more { justify-self: start; margin-top: 4px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; }
 .so-more:hover { text-decoration: underline; }
+.mg { position: relative; display: grid; gap: 10px; margin-top: 4px; }
+.mg-bar { display: flex; justify-content: space-between; }
+.mg-bar .cap { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.mg-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mg-t { aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; perspective: 600px; }
+.mg-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,.8,.3,1.1); }
+.mg-t.up .mg-in { transform: rotateY(180deg); }
+.mg-back, .mg-face { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mg-back { background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14);
+  background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.2px), linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); background-size: 8px 8px, 100% 100%; }
+.mg-t:hover .mg-back { background-color: rgba(255,255,255,.06); }
+.mg-face { transform: rotateY(180deg); background: #fafaf8; display: grid; place-items: center; padding: 10%; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+.mg-face img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.mg-t.won .mg-face { box-shadow: 0 0 0 2px rgba(191,242,162,.9), 0 6px 16px -8px rgba(0,0,0,.35); }
+.mg-done { position: absolute; inset: -4px; border-radius: 18px; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center;
+  background: rgba(74,80,88,.72); --bf: blur(10px); backdrop-filter: var(--bf); animation: noteIn .4s both; }
+.mg-done b { font-size: 18px; font-weight: 600; }
+.mg-done span { font-size: 13px; color: rgba(255,255,255,.75); margin-bottom: 10px; }
