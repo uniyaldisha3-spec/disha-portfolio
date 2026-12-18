@@ -17,7 +17,7 @@ export default function Sketches() {
       <Board images={sketchImages()}>
         <div className="board-intro">
           {intro}
-          <p className="board-hint serif">Scroll sideways to explore, and drag any piece to play</p>
+          <p className="board-hint serif">Drag around to explore, like an Apple Watch home screen</p>
         </div>
       </Board>
     </>

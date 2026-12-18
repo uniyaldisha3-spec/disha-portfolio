@@ -253,3 +253,10 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .cp-demo { position: absolute; inset: 0; animation: cp-in .35s ease both; }
 .cp.on .cp-stills { opacity: 0; }
 @keyframes cp-in { from { opacity: 0; } }
+
+/* Sketches honeycomb */
+.wall.hive { -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 70%, transparent); mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 70%, transparent); touch-action: none; user-select: none; }
+.hive-cell { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; }
+.wall:not(.panning) .hive-cell { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+.hive-cell .sk { display: block; width: 100%; height: auto; pointer-events: none; }
+.hive-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; color: var(--c44); pointer-events: none; }

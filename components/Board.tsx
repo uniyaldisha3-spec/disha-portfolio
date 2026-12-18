@@ -122,101 +122,88 @@ function initialItems(): Item[] {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
+/* Honeycomb (like the Apple Watch app grid): pieces sit in an offset grid; the ones
+   near the middle are big, the ones near the edges shrink and pull in. Drag or
+   scroll in any direction to bring others into focus. */
+const COLS = 6;
+const CELLS = PIECES.map((p, i) => {
+  const r = Math.floor(i / COLS), c = i % COLS;
+  return { p, col: c + (r % 2 ? 0.5 : 0), row: r };
+});
+const ROWS = Math.ceil(PIECES.length / COLS);
+
 export default function Board({ images, children }: { images?: string[]; children: React.ReactNode }) {
-  const [items, setItems] = useState(() => initialItems());
-  const [z, setZ] = useState<Record<string, number>>({});
-  const [pan, setPan] = useState(0);
-  const [k, setK] = useState(1);
-  const [vw, setVw] = useState(1440);
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [panning, setPanning] = useState(false);
-  const top = useRef(1);
-  const start = useRef({ px: 0, py: 0, ox: 0, oy: 0 });
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [size, setSize] = useState({ w: 1440, h: 600 });
+  const [moving, setMoving] = useState(false);
+  const start = useRef({ px: 0, py: 0, ox: 0, oy: 0, moved: false });
   const wallRef = useRef<HTMLDivElement>(null);
-  const maxPan = Math.max(0, WALL.width * k - vw);
-  const clampPan = (v: number) => Math.min(maxPan, Math.max(0, v));
+
+  const B = size.h * 0.4;            // full size of a piece at the centre
+  const gx = B * 1.08, gy = B * 0.95; // grid spacing
+  const gridW = (COLS - 0.5) * gx, gridH = (ROWS - 1) * gy;
+  const lim = { x: gridW / 2, y: gridH / 2 };
+  const clamp = (v: { x: number; y: number }) => ({ x: Math.max(-lim.x, Math.min(lim.x, v.x)), y: Math.max(-lim.y, Math.min(lim.y, v.y)) });
 
   useEffect(() => {
     const el = wallRef.current;
     if (!el) return;
-    const fit = () => { setK(el.clientHeight / WALL_H); setVw(el.clientWidth); };
+    const fit = () => setSize({ w: el.clientWidth, h: el.clientHeight });
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // Scrolling over the wall moves it sideways; at either end the page scrolls as usual
-  useEffect(() => {
-    const el = wallRef.current;
-    if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      e.preventDefault();
       setPan((p) => {
-        const max = Math.max(0, WALL.width * (el.clientHeight / WALL_H) - el.clientWidth);
-        const n = Math.min(max, Math.max(0, p + d));
-        if (n !== p) e.preventDefault();
-        return n;
+        const B2 = el.clientHeight * 0.4, lx = ((COLS - 0.5) * B2 * 1.08) / 2, ly = ((ROWS - 1) * B2 * 0.95) / 2;
+        return { x: Math.max(-lx, Math.min(lx, p.x + e.deltaX)), y: Math.max(-ly, Math.min(ly, p.y + e.deltaY)) };
       });
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    return () => { ro.disconnect(); el.removeEventListener("wheel", onWheel); };
   }, []);
 
-  const isControl = (t: EventTarget | null) => !!(t as HTMLElement)?.closest?.("button, a, input");
-
-  const onItemDown = (e: React.PointerEvent, it: Item) => {
-    if (isControl(e.target)) return;
-    e.stopPropagation();
+  const onDown = (e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    start.current = { px: e.clientX, py: e.clientY, ox: it.x, oy: it.y };
-    setDragId(it.id);
-    setZ((m) => ({ ...m, [it.id]: ++top.current }));
+    start.current = { px: e.clientX, py: e.clientY, ox: pan.x, oy: pan.y, moved: false };
+    setMoving(true);
   };
-  const onItemMove = (e: React.PointerEvent, id: string) => {
-    if (dragId !== id) return;
-    const dx = (e.clientX - start.current.px) / k, dy = (e.clientY - start.current.py) / k;
-    setItems((arr) => arr.map((i) => (i.id === id ? { ...i, x: start.current.ox + dx, y: start.current.oy + dy } : i)));
+  const onMove = (e: React.PointerEvent) => {
+    if (!moving) return;
+    const dx = e.clientX - start.current.px, dy = e.clientY - start.current.py;
+    if (Math.abs(dx) + Math.abs(dy) > 3) start.current.moved = true;
+    setPan(clamp({ x: start.current.ox - dx, y: start.current.oy - dy }));
   };
-  const endItem = () => setDragId(null);
+  const onUp = () => setMoving(false);
 
-  // Dragging the empty wall pans it
-  const onWallDown = (e: React.PointerEvent) => {
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    start.current = { px: e.clientX, py: 0, ox: pan, oy: 0 };
-    setPanning(true);
-  };
-  const onWallMove = (e: React.PointerEvent) => { if (panning) setPan(clampPan(start.current.ox - (e.clientX - start.current.px))); };
-  const endWall = () => setPanning(false);
+  const cx = size.w / 2, cy = size.h / 2;
+  const R = Math.hypot(size.w / 2, size.h / 2) * 0.62;
 
   return (
     <>
       <div className="board">
         {children}
-        <div
-          ref={wallRef}
-          className={`wall${panning ? " panning" : ""}${pan > 4 ? " at-mid" : ""}${pan < maxPan - 4 ? " has-more" : ""}`}
-          onPointerDown={onWallDown}
-          onPointerMove={onWallMove}
-          onPointerUp={endWall}
-          onPointerCancel={endWall}
-        >
-          <div className="wall-canvas" style={{ width: WALL.width, height: WALL_H, transform: `translateX(${-pan}px) scale(${k})` }}>
-            {items.map((it) => (
+        <div ref={wallRef} className={`wall hive${moving ? " panning" : ""}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          {CELLS.map(({ p, col, row }) => {
+            // position on the flat grid, relative to the centre of the view
+            const vx = (col - (COLS - 0.5) / 2) * gx - pan.x - (gx * 0.25);
+            const vy = (row - (ROWS - 1) / 2) * gy - pan.y;
+            const d = Math.min(1.6, Math.hypot(vx, vy) / R);
+            const s = Math.max(0.32, 1 - 0.5 * d * d);          // shrink towards the edge
+            const pull = 1 - 0.16 * d * d;                        // and pull inward
+            const ar = AR[p.src] ?? 1;
+            const w = ar > 1 ? B / ar : B, h = w * ar;
+            return (
               <div
-                key={it.id}
-                className={`sketch${dragId === it.id ? " dragging" : ""}`}
-                style={{ left: it.x, top: it.y, zIndex: z[it.id] ?? 1 }}
-                onPointerDown={(e) => onItemDown(e, it)}
-                onPointerMove={(e) => onItemMove(e, it.id)}
-                onPointerUp={endItem}
-                onPointerCancel={endItem}
+                key={p.src}
+                className="hive-cell"
+                style={{ transform: `translate(${cx + vx * pull - w / 2}px, ${cy + vy * pull - h / 2}px) scale(${s})`, width: w, zIndex: Math.round(s * 100), opacity: Math.min(1, s * 1.6) }}
               >
-                {it.node}
+                {pieceNode(p, "100%")}
               </div>
-            ))}
-          </div>
-          <div className="wall-bar" aria-hidden><i style={{ width: `${Math.min(100, (vw / (WALL.width * k)) * 100)}%`, left: `${maxPan ? (pan / maxPan) * (100 - Math.min(100, (vw / (WALL.width * k)) * 100)) : 0}%` }} /></div>
+            );
+          })}
+          <span className="hive-hint" aria-hidden>Drag to explore</span>
         </div>
       </div>
 
