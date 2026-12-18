@@ -42,6 +42,28 @@ const TAKEAWAYS = [
   "Design shapes how people feel before it shapes what they decide, so I design for the feeling first.",
   "“The details are not the details. They make the design.” — Charles Eames",
 ];
+const FACTS = [
+  "The first computer mouse, built by Douglas Engelbart’s team in 1964, was a wooden box with one button.",
+  "Helvetica launched in 1957 under a different name: Neue Haas Grotesk.",
+  "The hamburger menu icon was drawn by Norm Cox for the Xerox Star in 1981.",
+  "Susan Kare designed the original Macintosh icons on graph paper.",
+  "The Nike swoosh was designed by a student, Carolyn Davidson, for $35.",
+  "Coca-Cola’s script logo was handwritten by the company’s bookkeeper, Frank Mason Robinson.",
+  "Comic Sans was made in 1994 for a cartoon dog in Microsoft Bob.",
+  "The first emoji set, 176 tiny icons, was designed by Shigetaka Kurita in 1999.",
+  "Post-it Notes came from a glue that was meant to be super strong, and wasn’t.",
+  "Harry Beck’s London Underground map ignores real distances, and that’s why it works.",
+  "The Bauhaus school only existed for 14 years, from 1919 to 1933.",
+  "The Eiffel Tower was meant to stand for just 20 years.",
+  "Fitts’s law: bigger, closer targets are faster to hit, which is why screen corners are prime real estate.",
+  "Hick’s law: the more choices you show, the longer people take to decide.",
+  "The aesthetic-usability effect: people find good-looking things easier to use, even when they aren’t.",
+  "The “save” icon is still a floppy disk, a thing many people have never held.",
+  "Ray Tomlinson picked the @ sign for email in 1971 because it wasn’t in anyone’s name.",
+  "The Eames House Bird on this shelf is based on a folk-art blackbird Charles and Ray Eames kept at home.",
+  "Fun fact about me: I can’t design without Paramore on loop.",
+];
+
 const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
 
 /** Tiny mixed-reality game: pop the glass bubbles before time runs out */
@@ -215,15 +237,16 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
             <a href={SONG.href} target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a>
           </Note>
         )}
-        <div className="so so-bird" role="button" tabIndex={0} aria-label="An Eames House Bird" style={{ left: 705, top: 656, width: 71, height: 84 }}
-          onClick={() => { setHop((h) => h + 1); setChirps((c) => { const n = c + 1; if (n >= 5) setActive("bird"); return n; }); }}>
-          <span className="tip">{chirps === 0 ? "Hello?" : chirps < 4 ? "Tweet!".repeat(1) + " (" + (5 - chirps) + " more)" : "One more…"}</span>
+        <div className="so so-bird" role="button" tabIndex={0} aria-label="An Eames House Bird. Click for a fun fact" style={{ left: 705, top: 656, width: 71, height: 84 }}
+          onClick={() => { setHop((h) => h + 1); setChirps((c) => c + 1); setActive("bird"); }}>
+          <span className="tip">Tweet a fun fact</span>
           <img key={hop} className={hop ? "hop" : ""} src={img("bird")} alt="" />
         </div>
         {active === "bird" && (
-          <Note x={600} y={520} w={240} onClose={() => { setActive(null); setChirps(0); }}>
-            <span className="so-note-k">You found the secret</span>
-            <p>Fun fact: I can’t design without Paramore on loop.</p>
+          <Note x={590} y={500} w={260} onClose={() => setActive(null)}>
+            <span className="so-note-k">Fun fact #{chirps}</span>
+            <p key={chirps} className="so-fact">{FACTS[(chirps - 1) % FACTS.length]}</p>
+            <button type="button" className="so-more" onClick={() => { setChirps((c) => c + 1); setHop((h) => h + 1); }}>Another one →</button>
           </Note>
         )}
       </div>

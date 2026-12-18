@@ -322,3 +322,6 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .bg-msg { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; }
 .bg-msg b { font-size: 16px; }
 .bg-msg button { height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.9); color: #131313; font-weight: 500; cursor: pointer; }
+.so-fact { animation: noteIn .35s both; }
+.so-more { justify-self: start; margin-top: 4px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.so-more:hover { text-decoration: underline; }
