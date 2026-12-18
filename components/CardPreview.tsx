@@ -9,7 +9,7 @@ const STILLS: Record<string, string[]> = {
   blu: ["1-1737", "1-2120", "1-2244"],
   saath: ["1-5125", "1-5351", "1-5493"],
   khwaaish: ["1-3960", "1-4074", "1-4320"],
-  lumen: ["1-10347"],
+  lumen: ["1-10475"],
 };
 
 export default function CardPreview({ slug }: { slug: string }) {
