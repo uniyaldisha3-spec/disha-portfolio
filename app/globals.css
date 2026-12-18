@@ -300,3 +300,9 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .so-bird:hover img, .so-bird:focus-visible img { animation: tilt .9s var(--ease); transform-origin: 30% 30%; }
 @keyframes tilt { 30% { transform: rotate(-8deg); } 60% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .so-lamp .chain.swing, .so-plant .leaf, .so-vm .wake, .so-bird img { animation: none !important; } }
+
+/* book labels: what each book is about */
+.so .tip.tip-book { white-space: normal; width: 230px; padding: 9px 11px; line-height: 1.4; color: rgba(255,255,255,.78); text-align: left; }
+.tip-book b { display: block; color: #fff; font-weight: 500; }
+.tip-book em { display: block; font-style: normal; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+.so-books .book { cursor: default; }

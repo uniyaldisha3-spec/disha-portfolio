@@ -83,19 +83,19 @@ function Lamp() {
 function Books() {
   // positions inside the 260 × 148 group, measured from the photo; How Design sits behind Eames
   const books = [
-    { n: "book-design", by: "Charlotte & Peter Fiell", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
-    { n: "book-how", by: "Sarah Hyndman", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
-    { n: "book-eames", by: "Gloria Koenig", l: 180, t: 20, w: 82, h: 127, tilt: 4 },
+    { n: "book-design", by: "Charlotte & Peter Fiell", txt: "An A to Z of the designers, movements and objects that shaped the last century of design.", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
+    { n: "book-how", by: "Sarah Hyndman", txt: "How colour, shape, type and packaging quietly change what we feel and choose.", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
+    { n: "book-eames", by: "Gloria Koenig", txt: "The work of Charles and Ray Eames, from moulded plywood chairs to films and their own house.", l: 180, t: 20, w: 82, h: 127, tilt: 4 },
   ];
   return (
     <div className="so so-books" style={{ left: 330, top: 372, width: 260, height: 148 }}>
       {about.shelf.books.slice(0, 3).map((b, i) => (
-        <a key={b.title} href={b.href} target="_blank" rel="noopener noreferrer" className="book"
+        <div key={b.title} tabIndex={0} className="book"
           style={{ left: books[i].l, top: books[i].t, width: books[i].w, height: books[i].h, ["--tilt" as string]: `${books[i].tilt}deg`, zIndex: i + 1 }}
-          aria-label={`A book I love: ${b.title}`}>
-          <span className="tip">{b.title} · {books[i].by} ↗</span>
+          aria-label={`A book I love: ${b.title} by ${books[i].by}. ${books[i].txt}`}>
+          <span className="tip tip-book"><b>{b.title}</b><em>{books[i].by}</em>{books[i].txt}</span>
           <img src={img(books[i].n)} alt="" />
-        </a>
+        </div>
       ))}
     </div>
   );
