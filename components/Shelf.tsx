@@ -67,8 +67,14 @@ function MemoryGame() {
   const [up, setUp] = useState<number[]>([]);
   const [won, setWon] = useState<string[]>([]);
   const [moves, setMoves] = useState(0);
+  const [peek, setPeek] = useState(3); // show every tile for 3 seconds first
+  useEffect(() => {
+    if (peek <= 0) return;
+    const t = setTimeout(() => setPeek((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [peek]);
   const flip = (i: number) => {
-    if (up.length === 2 || up.includes(i) || won.includes(cards[i].f)) return;
+    if (peek > 0 || up.length === 2 || up.includes(i) || won.includes(cards[i].f)) return;
     const next = [...up, i];
     setUp(next);
     if (next.length === 2) {
@@ -79,13 +85,13 @@ function MemoryGame() {
     }
   };
   const done = won.length === FACES.length;
-  const reset = () => { setCards(deal()); setUp([]); setWon([]); setMoves(0); };
+  const reset = () => { setCards(deal()); setUp([]); setWon([]); setMoves(0); setPeek(3); };
   return (
     <div className="mg">
-      <div className="mg-bar"><span className="cap">{won.length} of {FACES.length} pairs</span><span className="cap">{moves} moves</span></div>
+      <div className="mg-bar"><span className="cap">{won.length} of {FACES.length} pairs</span><span className="cap">{peek > 0 ? `Memorise… ${peek}` : `${moves} moves`}</span></div>
       <div className="mg-grid">
         {cards.map((c, i) => {
-          const shown = up.includes(i) || won.includes(c.f);
+          const shown = peek > 0 || up.includes(i) || won.includes(c.f);
           return (
             <button key={c.k} type="button" className={`mg-t${shown ? " up" : ""}${won.includes(c.f) ? " won" : ""}`} onClick={() => flip(i)} aria-label={shown ? c.f : "Hidden tile"}>
               <span className="mg-in">
