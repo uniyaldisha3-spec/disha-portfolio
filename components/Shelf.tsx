@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { site, about } from "@/content/site";
 import { asset } from "./proto/asset";
-import { ART, ART_KEYS } from "./memoryArt";
 
 function useNow() {
   const [now, setNow] = useState<Date | null>(null);
@@ -61,7 +60,7 @@ const FACTS = [
 const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
 
 /** Memory game: six pairs of illustrated tiles */
-const FACES = ART_KEYS;
+const FACES = ["gumball", "moon", "cat", "mushroom", "fishbowl", "teapot"];
 const deal = () => [...FACES, ...FACES].map((f, i) => ({ f, k: i, r: Math.random() })).sort((x, y) => x.r - y.r);
 function MemoryGame() {
   const [cards, setCards] = useState(() => deal());
@@ -97,7 +96,7 @@ function MemoryGame() {
             <button key={c.k} type="button" className={`mg-t${shown ? " up" : ""}${won.includes(c.f) ? " won" : ""}`} onClick={() => flip(i)} aria-label={shown ? c.f : "Hidden tile"}>
               <span className="mg-in">
                 <span className="mg-back" />
-                <span className="mg-face">{ART[c.f]}</span>
+                <span className="mg-face"><img src={asset(`memory/${c.f}.webp`)} alt="" /></span>
               </span>
             </button>
           );
