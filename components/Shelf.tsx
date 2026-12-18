@@ -29,13 +29,6 @@ function Note({ x, y, w = 240, children, onClose }: { x: number; y: number; w?: 
   );
 }
 
-const DAY = [
-  ["9:00", "Sketching on paper, coffee first"],
-  ["11:00", "Research calls and notes"],
-  ["14:00", "Prototyping in Figma"],
-  ["18:00", "Testing with real people"],
-  ["23:00", "One more iteration…"],
-];
 const PROCESS = ["Listen first", "Find the hardest moment", "Sketch many, keep one", "Prototype early", "Test with real people", "Keep it calm"];
 const TAKEAWAYS = [
   "Good design outlives its trend. I try to make things that still make sense in ten years.",
@@ -105,7 +98,7 @@ function BubbleGame() {
   );
 }
 
-function Clock({ active, toggle }: Act) {
+function Clock() {
   const now = useNow();
   let h = 0, m = 0, s = 0, label = "";
   if (now) {
@@ -117,8 +110,7 @@ function Clock({ active, toggle }: Act) {
     label = new Intl.DateTimeFormat("en-US", { timeZone: site.timeZone, hour: "numeric", minute: "2-digit" }).format(now);
   }
   return (
-    <div className={`so so-clock${active === "clock" ? " spin" : ""}`} role="button" tabIndex={0} aria-label={label ? `My local time is ${label} in ${site.cityLabel}. Open a day in my life` : "Clock"} style={{ left: 375, top: 6 }} onClick={() => toggle("clock")}>
-      <span className="tip">A day in my life</span>
+    <div className="so so-clock" role="img" aria-label={label ? `My local time is ${label} in ${site.cityLabel}` : "Clock"} style={{ left: 375, top: 6 }}>
       <div className="face">
         <img src={img("clock")} alt="" />
         <svg viewBox="0 0 100 100" aria-hidden>
@@ -129,12 +121,6 @@ function Clock({ active, toggle }: Act) {
         </svg>
       </div>
       <span className="clock-label"><span aria-hidden>{site.flag}</span> {label || "—"}</span>
-      {active === "clock" && (
-        <Note x={190} y={10} w={250} onClose={() => toggle("clock")}>
-          <b className="so-note-t">A day in my life</b>
-          <ul className="so-day">{DAY.map(([t, d]) => <li key={t}><span>{t}</span>{d}</li>)}</ul>
-        </Note>
-      )}
     </div>
   );
 }
@@ -198,7 +184,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           {[40, 320, 600, 880].map((x) => <i key={x} className="post" style={{ left: x }} />)}
           {[300, 520, 740].map((y) => [44, 324, 604].map((x) => <b key={`${x}-${y}`} className="glass" style={{ left: x, top: y, width: 272 }} />))}
         </div>
-        <Clock {...act} />
+        <Clock />
         <Lamp />
         <Books {...act} />
         <div className={`so so-plant${active === "plant" ? " grow" : ""}`} role="button" tabIndex={0} aria-label="A juniper bonsai. Click to see how I work" style={{ left: 650, top: 320, width: 181, height: 200 }}

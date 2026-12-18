@@ -282,8 +282,6 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .so-day span { color: var(--c44); font-variant-numeric: tabular-nums; }
 .so-steps { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; color: #333; }
 .so-steps li.new { animation: noteIn .4s both; font-weight: 600; color: var(--ink); }
-.so-clock { cursor: pointer; }
-.so-clock.spin svg line { animation: handSpin .9s cubic-bezier(.3,.1,.2,1); transform-box: view-box; transform-origin: 50px 50px; }
 @keyframes handSpin { from { rotate: -360deg; } }
 .so-plant.grow > img { animation: sway 1.4s ease-in-out, grow .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes grow { 40% { transform: scale(1.06); } }
