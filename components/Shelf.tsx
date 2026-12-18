@@ -60,19 +60,30 @@ const FACTS = [
 const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
 
 /** Memory game: six pairs of illustrated tiles */
-const FACES = ["gumball", "moon", "cat", "mushroom", "fishbowl", "teapot"];
-const deal = () => [...FACES, ...FACES].map((f, i) => ({ f, k: i, r: Math.random() })).sort((x, y) => x.r - y.r);
+const FACES = ["gumball", "moon", "cat", "mushroom", "fishbowl", "teapot", "dog", "sun"];
+const LEVELS = [
+  { name: "Easy", pairs: 3, cols: 3, peek: 3 },
+  { name: "Medium", pairs: 6, cols: 4, peek: 3 },
+  { name: "Hard", pairs: 8, cols: 4, peek: 4 },
+];
+const deal = (n: number) => {
+  const pick = [...FACES].sort(() => Math.random() - 0.5).slice(0, n);
+  return [...pick, ...pick].map((f, i) => ({ f, k: i, r: Math.random() })).sort((x, y) => x.r - y.r);
+};
 function MemoryGame() {
-  const [cards, setCards] = useState(() => deal());
+  const [lv, setLv] = useState(0);
+  const L = LEVELS[lv];
+  const [cards, setCards] = useState(() => deal(LEVELS[0].pairs));
   const [up, setUp] = useState<number[]>([]);
   const [won, setWon] = useState<string[]>([]);
   const [moves, setMoves] = useState(0);
-  const [peek, setPeek] = useState(3); // show every tile for 3 seconds first
+  const [peek, setPeek] = useState(LEVELS[0].peek);
   useEffect(() => {
     if (peek <= 0) return;
     const t = setTimeout(() => setPeek((n) => n - 1), 1000);
     return () => clearTimeout(t);
   }, [peek]);
+  const begin = (n: number) => { setLv(n); setCards(deal(LEVELS[n].pairs)); setUp([]); setWon([]); setMoves(0); setPeek(LEVELS[n].peek); };
   const flip = (i: number) => {
     if (peek > 0 || up.length === 2 || up.includes(i) || won.includes(cards[i].f)) return;
     const next = [...up, i];
@@ -84,16 +95,21 @@ function MemoryGame() {
       else setTimeout(() => setUp([]), 900);
     }
   };
-  const done = won.length === FACES.length;
-  const reset = () => { setCards(deal()); setUp([]); setWon([]); setMoves(0); setPeek(3); };
+  const done = won.length === L.pairs;
+  const par = L.pairs + Math.ceil(L.pairs / 2);
   return (
     <div className="mg">
-      <div className="mg-bar"><span className="cap">{won.length} of {FACES.length} pairs</span><span className="cap">{peek > 0 ? `Memorise… ${peek}` : `${moves} moves`}</span></div>
-      <div className="mg-grid">
+      <div className="mg-levels" role="tablist" aria-label="Level">
+        {LEVELS.map((x, i) => (
+          <button key={x.name} type="button" role="tab" aria-selected={i === lv} className={i === lv ? "on" : ""} onClick={() => begin(i)}>{x.name}</button>
+        ))}
+      </div>
+      <div className="mg-bar"><span className="cap">{won.length} of {L.pairs} pairs</span><span className="cap">{peek > 0 ? `Memorise… ${peek}` : `${moves} moves`}</span></div>
+      <div className="mg-grid" style={{ gridTemplateColumns: `repeat(${L.cols}, 1fr)` }}>
         {cards.map((c, i) => {
           const shown = peek > 0 || up.includes(i) || won.includes(c.f);
           return (
-            <button key={c.k} type="button" className={`mg-t${shown ? " up" : ""}${won.includes(c.f) ? " won" : ""}`} onClick={() => flip(i)} aria-label={shown ? c.f : "Hidden tile"}>
+            <button key={`${lv}-${c.k}`} type="button" className={`mg-t${shown ? " up" : ""}${won.includes(c.f) ? " won" : ""}`} onClick={() => flip(i)} aria-label={shown ? c.f : "Hidden tile"}>
               <span className="mg-in">
                 <span className="mg-back" />
                 <span className="mg-face"><img src={asset(`memory/${c.f}.webp`)} alt="" /></span>
@@ -103,9 +119,12 @@ function MemoryGame() {
         })}
         {done && (
           <div className="mg-done">
-            <b>All matched in {moves} moves</b>
-            <span>{moves <= 8 ? "Sharp memory." : moves <= 12 ? "Nicely done." : "Got there!"}</span>
-            <button type="button" className="glass-btn" onClick={reset}>Play again</button>
+            <b>{L.name} cleared in {moves} moves</b>
+            <span>{moves <= par ? "Sharp memory." : "Nicely done."}</span>
+            <div className="mg-done-btns">
+              <button type="button" className="glass-btn" onClick={() => begin(lv)}>Play again</button>
+              {lv < LEVELS.length - 1 && <button type="button" className="glass-btn hi" onClick={() => begin(lv + 1)}>Next level</button>}
+            </div>
           </div>
         )}
       </div>
