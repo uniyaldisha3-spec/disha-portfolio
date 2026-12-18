@@ -344,10 +344,10 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .mg-back { background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14);
   background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.2px), linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); background-size: 8px 8px, 100% 100%; }
 .mg-t:hover .mg-back { background-color: rgba(255,255,255,.06); }
-.mg-face { transform: rotateY(180deg); display: grid; place-items: center; padding: 8%; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.mg-face { transform: rotateY(180deg); overflow: hidden; box-shadow: 0 6px 14px -6px rgba(0,0,0,.35); }
+.mg-face svg { display: block; width: 100%; height: 100%; }
 .mg-face img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.mg-t.won .mg-face { box-shadow: inset 0 0 0 2px rgba(191,242,162,.9); }
-.mg-face img { filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+.mg-t.won .mg-face { box-shadow: 0 0 0 2px rgba(191,242,162,.95), 0 6px 14px -6px rgba(0,0,0,.35); }
 .mg-done { position: absolute; inset: -4px; border-radius: 18px; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center;
   background: rgba(74,80,88,.72); --bf: blur(10px); backdrop-filter: var(--bf); animation: noteIn .4s both; }
 .mg-done b { font-size: 18px; font-weight: 600; }

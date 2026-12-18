@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { site, about } from "@/content/site";
 import { asset } from "./proto/asset";
+import { ART, ART_KEYS } from "./memoryArt";
 
 function useNow() {
   const [now, setNow] = useState<Date | null>(null);
@@ -59,8 +60,8 @@ const FACTS = [
 
 const SONG = { title: "Hard Times", artist: "Paramore", href: "https://music.apple.com/search?term=Paramore%20Hard%20Times" };
 
-/** Memory game: six pairs of tiles showing my own designs */
-const FACES = ["icon-blu", "blu-cloud", "blu-breathe", "blu-watch", "saath-fd", "calendar"];
+/** Memory game: six pairs of illustrated tiles */
+const FACES = ART_KEYS;
 const deal = () => [...FACES, ...FACES].map((f, i) => ({ f, k: i, r: Math.random() })).sort((x, y) => x.r - y.r);
 function MemoryGame() {
   const [cards, setCards] = useState(() => deal());
@@ -96,7 +97,7 @@ function MemoryGame() {
             <button key={c.k} type="button" className={`mg-t${shown ? " up" : ""}${won.includes(c.f) ? " won" : ""}`} onClick={() => flip(i)} aria-label={shown ? c.f : "Hidden tile"}>
               <span className="mg-in">
                 <span className="mg-back" />
-                <span className="mg-face"><img src={asset(`sketches/${c.f}.webp`)} alt="" /></span>
+                <span className="mg-face">{ART[c.f]}</span>
               </span>
             </button>
           );
@@ -223,7 +224,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
             <div className="so-mr">
               <span className="so-mr-k">Mixed reality</span>
               <b>Hi, I’m Disha</b>
-              <p>Glass windows in your own room, like the ones I design for Meta Quest. Fancy a quick round of memory with tiles from my work?</p>
+              <p>Glass windows in your own room, like the ones I design for Meta Quest. Fancy a quick round of memory?</p>
               <MemoryGame />
             </div>
             <button type="button" className="so-mr-orn" onClick={() => setActive(null)}>Take it off</button>
