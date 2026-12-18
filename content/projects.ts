@@ -62,7 +62,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "View Figma file & prototype", href: "https://www.figma.com/design/nAB526n0LByD7TVfveHT82/BLU?node-id=3-11304&p=f&t=5rKz2ycrOH1GfRVh-0" },
-      { label: "Open coded prototype", href: "https://claude.ai/artifact/8zfKAb8X2esWMdoPPKGvuP" },
+      { label: "Open coded prototype", href: "/blu-prototype/index.html" },
     ],
     sections: [
       { title: "Where this began", inOverview: true, fallback: [

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blu prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, clinical-clean; a shipped product, not a mock.
+   IDEA: the real Blu apps running on a phone and a clinic laptop, side by side with a guide.
+   PICTURE: the device itself, centred and large; a "try this" rail beside it.
+   COLOUR and TYPE: Blu palette only (green #B8EE98, pink #F0C8E2, sky #B5D8F7, ink, page #FCFCFA), DM Sans.
+   LAYOUT: journeys start screen, then device stage with a slim top bar; phone fills the screen on mobile. */
+:root{color-scheme:light dark;--bg:light-dark(#EEF0EC,#121312);--shell-ink:light-dark(#161616,#F3F3F1);--shell-mut:light-dark(#5C5C5C,#A9A9A5);--shell-card:light-dark(#FFFFFF,#1E1F1E);
+--ink:#161616;--mut:#5C5C5C;--line:#D6D6D2;--card:#F1F1EF;--page:#FCFCFA;--w:#fff;--g:#B8EE98;--p:#F0C8E2;--b:#B5D8F7;--gt:#E9F8DF;--pt:#FBEAF3;--bt:#E7F2FC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--shell-ink);font:15px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid #161616;outline-offset:2px}
+svg{display:block;flex:none}
+/* ---------- shell ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.top .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.jseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--shell-card);margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.jseg button{height:34px;padding:0 14px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--shell-ink)}
+.jseg button.on{background:#161616;color:#fff}
+.tbtn{height:36px;padding:0 14px;border-radius:999px;font-weight:600;font-size:13px;box-shadow:inset 0 0 0 1.25px var(--shell-ink);white-space:nowrap}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:12px 16px 40px}
+.guide{width:300px;padding-top:40px}
+.guide h2{font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}
+.guide p{margin:0 0 20px;color:var(--shell-mut)}
+.try{display:flex;flex-direction:column;gap:8px}
+.try button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;background:var(--shell-card);font-weight:600;font-size:14px}
+.try button span.n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#161616;font-size:12px;flex:none}
+.guide small{display:block;margin-top:18px;color:var(--shell-mut);font-size:13px}
+.devwrap{flex:none}
+/* ---------- start ---------- */
+.start{min-height:100vh;background:var(--b);color:var(--ink);padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.start .in{max-width:1180px;margin:0 auto}
+.start .eyebrow{font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.start h1{font-weight:500;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.045em;margin:28px 0 18px;max-width:14ch;text-wrap:balance}
+.start .lede{font-size:clamp(16px,1.6vw,19px);max-width:56ch;margin:0 0 40px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.jcard{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:32px;text-align:left;min-height:250px;transition:transform .2s}
+.jcard:hover{transform:translateY(-3px)}
+.jcard .num{font-weight:500;font-size:44px;letter-spacing:-.04em;line-height:1}
+.jcard h3{margin:auto 0 0;font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.jcard p{margin:0;font-size:14px;opacity:.8}
+.jcard .go{margin-top:8px;align-self:flex-start}
+.start .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.start .meta span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.6);font-weight:600;font-size:13px}
+/* ---------- phone ---------- */
+.phone{width:393px;height:852px;border-radius:52px;background:var(--page);position:relative;overflow:hidden;color:var(--ink);box-shadow:0 0 0 10px #161616,0 30px 80px rgba(0,0,0,.25);transform-origin:top left}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:15px;z-index:6;pointer-events:none}
+.phone.dark .sbar{color:#fff}
+.vp{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:58px 20px 40px}
+.vp::-webkit-scrollbar{display:none}
+.vp.tabbed{padding-bottom:124px}
+.hind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#161616;z-index:7}
+.phone.dark .hind{background:#fff}
+.tabbar{position:absolute;left:14px;right:14px;bottom:22px;height:66px;border-radius:28px;background:#161616;display:flex;justify-content:space-around;align-items:center;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-weight:500;font-size:11px;min-width:52px;height:56px;justify-content:center}
+.tabbar button.on{color:var(--g)}
+.scrim{position:absolute;inset:0;background:rgba(22,22,22,.45);z-index:8;animation:fade .25s}
+.under{pointer-events:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--page);border-radius:36px 36px 0 0;z-index:9;padding:12px 20px 40px;animation:up .32s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+@keyframes pushin{from{transform:translateX(36px);opacity:0}}
+@keyframes backin{from{transform:translateX(-36px);opacity:0}}
+.a-push{animation:pushin .28s cubic-bezier(.2,.8,.2,1)}.a-back{animation:backin .28s cubic-bezier(.2,.8,.2,1)}.a-fade{animation:fade .22s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- app UI ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:16px;gap:10px}
+.nav .l{display:flex;align-items:center;gap:12px}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;margin-left:-8px}
+.ib.r{margin:0 -8px 0 0}
+.h1{font-weight:500;font-size:32px;line-height:1.08;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.h2{font-weight:500;font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:0}
+.sub{font-size:13px;color:var(--mut);margin:6px 0 0}
+.mut{color:var(--mut)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
+.sh b{font-weight:500;font-size:18px;letter-spacing:-.02em}
+.sh button,.sh span{font-size:13px;color:var(--mut);font-weight:500}
+.card{background:var(--card);border-radius:28px;padding:20px 22px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.hrow{display:flex;align-items:center;gap:10px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ov{font-size:12px;font-weight:600}
+.t15{font-size:15px;font-weight:600}
+.t13{font-size:13px}
+.t12{font-size:12px}
+.big{font-weight:400;letter-spacing:-.04em;line-height:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .12s,opacity .12s;flex:none}
+.b:active{transform:scale(.97)}.b:hover{opacity:.88}
+.b.L{height:48px;padding:0 20px;font-size:15px;width:100%}
+.b.C{height:40px;padding:0 18px;font-size:14px}
+.b.S{height:34px;padding:0 14px;font-size:13px}
+.b.R{height:30px;padding:0 12px;font-size:12px}
+.b.full{width:100%}
+.b.p{background:#161616;color:#fff}
+.b.s{box-shadow:inset 0 0 0 1.25px #161616;color:#161616}
+.b.i{background:#fff;color:#161616}
+.b.is{box-shadow:inset 0 0 0 1.25px #fff;color:#fff}
+.b.gh{height:32px;padding:0 14px;font-size:13px;box-shadow:inset 0 0 0 1.25px currentColor}
+.link{font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--g);box-shadow:none}
+.chip.cat-b.on{background:var(--b)}.chip.cat-p.on{background:var(--p)}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;width:100%;text-align:left}
+.row .tx{flex:1}
+.row .tt{font-weight:600;font-size:15px}
+.row .ts{font-size:12px;color:var(--mut)}
+.bar{height:6px;border-radius:3px;background:rgba(22,22,22,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card)}
+.seg button{flex:1;height:32px;border-radius:999px;font-weight:600;font-size:13px}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tog{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s,background .2s}
+.tog.on{background:#161616}.tog.on::after{left:21px;background:var(--g)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:var(--mut)}
+.inp{height:52px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:0 18px;font-size:16px;font-weight:500;width:100%}
+.inp:focus{outline:none;border-color:#161616}
+textarea.inp{height:96px;padding:14px 18px;resize:none}
+.bubble{max-width:82%;padding:12px 16px;border-radius:22px;font-size:14px;line-height:1.45}
+.dots-week{display:flex;justify-content:space-between}
+.dots-week div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600}
+.dots-week i{width:8px;height:8px;border-radius:50%}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#161616;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:13px;z-index:50;animation:fade .2s;max-width:90vw;text-align:center}
+.banded{border-radius:20px;background:#fff;overflow:hidden}
+.banded .bh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-weight:600;font-size:14px}
+.banded .bb{padding:10px 16px 12px;font-size:13px;color:var(--mut)}
+.prog{display:flex;gap:6px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:#161616}
+.opt{display:flex;align-items:center;gap:12px;padding:0 18px;height:52px;border-radius:18px;background:var(--card);font-weight:600;font-size:14px;width:100%;text-align:left}
+.opt i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;flex:none}
+.opt.on{background:#161616;color:#fff}.opt.on i{background:var(--g);box-shadow:none}
+/* ---------- web ---------- */
+.webwrap{transform-origin:top left}
+.web{width:1440px;min-height:1024px;background:var(--page);color:var(--ink);border-radius:24px;display:flex;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.side{width:216px;margin:16px 0 16px 16px;border-radius:24px;background:#161616;color:#fff;padding:22px 14px;display:flex;flex-direction:column;flex:none;position:sticky;top:16px;height:992px}
+.side .lbl{font-size:10px;font-weight:600;opacity:.5;margin:24px 12px 8px;letter-spacing:.04em}
+.side .it{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:999px;font-weight:500;font-size:14px;width:100%}
+.side .it.on{background:var(--p);color:#161616}
+.side .badge{margin-left:auto;background:var(--p);color:#161616;font-size:11px;font-weight:600;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.main{flex:1;padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px}
+.wtop{display:flex;align-items:center;justify-content:space-between}
+.search{display:flex;align-items:center;gap:10px;width:420px;height:44px;padding:0 18px;border-radius:999px;background:var(--card);color:var(--mut);font-size:14px}
+.wh1{font-weight:500;font-size:36px;letter-spacing:-.04em;line-height:1.05;margin:0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-size:12px;font-weight:600;color:var(--mut);text-align:left;padding:8px 6px}
+.tbl td{padding:10px 6px;border-top:1px solid #E6E6E2;vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:rgba(255,255,255,.6)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:12px;background:var(--pt);flex:none}
+.wgrid{display:grid;gap:20px}
+.otp{display:flex;gap:10px}.otp input{flex:1;height:64px;border-radius:18px;border:0;background:var(--g);text-align:center;font-size:26px;font-weight:500;width:0}
+.otp input:placeholder-shown{background:#fff;box-shadow:inset 0 0 0 1px #161616}
+.cal{position:relative;background:#fff;border-radius:32px;box-shadow:inset 0 0 0 1px #E4E4E0;overflow:hidden}
+.ev{position:absolute;border-radius:14px;padding:9px 11px;overflow:hidden;font-size:13px;font-weight:600;line-height:1.25;text-align:left}
+.ev small{display:block;font-weight:500;font-size:11px;opacity:.7}
+@media (max-width:980px){.guide{display:none}}
+@media (max-width:620px){
+ .top{padding:8px 10px;gap:8px}.top .brand span{display:none}.tbtn.rs{display:none}
+ .stage{padding:0}
+ .phone{border-radius:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+{
+const ICONS={"today":"403141512232526213236373041474841575163646567617375777182838586878","habits":"707142724373144474154575164676081828384858687888","care":"1121617102325282034383048415752666375748","you":"304050216122623343532535455565167607870888","add":"4041424304142434445464748445464748","back":"312213041424344454647484152637","next":"516273041424344454647484756657","chevron":"203142536455463728","close":"0080117122623353443555266617770888","search":"10203040015102520353045415253545657687","notifications":"40213141516112721373147415750686071727374757677787384858","settings":"2001112131416171812264051525355565758566","check":"817203631454254536","edit":"60705181427233632454154506360717081828","delete":"30405001112131415161718112721333537314345474153555751636567617772838485868","filter":"001020304050607080117122623353345435553656374757","share":"403141512242624304448405458506860787081828384858687888","download":"40414203438314447425456536465647081828384858687888","send":"4031415122426213437304448445464748","time":"2030405060117102428203438304445464840585068617772838485868","message":"001020304050607080018102820383048405152535455565758516261708","call":"001020012102220333144425557585366686478758687888","video":"021222324252820353738304546474840555758506162636465686","voice":"3040502161226223630424648405354555851676273747576748","partner":"1020607001315181023252821323637305152535556575850636568607375787","doctor":"3040503151325203132333536373830484051525355565758536563757384858","medicine":"1222324252627203435363738304445464748405455565758516263646566676","calendar":"107001112131415161718102820313233343536373830484052545658506860727476787081828384858687888","report":"0010203040500151610262720373042434445474057506263646567607770818283848586878","checkin":"203040506001112161718102223242526282038304648405255585063646860787081828384858687888","privacy":"20304050601171127203132333435363738304840545850646860787081828384858687888","consent":"4021315161021272820383048415752666375748","visible":"21314151611272034383043444548405458516762737475767","info":"20304050601171024282038304448405458506468617772838485868","warning":"40315132522343632444641545751676074787081828384858687888","help":"2030405060112161710212324252728203236383042464840525658506163646567686172767772838485868","insight":"4041324252233343536304142434445464748425354555653646564748","trend":"817213630424543545081828384858687888","morning":"0040801171324252236304142464748425653646561777084888","sleep":"20304050112102120313041405157585162666762737475767","breathe":"20304050601171023242528203236383042444648405256585063646568617772838485868","audio":"402141224262032343638304244464840525456585264666274748","journal":"1020304050607001117112324252720313731434445474051575167607177718283848586878","thoughts":"203040506011710282038314742535455565162608","great":"20304050601171022262820383048405253545556585063646568617772838485868","good":"20304050601171022262820383048405256585063646568617772838485868","okay":"20304050601171022262820383048405850626364656668617772838485868","low":"20304050601171022262820383048405354555850626668617772838485868","awful":"203040506011710232528203236383048405354555850626668617772838485868","bleeding":"4031513252236314740585068617772838485868","fever":"3040215122527223532454742535455516263646566617273747576728384858","appetite":"113151123252041424344454647484058516762737475767","feeding":"30405041223242526223632434446425652636466627672838485868","heartbeat":"42335304143454748415557556"};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- primitives ---------- */
+const ic=(n,s=20,c='currentColor')=>{const d=ICONS[n]||'';let o='';for(let i=0;i<d.length;i+=2){const x=parseInt(d[i],36),y=parseInt(d[i+1],36);o+=`<circle cx="${(2.667+x*5.333).toFixed(2)}" cy="${(2.667+y*5.333).toFixed(2)}" r="2"/>`;}return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="${c}" aria-hidden="true">${o}</svg>`;};
+const star=(s,col,n=12,inner=.86)=>{const R=s/2*.9,pts=[];for(let i=0;i<n*2;i++){const r=i%2?R*inner:R,a=Math.PI*i/n-Math.PI/2;pts.push((s/2+r*Math.cos(a)).toFixed(1)+','+(s/2+r*Math.sin(a)).toFixed(1));}return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><polygon points="${pts.join(' ')}" fill="${col}" stroke="${col}" stroke-width="${(s*.09).toFixed(1)}" stroke-linejoin="round"/></svg>`;};
+const shape=(s,col,inner,opts={})=>{const n=opts.flower?8:12,ir=opts.flower?.62:.86;return `<div style="position:relative;width:${s}px;height:${s}px;flex:none">${star(s,col,n,ir)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${inner}</div></div>`;};
+const ava=(ch,col='#F0C8E2',s=34)=>shape(s,col,`<b style="font-size:${Math.round(s*.38)}px;font-weight:600">${ch}</b>`);
+const cloud=(w,col='#B5D8F7',spark=true)=>`<svg width="${w}" height="${Math.round(w*.72)}" viewBox="0 0 100 72"><g fill="${col}"><circle cx="50" cy="30" r="24"/><circle cx="26" cy="44" r="18"/><circle cx="76" cy="44" r="18"/><rect x="8" y="40" width="84" height="26" rx="13"/></g>${spark?`<g fill="#161616" transform="translate(36 22) scale(.58)">${ic('insight',48,'#161616').replace(/<\/?svg[^>]*>/g,'')}</g>`:''}</svg>`;
+const B=(label,o={})=>{const k=o.k||'p',z=o.z||'S';const at=o.go?`data-go="${o.go}"`:o.act?`data-act="${o.act}"`:o.tab?`data-tab="${o.tab}"`:o.back?'data-back':o.toast?`data-toast="${esc(o.toast)}"`:'';return `<button class="b ${z} ${k}${o.full?' full':''}" ${at} ${o.attr||''}>${o.icon?ic(o.icon,z==='L'?18:15):''}${label}</button>`;};
+const tag=(t,c='#fff',fg='#161616')=>`<span class="tag" style="background:${c};color:${fg}">${t}</span>`;
+const bar=(pc,c)=>`<div class="bar"><i style="width:${pc}%;background:${c}"></i></div>`;
+const sh=(t,r='',go='')=>`<div class="sh"><b>${t}</b>${r?(go?`<button data-go="${go}">${r}</button>`:`<span>${r}</span>`):''}</div>`;
+const row=(icon,t,s,right='',go='',extra='')=>`<${go?'button':'div'} class="row" ${go?`data-go="${go}"`:''} ${extra}>${icon?ic(icon,20):''}<div class="tx"><div class="tt">${t}</div>${s?`<div class="ts">${s}</div>`:''}</div>${right}</${go?'button':'div'}>`;
+const chev=ic('next',16,'#5C5C5C');
+const gh=(dark)=>`<button class="b gh" data-go="help" style="color:${dark?'#fff':'#161616'}">Get help</button>`;
+const nav=(kind='back',mid='',dark=false,right=null)=>`<div class="nav"><div class="l">${kind?`<button class="ib" data-back aria-label="${kind}">${ic(kind,22,dark?'#fff':'#161616')}</button>`:''}</div>${mid?`<div class="t15" style="${dark?'color:#fff':''}">${mid}</div>`:''}${right===null?gh(dark):right}</div>`;
+const title=(t,s,right='')=>`<div class="between" style="align-items:flex-start;margin-bottom:22px"><div><h1 class="h1">${t}</h1>${s?`<p class="sub">${s}</p>`:''}</div>${right}</div>`;
+let toastT;const toast=m=>{document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200);};
+/* ---------- state ---------- */
+const st={view:'start',journey:null,stack:[],dir:'fade',mood:'good',behind:new Set(['Slept a bit more','Baby settled']),sym:new Set(['Anxious or worried','Exhausted',"Can't sleep even when baby sleeps"]),strength:2,dur:'1–2 weeks',taken:new Set(['Iron 65 mg','Vitamin D3']),epds:[1,1,2,2,1,2,1,2,1,1],q:0,journal:[['Wed 18 Nov','Arjun did the night feed. I slept five hours and felt like me again.','#B8EE98'],['Mon 16 Nov',"Cried in the shower. Didn't know why.",'#B5D8F7'],['Sat 14 Nov','Aarav smiled at me for the first time.','#F1F1EF']],chat:[],msgs:[],playing:true,breath:true,qs:['Is it okay that I don\'t feel bonded yet?','Should my iron dose change?'],tog:{},pDone:false,deck:0,seg:{},billF:'All',dashF:'All',ptab:'Overview',onbWho:'mum',ack:false};
+const T=(k,d=true)=>st.tog[k]===undefined?d:st.tog[k];
+/* ---------- mother screens ---------- */
+const S={};
+const MOODS=[['great','Great'],['good','Good'],['okay','Okay'],['low','Low'],['awful','Awful']];
+const ring=()=>{const days=['#fff','#B5D8F7','#F0C8E2','#fff','#fff','#fff','#fff'];const r=74,c=90;let o='';days.forEach((col,i)=>{const a0=(i/7)*2*Math.PI-Math.PI/2+.05,a1=((i+1)/7)*2*Math.PI-Math.PI/2-.05;const x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);o+=`<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" stroke="${col}" stroke-width="16" fill="none" stroke-linecap="round"/>`;});return `<svg width="180" height="180" viewBox="0 0 180 180">${o}</svg>`;};
+S.home={tab:'today',r:()=>`
+<div class="nav"><div class="l"><button data-go="you" aria-label="Profile">${ava('D')}</button></div><div class="hrow" style="gap:14px"><button class="ib r" data-go="notifs" aria-label="Notifications" style="margin:0">${ic('notifications',22)}</button>${gh()}</div></div>
+<h1 class="h1">Morning, Dee.</h1><p class="sub" style="margin-bottom:20px">Thu 19 Nov · Week 6 postpartum</p>
+<div class="card" style="background:var(--g)"><div class="between"><span class="ov">Your week</span><button class="t12 mut" data-go="mood">Mood</button></div>
+<button data-go="mood" style="display:block;margin:6px auto 4px;position:relative">${ring()}<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div class="big" style="font-size:52px">5</div><div class="t12" style="font-weight:500">of 7 good days</div></div></div></button>
+<div class="dots-week" style="margin:4px 0 16px">${['M','T','W','T','F','S','S'].map((d,i)=>`<div><i style="background:${['#fff','#B5D8F7','#F0C8E2','#fff','#fff','#fff','#fff'][i]}"></i>${d}</div>`).join('')}</div>
+<div class="between">${B('Check in · 10 sec',{z:'C',go:'checkin'})}<div class="hrow t12" style="gap:8px;font-weight:500">${[['#fff','Good'],['#B5D8F7','Okay'],['#F0C8E2','Low']].map(([c,l])=>`<span class="hrow" style="gap:4px"><i style="width:8px;height:8px;border-radius:50%;background:${c}"></i>${l}</span>`).join('')}</div></div></div>
+<div class="card" style="background:var(--p);margin-top:12px;position:relative;overflow:hidden"><div class="ov">Blu noticed</div><p style="font-size:17px;font-weight:500;margin:8px 0 14px;max-width:88%;line-height:1.35">Your mood dips after nights under 4 hours. Arjun has the 2 AM feed tonight.</p>${B('Talk it through',{go:'chat'})}<div style="position:absolute;right:-16px;bottom:18px;opacity:.9">${cloud(80,'#FBEAF3',false)}</div></div>
+${sh('Your signals','Last 14 days')}
+<div class="stack" style="gap:6px">${[['sleep','Sleep','avg per night','4h 50m',48,'sleep'],['good','Mood','good days','5 / 7',71,'mood'],['thoughts','Anxiety','logged this week','5×',50,'history'],['medicine','Medicines','taken on time','92%',92,'meds'],['checkin','Wellbeing','EPDS score','14 / 30',47,'results']].map(([i,t,s,v,pc,g])=>`<button class="row" data-go="${g}" style="flex-direction:column;align-items:stretch;gap:8px;padding:10px 0"><div class="between"><span class="hrow">${ic(i,20)}<b class="t15">${t}</b><span class="t12 mut">${s}</span></span><span class="hrow"><b class="t15">${v}</b>${chev}</span></div>${bar(pc,'#161616')}</button>`).join('')}</div>
+${sh('Today','Schedule','care')}
+<div class="grid2"><div class="card" style="background:var(--b);padding:16px 16px 14px"><div class="t12" style="font-weight:600">14:00</div><div class="t15" style="margin-top:6px">Video visit · Dr. Rao</div><div class="t12" style="margin-bottom:12px">Opens 1:55 PM</div>${B('Join',{go:'messages'})}</div><div class="card" style="background:var(--gt);padding:16px 16px 14px"><div class="t12" style="font-weight:600">21:00</div><div class="t15" style="margin-top:6px">Sertraline 50 mg</div><div class="t12" style="margin-bottom:12px">1 tablet · 1 of 3 left</div>${B('Remind',{act:'remind'})}</div></div>
+<div class="card between" style="margin-top:12px;padding:14px 16px">${ic('calendar',20)}<div style="flex:1"><div class="t15">Sat 21 Nov · 10:30 AM</div><div class="t12 mut">Visit with Dr. Rao · Riverside Clinic</div></div>${B('Prepare',{go:'prep'})}</div>
+${sh('For right now')}
+<div class="grid3">${[['breathe','Breathe','2 min','#E7F2FC','breathe'],['audio','Listen','5 min','#FBEAF3','audio'],['journal','Journal','1 line','#E9F8DF','journal']].map(([i,t,s,c,g])=>`<button class="card" data-go="${g}" style="background:${c};padding:16px;text-align:left;display:flex;flex-direction:column;gap:22px">${ic(i,22)}<div><div class="t15">${t}</div><div class="t12 mut">${s}</div></div></button>`).join('')}</div>`};
+S.habits={tab:'habits',r:()=>`
+${title('Habits','Thursday, 19 November',gh())}
+<div class="card hrow" style="background:var(--g);gap:16px">${shape(96,'#fff','<div class="big" style="font-size:40px;font-weight:500">3</div><div class="t12" style="font-weight:500">of 5 today</div>')}<div style="flex:1"><div class="ov">Check-ins</div><div class="t15" style="font-weight:500;margin:4px 0 10px">Two left: symptoms and medicine.</div><div class="prog">${[1,1,1,0,0].map(o=>`<i class="${o?'on':''}" style="${o?'':'background:#fff'}"></i>`).join('')}</div><div class="t12" style="margin-top:8px;font-weight:600">●●●● 4-day streak</div></div></div>
+<div class="card between" style="background:var(--p);margin-top:12px;padding:14px 16px">${ic('thoughts',20)}<div style="flex:1"><div class="t15">Up next · Symptoms</div><div class="t12">About 30 seconds</div></div>${B('Log',{go:'symptoms'})}</div>
+${sh('Check-ins','History','history')}
+<div class="card" style="padding:6px 18px">${row('good','Mood','Good · 9:40 AM','<span class="t12 mut">Logged</span>','mood')}${row('sleep','Sleep','6h 10m · from watch','<span class="t12 mut">Synced</span>','sleep')}${row('medicine','Medicine',st.taken.has('Calcium 500 mg')?'2 of 3 · next 21:00':'1 of 3 · next 14:00',st.taken.has('Calcium 500 mg')?'<span class="t12 mut">Logged</span>':B('Take',{act:'take',attr:'data-med="Calcium 500 mg"'}))}${row('thoughts','Symptoms','Not logged yet',B('To do',{go:'symptoms'}))}${row('heartbeat','Heart rate','72 bpm resting','<span class="t12 mut">Synced</span>','heart')}</div>
+${sh('Small habits','Edit')}
+<div style="position:relative;padding-top:10px"><div style="position:absolute;left:14px;right:14px;top:0;height:30px;border-radius:24px;background:#F0C8E2"></div><div style="position:absolute;left:7px;right:7px;top:5px;height:30px;border-radius:26px;background:#B8EE98"></div><div class="card" style="background:var(--b);position:relative"><div class="ov">Today</div><div style="font-size:22px;font-weight:500;letter-spacing:-.02em;margin:6px 0 4px">Rest when baby sleeps</div><div class="t13">Arjun has the 2 AM feed tonight</div><div class="hrow t12" style="margin-top:14px;font-weight:600"><button data-toast="Marked as done. Nice.">Done</button><span>1 of 5</span></div></div></div>
+${sh('This week')}
+<div class="card" style="padding:16px 18px"><div style="display:grid;grid-template-columns:80px repeat(7,1fr);gap:6px;align-items:center;font-size:12px"><span></span>${['M','T','W','T','F','S','S'].map(d=>`<span style="text-align:center;font-weight:600">${d}</span>`).join('')}${[['Mood','#B8EE98',[1,1,0,1,1,1,2]],['Sleep','#B5D8F7',[1,0,1,1,1,1,2]],['Medicine','#B8EE98',[1,1,1,1,0,1,2]],['Symptoms','#F0C8E2',[1,1,1,0,1,0,0]],['Water','#B5D8F7',[1,1,0,1,1,1,0]]].map(([n,c,v])=>`<span>${n}</span>${v.map(x=>`<i style="height:18px;border-radius:6px;background:${x===2?'#161616':x?c:'#fff'}"></i>`).join('')}`).join('')}</div></div>`};
+S.chat={dark:true,r:()=>`
+${nav('back','Blu',true)}
+<div style="text-align:center;color:#fff"><div style="display:flex;justify-content:center">${cloud(84)}</div><h1 class="h1" style="color:#fff;margin-top:10px">Your last 14 days.</h1><span class="tag" style="background:transparent;box-shadow:inset 0 0 0 1px #5C5C5C;color:#ccc;margin-top:10px">${ic('info',12,'#ccc')}&nbsp;Uses your logs · can't diagnose</span></div>
+<div class="stack" style="margin-top:20px" id="chatlog">
+<div class="bubble" style="background:var(--p);align-self:flex-end">Why do I feel so tired even when the baby sleeps?</div>
+<div style="color:#fff;font-size:14px;line-height:1.5"><div class="hrow" style="align-items:flex-start">${cloud(22,'#B5D8F7',false)}<span>That's common at week 6. Two things stand out in your logs:</span></div></div>
+<div class="grid2"><div class="card" style="background:var(--b);padding:14px 16px"><div class="big" style="font-size:28px;font-weight:500">4h 50m</div><div class="t12">avg sleep, broken</div></div><div class="card" style="background:var(--p);padding:14px 16px"><div class="big" style="font-size:28px;font-weight:500">10.2</div><div class="t12">Hb · slightly low</div></div></div>
+<div style="color:#fff;font-size:14px;line-height:1.5">Keep taking iron with vitamin C, and ask Dr. Rao on Saturday about a recheck.<div class="hrow t12" style="color:#aaa;margin-top:8px;gap:14px"><button data-toast="Thanks, noted.">Helpful</button><button data-toast="Thanks, we'll do better.">Not helpful</button><button class="link" style="color:var(--g)" data-act="addq">Add to visit notes</button></div></div>
+<div class="bubble" style="background:var(--p);align-self:flex-end">Honestly, I feel like I'm failing as a mum.</div>
+<div style="color:#fff;font-size:14px;line-height:1.5"><div class="hrow" style="align-items:flex-start">${cloud(22,'#B5D8F7',false)}<span>I'm really glad you told me. Many mums feel this way. It can be a sign of postpartum depression, which is common and treatable.</span></div></div>
+<div class="card" style="background:var(--g)"><div class="t15" style="margin-bottom:12px">Would you like to talk to someone now?</div><div class="stack" style="gap:8px">${B('Message Dr. Rao',{z:'C',full:1,go:'messages'})}${B('Call Tele MANAS · 14416',{z:'C',k:'s',full:1,toast:'Calling Tele MANAS 14416 (free, 24/7)'})}</div></div>
+${st.chat.map(([w,t])=>w==='me'?`<div class="bubble" style="background:var(--p);align-self:flex-end">${esc(t)}</div>`:`<div style="color:#fff;font-size:14px;line-height:1.5"><div class="hrow" style="align-items:flex-start">${cloud(22,'#B5D8F7',false)}<span>${esc(t)}</span></div></div>`).join('')}
+</div>
+<div class="chips" style="margin:16px 0 12px">${['What helps with low mood?','Tell Arjun how I feel'].map(t=>`<button class="chip" style="background:transparent;box-shadow:inset 0 0 0 1px #5C5C5C;color:#fff" data-act="ask" data-q="${esc(t)}">${t}</button>`).join('')}</div>
+<form class="hrow" data-form="chat" style="background:#2A2A2A;border-radius:999px;padding:6px 6px 6px 18px"><input name="m" placeholder="Type, or hold to talk" aria-label="Message Blu" style="flex:1;background:none;border:0;color:#fff;font-size:15px;outline:none">${B('Send',{k:'i',attr:'type="submit"'})}</form>`};
+S.checkin={r:()=>{const m=MOODS.find(x=>x[0]===st.mood);return `
+${nav('close')}
+<h1 class="h1">How are you, really?</h1><p class="sub">Ten seconds. Only you see it unless you share.</p>
+<div style="display:flex;justify-content:center;margin:26px 0 8px">${shape(140,{great:'#B8EE98',good:'#B8EE98',okay:'#B5D8F7',low:'#F0C8E2',awful:'#F0C8E2'}[st.mood],ic(st.mood,56),{flower:true})}</div>
+<div style="text-align:center;font-size:26px;font-weight:500;letter-spacing:-.02em">${m[1]}</div>
+<div class="between" style="margin:16px 4px 0">${MOODS.map(([k,l])=>`<button data-act="mood" data-m="${k}" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:${st.mood===k?700:500};color:${st.mood===k?'#161616':'#5C5C5C'};width:56px">${ic(k,30,st.mood===k?'#161616':'#8a8a86')}${l}${st.mood===k?'<i style="width:5px;height:5px;border-radius:50%;background:#161616"></i>':''}</button>`).join('')}</div>
+${sh("What's behind it?")}
+<div class="chips">${['Slept a bit more','Baby settled','Arjun helped','Got outside','Body aches','Worried'].map(t=>`<button class="chip${st.behind.has(t)?' on':''}" data-act="behind" data-v="${esc(t)}">${t}</button>`).join('')}</div>
+<button class="card hrow" style="background:var(--bt);margin-top:16px;width:100%;padding:14px 16px;text-align:left" data-toast="Recording… (prototype)">${ic('voice',20)}<div><div class="t15">Add a voice note</div><div class="t12 mut">Hold to talk · optional</div></div></button>
+<div class="hrow t12" style="background:var(--gt);border-radius:16px;padding:10px 14px;margin:10px 0 18px">${ic('visible',16)}Dr. Rao sees this · Arjun sees "${m[1]}"</div>
+${B('Save check-in',{z:'L',go:'saved'})}`;}};
+S.saved={tab:'today',r:()=>`
+<div class="nav"><button class="ib" data-tab="home" aria-label="Close">${ic('close',22)}</button>${gh()}</div>
+<div style="display:flex;justify-content:center">${shape(96,'#B8EE98','<b style="font-size:17px;font-weight:600">Saved</b>')}</div>
+<h1 class="h1" style="text-align:center;margin-top:14px">Check-in saved</h1><p class="sub" style="text-align:center">Thank you for taking a moment for yourself.</p>
+<div class="card" style="margin-top:20px;padding:16px 18px"><div class="between t12"><span class="mut">Today, ${new Date().getHours()}:${String(new Date().getMinutes()).padStart(2,'0')}</span><button class="t12" style="font-weight:600" data-go="symptoms">Edit</button></div><div class="chips" style="margin:10px 0">${[MOODS.find(x=>x[0]===st.mood)[1],...st.sym].slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><div class="t12">${['Mild','Noticeable','Moderate','Hard to manage','Severe'][st.strength]} · going on for ${st.dur}</div></div>
+<div class="card" style="background:var(--p);margin-top:12px"><div class="ov">Blu noticed</div><p style="font-size:17px;font-weight:500;margin:8px 0 6px;line-height:1.35">You've logged sleep trouble on 9 of the last 14 days.</p><p class="t12" style="margin:0 0 14px">When symptoms last more than two weeks, a short wellbeing check helps you and Dr. Rao see the full picture.</p>${B('Take the 3-min check',{go:'epds'})}</div>
+${sh('Right now, this might help')}
+<div class="grid2"><button class="card" data-go="breathe" style="text-align:left;padding:16px">${ic('breathe',22)}<div class="t15" style="margin-top:18px">Breathe with me</div><div class="t12 mut">1 min</div></button><button class="card" data-toast="Arjun got a gentle ask." style="text-align:left;padding:16px">${ic('partner',22)}<div class="t15" style="margin-top:18px">Tell Arjun</div><div class="t12 mut">Sends a gentle ask</div></button></div>
+<div style="margin-top:18px">${B('Done',{z:'L',k:'s',tab:'home'})}</div>`};
+S.logsheet={sheet:'home',r:()=>`
+<div class="between" style="margin-bottom:4px"><h2 class="h2">What would you like to log?</h2><button class="ib r" data-back aria-label="Close">${ic('close',20)}</button></div><p class="sub" style="margin:0 0 16px">Suggested for this morning</p>
+<div class="grid2"><button class="card" data-go="checkin" style="background:var(--g);text-align:left;padding:16px">${ic('good',24)}<div class="t15" style="margin-top:22px">Mood</div><div class="t12">How you feel right now · 10 sec</div></button><button class="card" data-go="symptoms" style="background:var(--p);text-align:left;padding:16px">${ic('thoughts',24)}<div class="t15" style="margin-top:22px">Symptoms</div><div class="t12">Body & mind · 30 sec</div></button></div>
+<div style="margin:8px 0 16px">${row('sleep','Sleep','Last night · 6h 10m · synced','<span class="t13" style="font-weight:600">Edit</span>','sleep')}${row('medicine','Medicine','Mark a dose as taken',chev,'meds')}${row('heartbeat','Heart','Take a manual reading',chev,'heart')}</div>
+${B('Hold to speak',{z:'L',icon:'voice',toast:'Listening… (prototype)'})}`};
+const CATS=[['Mood & feelings','cat-b',['Low or sad','Irritable or angry','Overwhelmed','Mood swings','Crying a lot',"Guilt, 'bad mum' feelings",'Hopeless','Numb or disconnected','Panic attacks',"Can't concentrate",'Pulling away from people']],['Thoughts','cat-p',['Scary or unwanted thoughts','Thoughts of harming myself']],['Body','',['Headache','Body aches','Dizziness','Nausea','Low appetite','Eating more than usual','Racing heart','Night sweats']],['Postpartum recovery','cat-p',['Heavy bleeding','Fever or chills','Breast pain or redness','Incision pain','Perineal pain','Pelvic pressure','Painful urination','Leg swelling or pain']],['Sleep','cat-b',['Trouble falling asleep','Waking often','Sleeping too much','Nightmares']]];
+S.symptoms={r:()=>`
+${nav('back')}
+<h1 class="h1">What are you noticing today?</h1><p class="sub">Tap everything that applies. There's no wrong answer.</p>
+<div class="hrow" style="height:44px;border-radius:999px;background:var(--card);padding:0 16px;margin:16px 0 12px">${ic('search',16,'#5C5C5C')}<input placeholder="Search symptoms, e.g. 'tired'" aria-label="Search symptoms" data-act="symsearch" style="border:0;background:none;flex:1;font-size:14px;outline:none"></div>
+<div class="card" style="padding:16px 18px"><div class="t12" style="font-weight:600;margin-bottom:10px">You often log</div><div class="chips">${['Anxious or worried','Exhausted',"Can't sleep even when baby sleeps"].map(t=>`<button class="chip${st.sym.has(t)?' on':''}" data-act="sym" data-v="${esc(t)}">${t}</button>`).join('')}</div></div>
+<div id="symcats">${CATS.map(([n,c,arr])=>`<div data-cat>${sh(n,arr.length+'')}<div class="chips">${arr.map(t=>`<button class="chip ${c}${st.sym.has(t)?' on':''}" data-act="sym" data-v="${esc(t)}">${t}</button>`).join('')}</div>${n==='Postpartum recovery'?`<div class="hrow t12" style="background:var(--pt);border-radius:16px;padding:12px 14px;margin-top:12px">${ic('warning',16)}May need a doctor today. Blu will tell you who to call.</div>`:''}</div>`).join('')}</div>
+<div style="position:sticky;bottom:0;margin-top:22px;padding-bottom:6px"><div class="between" style="background:#161616;color:#fff;border-radius:999px;padding:6px 6px 6px 20px"><b class="t13">${st.sym.size} selected</b><div class="hrow"><button class="t12" style="color:#ccc;margin-right:8px" data-act="symclear">Clear all</button>${B('Continue',{k:'i',act:'symgo'})}</div></div></div>`};
+S.more={sheet:'symptoms',r:()=>`
+<div class="between"><h2 class="h2">Tell us a bit more</h2><button class="ib r" data-back aria-label="Close">${ic('close',20)}</button></div>
+<div class="hrow chips" style="margin:12px 0 16px">${[...st.sym].slice(0,3).map(t=>`<span class="chip on">${esc(t.length>16?t.slice(0,14)+'…':t)}</span>`).join('')}<button class="t13" style="font-weight:600" data-back>Edit</button></div>
+<div class="card" style="padding:16px 18px"><div class="t15" style="margin-bottom:12px">How strong is it?</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${['Mild','Noticeable','Moderate','Hard to manage','Severe'].map((l,i)=>`<button data-act="strength" data-v="${i}" style="display:flex;flex-direction:column;gap:6px;align-items:center;font-size:10px;font-weight:${st.strength===i?700:500}"><i style="height:8px;width:100%;border-radius:4px;background:${i<=st.strength?'#F0C8E2':'#fff'}"></i>${l}</button>`).join('')}</div></div>
+<div class="card" style="padding:16px 18px;margin-top:12px"><div class="t15" style="margin-bottom:12px">How long has it been going on?</div><div class="chips">${['Just today','A few days','1–2 weeks','Longer'].map(t=>`<button class="chip${st.dur===t?' on':''}" data-act="dur" data-v="${t}">${t}</button>`).join('')}</div></div>
+<textarea class="inp" style="margin:12px 0 14px" placeholder="Anything else? (optional)" aria-label="Anything else"></textarea>
+${B('Save',{z:'L',go:'saved'})}`};
+S.safety={sheet:'symptoms',r:()=>`
+<div style="margin:6px 0 14px">${shape(52,'#F0C8E2','',{flower:true})}</div>
+<h2 class="h2">Thank you for telling us.</h2><p class="t13" style="margin:10px 0 16px">Thoughts of harming yourself can be part of postpartum depression. It isn't your fault, and you deserve support right now.</p>
+<div class="card stack" style="background:#161616;gap:10px">${B('Call Tele MANAS · 14416 (free, 24/7)',{z:'C',k:'i',full:1,toast:'Calling Tele MANAS 14416'})}${B('Message Dr. Rao now',{z:'C',k:'is',full:1,go:'messages'})}</div>
+<div class="card hrow" style="margin-top:12px;padding:14px 16px">${ava('A')}<div style="flex:1"><div class="t15">Ask Arjun to come</div><div class="t12 mut">Sends an urgent alert with your location</div></div>${tag('Sent','#161616','#fff')}</div>
+<p class="t12 mut" style="margin:14px 0 8px">Your care team has been told, as agreed in your safety settings.</p>
+<div class="between"><button class="link" data-toast="Calling 112">In danger now? Call 112</button><button class="link mut" data-tab="home">I'm safe · keep logging</button></div>`};
+S.help={r:()=>`
+<div class="nav"><button class="ib" data-back aria-label="Close">${ic('close',22)}</button></div>
+<h1 class="h1">You're not alone. Help is here, right now.</h1><p class="sub">If you're in danger or thinking about harming yourself or your baby, please call now.</p>
+<div class="card stack" style="background:#161616;margin-top:18px;padding:12px;gap:8px">${[['Call emergency services','112 · ambulance & police','#fff','#161616'],['Call Tele MANAS helpline','14416 · free, 24/7, many languages','#2a2a2a','#fff']].map(([t,s,bg,fg])=>`<div class="between" style="background:${bg};color:${fg};border-radius:20px;padding:14px 14px 14px 16px"><div><div class="t15">${t}</div><div class="t12" style="opacity:.7">${s}</div></div>${B('Call',{k:bg==='#fff'?'p':'i',toast:'Calling '+s.split(' ')[0]})}</div>`).join('')}</div>
+${sh('Reach your people')}
+<div>${row('','Ask Arjun to come now','Sends an urgent alert with your location',B('Alert',{toast:'Arjun has been alerted.'}),'','').replace('<div class="tx">',ava('A')+'<div class="tx">')}${row('','Message Dr. Rao (urgent)',"Goes to the on-call team if she's away",B('Message',{go:'messages'})).replace('<div class="tx">',ava('R','#B5D8F7')+'<div class="tx">')}</div>
+${sh('Calm your body first')}
+<div class="card hrow" style="background:var(--b);padding:14px 16px">${shape(40,'#fff','')}<div style="flex:1"><div class="t15">Breathe with me</div><div class="t12">1 min · follow the circle</div></div>${B('Start',{go:'breathe'})}</div>
+<div style="margin-top:8px">${row('privacy','My safety plan','Reasons to keep going, people to call, safe places',chev,'','data-toast="Your safety plan opens here."')}</div>
+<p class="t12 mut hrow" style="justify-content:center;margin-top:10px">${ic('info',14,'#5C5C5C')} Works offline. Calling never needs you to log in.</p>`};
+S.history={tab:'habits',r:()=>{const sg=st.seg.hist??1;return `
+${nav('back')}
+<h1 class="h1">Symptoms</h1><p class="sub" style="margin-bottom:16px">November · from your check-ins</p>
+<div class="seg" style="margin-bottom:14px">${['Week','Month','3 months'].map((t,i)=>`<button class="${sg===i?'on':''}" data-act="seg" data-k="hist" data-v="${i}">${t}</button>`).join('')}</div>
+<div class="grid3">${[['18','check-ins','#B8EE98'],['Moderate','usual level','#F0C8E2'],['2+ wks','sleep trouble','#B5D8F7']].map(([a,b,c])=>`<div class="card" style="background:${c};padding:14px"><div style="font-size:${a.length>3?17:26}px;font-weight:500;letter-spacing:-.02em">${a}</div><div class="t12">${b}</div></div>`).join('')}</div>
+${sh('Most logged')}
+<div class="stack" style="gap:14px">${[['Exhausted',14,'#F0C8E2'],["Can't sleep",11,'#B5D8F7'],['Anxious or worried',9,'#F0C8E2'],['Low appetite',5,'#B8EE98'],['Irritable',3,'#F0C8E2']].map(([t,n,c])=>`<div><div class="between t13" style="font-weight:600;margin-bottom:6px"><span>${t}</span><span>${n}×</span></div>${bar(n/14*100,c)}</div>`).join('')}</div>
+<div class="sh"><b>Severity</b><span>Darker = more severe</span></div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Array.from({length:20},(_,i)=>{const v=[0,1,0,2,0,0,1,3,2,0,1,1,3,0,0,0,1,3,3,1][i];return `<div style="height:30px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;background:${['#fff','#FBEAF3','#F0C8E2','#161616'][v]};color:${v===3?'#fff':'#161616'};box-shadow:${v?'none':'inset 0 0 0 1px #E4E4E0'}">${i+10}</div>`;}).join('')}</div>
+<div class="hrow" style="margin-top:20px">${B('Log symptoms',{z:'C',go:'symptoms',attr:'style="flex:1"'})}${B('Share',{z:'C',k:'s',go:'sharing'})}</div>`;}};
+const EQ=[['I could laugh and see the lighter side of things.',['As much as I always could','Not quite as much now','Definitely not so much now','Not at all']],['I looked forward to things with enjoyment.',['As much as I ever did','A bit less than I used to','Definitely less than I used to','Hardly at all']],['I blamed myself when things went wrong, more than I needed to.',['No, never','Not very often','Yes, some of the time','Yes, most of the time']],['I have been anxious or worried for no good reason.',['No, not at all','Hardly ever','Yes, sometimes','Yes, very often']],['I felt scared or panicky without a clear reason.',['No, not at all','No, not much','Yes, sometimes','Yes, quite a lot']],['Things have been piling up on me.',["No, I've coped as well as ever","Mostly I've coped well","Sometimes I haven't coped",'Most of the time I haven\'t coped']],['I have been so unhappy that sleeping has been hard.',['No, not at all','Not very often','Yes, sometimes','Yes, most of the time']],['I have felt sad or miserable.',['No, not at all','Not very often','Yes, quite often','Yes, most of the time']],['I have been so unhappy that I have been crying.',['No, never','Only occasionally','Yes, quite often','Yes, most of the time']],['The thought of harming myself has come to me.',['Never','Hardly ever','Sometimes','Quite often']]];
+S.epds={r:()=>{const q=st.q,[qt,opts]=EQ[q];return `
+<div class="nav"><button class="ib" data-tab="care" aria-label="Close">${ic('close',22)}</button><div class="t15">Wellbeing check</div>${gh()}</div>
+<div class="between t12" style="font-weight:600;margin-bottom:10px"><span>Question ${q+1} of 10</span><button data-tab="care" class="mut">Save & exit</button></div>
+<div class="prog" style="margin-bottom:16px">${EQ.map((_,i)=>`<i class="${i<=q?'on':''}"></i>`).join('')}</div>
+<div class="card" style="background:var(--b);padding:22px"><div class="t12" style="font-weight:600">In the past 7 days…</div><div style="font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-top:8px">${qt}</div></div>
+<div class="stack" style="margin:14px 0;gap:8px">${opts.map((o,i)=>`<button class="opt${st.epds[q]===i?' on':''}" data-act="epds" data-v="${i}"><i></i>${o}</button>`).join('')}</div>
+<div class="hrow t12" style="background:var(--gt);border-radius:16px;padding:12px 14px;margin-bottom:16px">${ic('info',16)}There are no right or wrong answers. Your progress is saved, so you can pause anytime.</div>
+${q===9?`<div class="t12 mut" style="margin:-6px 0 14px">If this thought is with you now, <button class="link" data-go="help">get help now</button>.</div>`:''}
+<div class="hrow">${q>0?B('Back',{z:'C',k:'s',act:'eprev'}):''}${B(q===9?'See results':'Next',{z:'C',act:'enext',attr:'style="flex:1"'})}</div>`;}};
+S.results={tab:'care',r:()=>{const sc=st.epds.reduce((a,b)=>a+b,0);const band=sc>=13?'Likely':sc>=10?'Possible':'Unlikely';return `
+${nav('back')}
+<h1 class="h1">Your results</h1><p class="sub" style="margin-bottom:18px">Wellbeing check (EPDS) · today</p>
+<div class="card" style="background:var(--bt);text-align:center;padding:24px 22px"><div style="width:120px;height:120px;border-radius:50%;background:var(--b);margin:0 auto;display:grid;place-items:center"><div><div class="big" style="font-size:44px;font-weight:500">${sc}</div><div class="t12">of 30</div></div></div>
+<div style="display:grid;grid-template-columns:10fr 3fr 18fr;gap:4px;margin:18px 0 6px">${['#B8EE98','#B5D8F7','#F0C8E2'].map((c,i)=>`<i style="height:6px;border-radius:3px;background:${c};opacity:${['Unlikely','Possible','Likely'][i]===band?1:.45}"></i>`).join('')}</div><div class="between" style="font-size:10px;color:#5C5C5C"><span>0–9 · Unlikely</span><span>10–12</span><span>13+ · Likely</span></div>
+<p style="font-size:17px;font-weight:500;margin:16px 0 6px;line-height:1.35">${sc>=13?'Your answers suggest you may be experiencing symptoms of postpartum depression.':sc>=10?'Your answers suggest some symptoms worth watching.':'Your answers suggest depression is unlikely right now.'}</p><p class="t12 mut" style="margin:0">This is common, and it's treatable. You haven't done anything wrong, and you're not alone.</p></div>
+<div class="card hrow" style="background:var(--pt);margin-top:12px;padding:14px 16px;align-items:flex-start">${ic('doctor',20)}<div><div class="t15">Shared with Dr. Rao</div><div class="t12">She'll reach out within 24 hours. You don't need to do anything right now.</div></div></div>
+${sh('What might help now')}
+${row('calendar','Book an earlier visit','Next available: tomorrow, 4:30 PM',chev,'prep')}${row('insight','Talk it through with Blu','Private, any time',chev,'chat')}${row('breathe','2-min breathing exercise','Calms your body first',chev,'breathe')}${row('partner','Let Arjun know','He\'ll see "Dee could use support"',chev,'','data-toast="Arjun will see: Dee could use support."')}
+${sh('Your scores over time','Every 4 weeks')}
+<div class="hrow" style="align-items:flex-end;justify-content:space-around;height:150px">${[['Aug',10],['Sep',12],['Oct',12],['Now',sc]].map(([m,v],i)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600">${v}<i style="width:30px;height:${v*6+10}px;border-radius:12px;background:${i===3?'#161616':'#B5D8F7'}"></i><span class="mut" style="font-weight:500">${m}</span></div>`).join('')}</div>
+<div class="between" style="margin-top:18px"><button class="link" data-go="help">Get help now</button>${B('Done',{k:'s',tab:'care'})}</div>`;}};
+S.care={tab:'care',r:()=>`
+${title('Care','Your visits, team and records',gh())}
+<div class="card" style="background:var(--p)"><div class="ov">Next visit · in 2 days · in person</div><div style="font-size:26px;font-weight:500;letter-spacing:-.03em;margin:6px 0 8px">Sat 21 Nov, 10:30 AM</div><div class="hrow t12" style="font-weight:500">${ava('R','#fff',26)}Dr. Meera Rao · Riverside Clinic</div><div class="hrow" style="margin-top:14px">${B('Prepare for visit',{go:'prep'})}${B('Reschedule',{k:'s',toast:'Reschedule options open here.'})}</div></div>
+<div class="card hrow" style="background:var(--b);margin-top:12px;padding:14px 16px">${ic('checkin',20)}<div style="flex:1"><div class="t15">Monthly wellbeing check</div><div class="t12">10 questions · 3 min</div></div>${B('Start',{act:'epdsStart'})}</div>
+${sh('Messages','See all','messages')}
+${row('','Dr. Rao','Thanks for logging it, Dee. Let\'s look at it…','<span class="t12 mut">2h</span>','messages').replace('<div class="tx">',ava('R','#B5D8F7',30)+'<div class="tx">')}
+${row('','Priya · Lactation','How is the latch feeling this week?','<span class="t12 mut">Mon</span>','messages').replace('<div class="tx">',ava('P','#B8EE98',30)+'<div class="tx">')}
+${sh('Records')}
+${row('report','November health report','Mood, sleep, symptoms',B('Share',{go:'sharing'}))}${row('medicine','Prescriptions','3 active',chev,'meds')}${row('calendar','Past visits','12 Nov · follow-up',chev,'records')}`};
+S.prep={r:()=>`
+${nav('back')}
+<h1 class="h1">Saturday, 21 Nov</h1><p class="sub">Dr. Meera Rao · OB-GYN · Riverside Clinic</p>
+<div class="chips" style="margin:14px 0 4px"><button class="chip" data-toast="Added to your calendar.">${ic('calendar',14)} Add to calendar</button><button class="chip" data-toast="Opening directions… (prototype)">Directions</button></div>
+${sh('What Dr. Rao will see','Last 4 weeks')}
+<div class="stack" style="gap:12px">${[['good','Mood','Mostly low–okay',45,'#F0C8E2'],['sleep','Sleep','Avg 4h 50m a night',48,'#B5D8F7'],['thoughts','Symptoms','Anxiety 5×, fatigue 4×',60,'#F0C8E2'],['checkin','Wellbeing score','EPDS 12 → 14',47,'#B5D8F7'],['medicine','Medicine','92% on time',92,'#B8EE98']].map(([i,t,s,p,c])=>`<div><div class="between" style="margin-bottom:6px"><span class="hrow t15">${ic(i,18)}${t}</span><span class="t12 mut">${s}</span></div>${bar(p,c)}</div>`).join('')}</div>
+${sh('Questions to ask')}
+<div class="card" style="padding:14px 18px"><div class="stack" style="gap:12px">${st.qs.map((q,i)=>`<div class="between" style="align-items:flex-start"><div><div class="t15" style="font-weight:500">${esc(q)}</div><div class="t12 mut">${i===0?'Suggested by Blu from your logs':'Added by you'}</div></div>${i===0?tag('Suggested','#F0C8E2'):''}</div>`).join('')}</div>
+<form data-form="q" class="hrow" style="margin-top:12px"><input class="inp" name="q" placeholder="+ Add your own question" style="height:42px;font-size:14px"><button class="b S p" type="submit">Add</button></form></div>
+<div class="card hrow" style="background:var(--gt);margin-top:12px;padding:12px 14px 12px 16px">${ic('share',18)}<div class="t13" style="flex:1;font-weight:600">Share summary with Dr. Rao</div>${B('Share',{toast:'Summary shared with Dr. Rao.'})}</div>
+${sh('Past visits')}
+${row('calendar','12 Nov · follow-up','Notes, 1 prescription',chev,'records')}${row('calendar','29 Oct · 3-week check','Notes, CBC ordered',chev,'records')}
+<div class="hrow" style="margin-top:18px">${B('Reschedule',{z:'L',k:'s',toast:'Reschedule options open here.',attr:'style="width:auto"'})}${B("Confirm I'll be there",{z:'L',act:'confirm'})}</div>`};
+S.records={r:()=>`
+${nav('back')}${title('Records','Reports, visits and results')}
+<div class="card" style="padding:6px 18px">${[['report','November health report','Mood, sleep, symptoms · 1 Dec'],['trend','CBC · 14 Nov','Hb 10.2 g/dL · slightly low'],['doctor','Visit notes · 12 Nov','Follow-up · sertraline 25 → 50 mg'],['doctor','Visit notes · 29 Oct','3-week check · CBC ordered'],['report','Discharge summary · 10 Oct','C-section · 38 weeks']].map(([i,t,s])=>row(i,t,s,ic('download',18),'',`data-toast="Opening ${esc(t)}…"`)).join('')}</div>
+<div style="margin-top:16px">${B('Share with Dr. Rao',{z:'L',k:'s',go:'sharing'})}</div>`};
+S.you={tab:'you',r:()=>`
+${title('You','',gh())}
+<div class="card hrow" style="gap:14px">${ava('D','#F0C8E2',56)}<div><div style="font-size:20px;font-weight:500">Dee Sharma</div><div class="t12 mut">Week 6 postpartum · baby Aarav, born 8 Oct</div></div></div>
+<div class="card" style="padding:6px 18px;margin-top:12px">${row('doctor','Clinical profile','Conditions, medicines, delivery',chev,'profile')}${row('privacy','Sharing & privacy','What Dr. Rao and Arjun see',chev,'sharing')}${row('notifications','Notifications','Reminders and alerts',chev,'notifs')}${row('report','Records','Reports and visit notes',chev,'records')}</div>
+<div class="card" style="padding:6px 18px;margin-top:12px">${row('partner','Arjun','Partner · connected',tag('Connected','#B8EE98'))}${row('help','My safety plan','People to call, safe places',chev,'help')}${row('settings','Settings','Language, units, devices',chev,'','data-toast="Settings open here."')}</div>
+<p class="t12 mut" style="text-align:center;margin-top:18px">Blu supports your care. It doesn't replace your doctor.</p>`};
+S.profile={tab:'you',r:()=>`
+${nav('back')}${title('Clinical profile','Shared with Dr. Rao')}
+<div class="chips" style="margin-bottom:6px">${tag('Allergy: Penicillin','#F0C8E2')}${tag('Blood group B+','#fff')}${tag('Anaemia','#B5D8F7')}</div>
+${sh('Conditions')}<div class="card" style="padding:6px 18px">${row('','Postpartum depression','Since Nov 2026',tag('Active','#F0C8E2'))}${row('','Iron-deficiency anaemia','Since Nov 2026',tag('Active','#F0C8E2'))}${row('','Generalised anxiety','2021',tag('Managed','#B5D8F7'))}</div>
+${sh('Medicines','','meds')}<div class="stack" style="gap:8px">${[['Sertraline 50 mg','1 tablet at night · since 12 Nov','#F0C8E2'],['Iron 65 mg','1 daily after breakfast','#B8EE98'],['Calcium 500 mg','1 daily with lunch','#B8EE98']].map(([a,b,c])=>`<div class="banded" style="background:var(--card)"><div class="bh" style="background:${c}">${a}</div><div class="bb">${b}</div></div>`).join('')}</div>
+${sh('Delivery')}<div class="card"><div class="between t13"><span class="mut">Type</span><b>C-section</b></div><div class="between t13" style="margin-top:8px"><span class="mut">Date</span><b>8 Oct 2026 · 38 weeks</b></div><div class="between t13" style="margin-top:8px"><span class="mut">Baby</span><b>Aarav · 3.1 kg</b></div></div>
+<div style="margin-top:16px">${B('Edit profile',{z:'L',k:'s',toast:'Editing opens here.'})}</div>`};
+S.sharing={tab:'you',r:()=>`
+${nav('back')}${title('Sharing & privacy','You decide who sees what. Change it any time.')}
+<div class="card" style="padding:14px 18px"><div style="display:grid;grid-template-columns:1fr 64px 64px;gap:12px;align-items:center"><span></span><span class="t12" style="text-align:center;font-weight:600">Dr. Rao</span><span class="t12" style="text-align:center;font-weight:600">Arjun</span>
+${[['Mood','m',1,1],['Symptoms','s',1,0],['Sleep','sl',1,1],['Medicines','md',1,0],['Wellbeing score','w',1,0],['Journal','j',0,0]].map(([n,k,d,a])=>`<span class="t15">${n}</span><button class="tog${T('d'+k,!!d)?' on':''}" data-act="tog" data-k="d${k}" data-d="${d}" style="justify-self:center" aria-label="${n} for Dr. Rao"></button><button class="tog${T('a'+k,!!a)?' on':''}" data-act="tog" data-k="a${k}" data-d="${a}" style="justify-self:center" aria-label="${n} for Arjun"></button>`).join('')}</div></div>
+<p class="t12 mut" style="margin:10px 4px 0">Arjun sees a one-word summary, never the details. Your journal is never shared.</p>
+${sh('Safety alerts')}<div class="card" style="padding:6px 18px">${row('warning','Tell my care team if I log harm thoughts','Recommended','<button class="tog'+(T('safe1')?' on':'')+'" data-act="tog" data-k="safe1" aria-label="Safety alert to care team"></button>')}${row('partner','Alert Arjun in an emergency','With your location','<button class="tog'+(T('safe2')?' on':'')+'" data-act="tog" data-k="safe2" aria-label="Alert Arjun"></button>')}</div>`};
+S.notifs={tab:'today',r:()=>`
+${nav('back')}${title('Notifications')}
+<div class="t12 mut" style="font-weight:600;margin-bottom:4px">Today</div>
+${row('','Dr. Rao replied','"Thanks for logging it, Dee…" · 2h','','messages').replace('<div class="tx">',ava('R','#B5D8F7',30)+'<div class="tx">')}
+${row('insight','Blu noticed a pattern','Mood dips after short nights · 7h','','chat')}${row('medicine','Sertraline at 21:00','Reminder set','','meds')}
+<div class="t12 mut" style="font-weight:600;margin:14px 0 4px">Yesterday</div>
+${row('checkin','Monthly wellbeing check is due','3 minutes','','','data-act="epdsStart"')}${row('partner','Arjun took the 2 AM feed','Logged by Arjun','','sleep')}
+${sh('Reminders')}<div class="card" style="padding:6px 18px">${[['Daily check-in','9:00 AM','n1'],['Medicine','At each dose','n2'],['Gentle nudges from Blu','Max once a day','n3']].map(([t,s,k])=>row('',t,s,`<button class="tog${T(k)?' on':''}" data-act="tog" data-k="${k}" aria-label="${t}"></button>`)).join('')}</div>`};
+S.heart={tab:'habits',bg:'#F0C8E2',r:()=>{const sg=st.seg.heart??0;return `
+${nav('back')}${title('Heart','From your Apple Watch')}
+<div class="seg" style="background:rgba(255,255,255,.5);margin-bottom:12px">${['Day','Week','Month'].map((t,i)=>`<button class="${sg===i?'on':''}" data-act="seg" data-k="heart" data-v="${i}">${t}</button>`).join('')}</div>
+<div class="card" style="background:#fff"><div class="between"><span class="t13" style="font-weight:600">Resting heart rate</span>${tag('Live · 2 min ago','#FBEAF3')}</div><div class="hrow" style="align-items:baseline;gap:6px;margin:8px 0"><span class="big" style="font-size:52px">${[72,74,71][sg]}</span><span class="t13">bpm</span></div>
+<svg viewBox="0 0 300 80" width="100%" height="80">${Array.from({length:24},(_,i)=>{const h=[3,2,3,2,2,3,4,5,6,5,4,5,7,6,5,6,8,7,6,5,6,7,5,9][i];return Array.from({length:h},(_,j)=>`<circle cx="${8+i*12.2}" cy="${74-j*7.5}" r="2.4" fill="${i===23?'#161616':'#F0C8E2'}"/>`).join('');}).join('')}</svg>
+<div class="between t12 mut"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>Now</span></div><p class="t13" style="margin:10px 0 0">Within your normal range (60–85 bpm)</p></div>
+<div class="grid3" style="margin-top:12px">${[['Average','76'],['Lowest','61'],['Highest','112']].map(([a,b])=>`<div class="card" style="background:rgba(255,255,255,.55);padding:14px"><div class="t12">${a}</div><div style="font-size:24px;font-weight:500">${b}<span class="t12"> bpm</span></div></div>`).join('')}</div>
+<div class="card" style="background:#fff;margin-top:12px"><div class="between"><span class="t13" style="font-weight:600">Stress indicator (HRV)</span>${tag('Lower than usual','#FBEAF3')}</div><div style="font-size:30px;margin:6px 0 10px">42 <span class="t12">ms</span></div>${bar(35,'#F0C8E2')}<div style="margin-top:14px">${B('Breathe for 2 min',{go:'breathe'})}</div></div>
+<div class="card" style="background:rgba(255,255,255,.55);margin-top:12px;padding:6px 18px">${row('heartbeat','Apple Watch connected','Last synced 2 min ago','<button class="t12" style="font-weight:600" data-toast="Device settings open here.">Manage</button>')}${row('notifications','Alert settings','',chev,'notifs')}</div>
+<div style="margin-top:14px">${B('Take a manual reading',{z:'L',toast:'Hold still… 74 bpm recorded.'})}</div>`;}};
+const MEDS=[['Morning',[['Iron 65 mg','After breakfast · 1 tablet','9:05'],['Vitamin D3','1000 IU · with breakfast','9:05']]],['Afternoon',[['Calcium 500 mg','With lunch · due 14:00']]],['Night',[['Sertraline 50 mg','Rx · 1 tablet · 21:00','',1]]]];
+S.meds={tab:'habits',bg:'#B8EE98',r:()=>{const n=st.taken.size;return `
+${nav('back')}${title('Medicine','Today · Thursday 19 Nov')}
+<div class="card hrow" style="background:#fff;gap:14px">${shape(76,'#B8EE98',`<b style="font-size:30px;font-weight:500">${n}</b><span class="t12">of 4</span>`,{flower:true})}<div style="flex:1"><div class="t12 mut">Taken today</div><div class="t15" style="font-weight:500;margin:4px 0 10px">${st.taken.has('Calcium 500 mg')?'Next: Sertraline 50 mg at night, due 21:00':'Next: Calcium 500 mg with lunch, due 14:00'}</div>${st.taken.has('Calcium 500 mg')?B('Remind me',{act:'remind'}):`<div class="hrow">${B('Take',{act:'take',attr:'data-med="Calcium 500 mg"'})}${B('Skip',{k:'s',toast:'Skipped. We\'ll remind you tomorrow.'})}</div>`}</div></div>
+${MEDS.map(([g,arr])=>`${sh(g)}<div class="card" style="background:#fff;padding:4px 16px">${arr.map(([m,s,,rx])=>row('medicine',m,s,st.taken.has(m)?tag('Taken '+(m.includes('Calcium')?'now':'9:05'),'#161616','#fff'):rx?B('Remind',{act:'remind'}):B('Take',{act:'take',attr:`data-med="${m}"`}))).join('')}</div>`).join('')}
+<div class="card hrow" style="background:#FBEAF3;margin-top:12px;padding:14px 16px">${ic('warning',20)}<div style="flex:1"><div class="t15">Iron is running low</div><div class="t12">About 4 days left</div></div>${B('Refill',{toast:'Refill request sent to Dr. Rao.'})}</div>
+<div class="card" style="background:#fff;margin-top:12px"><div class="between"><span class="t13" style="font-weight:600">This week</span><span><b style="font-size:24px;font-weight:500">92%</b> <span class="t12 mut">on time</span></span></div><div class="dots-week" style="margin-top:12px">${['M','T','W','T','F','S','S'].map((d,i)=>`<div><i style="width:22px;height:22px;background:${['#B8EE98','#B8EE98','#B8EE98','#FBEAF3','#B8EE98','#B8EE98','#161616'][i]}"></i>${d}</div>`).join('')}</div></div>`;}};
+S.tips={tab:'today',r:()=>`
+${nav('back')}${title('Tips for you','Picked from your logs this week')}
+<div class="chips" style="margin-bottom:14px">${['All','Sleep','Mood','Recovery','Feeding','Nutrition'].map((t,i)=>`<button class="chip${(st.seg.tips??0)===i?' on':''}" data-act="seg" data-k="tips" data-v="${i}">${t}</button>`).join('')}</div>
+<div class="stack">
+<div class="card" style="background:var(--b)"><div class="ov">Sleep · 4 min read</div><div style="font-size:22px;font-weight:500;letter-spacing:-.02em;margin:6px 0">Sharing night feeds: a simple plan</div><p class="t13" style="margin:0 0 14px">Because you've slept under 5 hours on 9 of the last 14 nights.</p><div class="hrow">${B('Share with Arjun',{toast:'Sent to Arjun.'})}${B('Save',{k:'s',toast:'Saved to your tips.'})}</div></div>
+<button class="card" style="background:var(--g);text-align:left" data-toast="Article opens here."><div class="ov">From your CBC report</div><div style="font-size:18px;font-weight:500;margin:6px 0 4px">Iron-rich meals for low Hb</div><div class="t12">Nutrition · 3 min</div></button>
+<button class="card" style="background:var(--p);text-align:left" data-go="audio"><div class="ov">You logged anxiety 5 times</div><div style="font-size:18px;font-weight:500;margin:6px 0 4px">Calming anxious mornings</div><div class="t12">Mood · 2 min audio</div></button>
+<button class="card" style="text-align:left" data-toast="Article opens here."><div class="ov">Week 6 after a C-section</div><div style="font-size:18px;font-weight:500;margin:6px 0 4px">What's normal at week 6</div><div class="t12">Recovery · 5 min</div></button>
+<div class="card between" style="padding:14px 16px"><span class="t13" style="font-weight:600">Are these tips useful?</span><div class="hrow">${B('Yes',{toast:'Thanks! We\'ll keep these coming.'})}${B('Not for me',{k:'s',toast:'Got it. We\'ll adjust.'})}</div></div></div>`};
+S.messages={tab:'care',r:()=>`
+<div class="nav"><button class="ib" data-back aria-label="Back">${ic('back',22)}</button>${gh()}</div>
+<div class="hrow" style="gap:12px;margin-bottom:16px">${ava('R','#B5D8F7',44)}<div><div style="font-size:20px;font-weight:500">Dr. Meera Rao</div><div class="t12 mut">OB-GYN · usually replies within 4 hours</div></div></div>
+<div class="stack" id="msglog"><div class="t12 mut" style="text-align:center">Yesterday</div>
+<div class="bubble" style="background:var(--p);align-self:flex-end">My sleep is still under 5 hours most nights. Is that why I feel so low?<div class="t12 mut" style="text-align:right;margin-top:4px">9:40 PM</div></div>
+<div class="t12 mut" style="text-align:center">Today</div>
+<div class="bubble" style="background:var(--card)">Thanks for logging it, Dee. Short, broken sleep and low mood often go together at week 6. Let's look at it properly on Saturday. I'll also recheck your Hb.<div class="t12 mut" style="margin-top:4px">9:20 AM</div></div>
+<button class="card hrow" style="background:var(--b);padding:12px 14px;align-self:flex-start;text-align:left" data-go="prep">${ic('calendar',18)}<div><div class="t13" style="font-weight:600">Visit · Sat 21 Nov, 10:30 AM</div><div class="t12">Prepare your questions</div></div></button>
+${st.msgs.map(t=>`<div class="bubble" style="background:var(--p);align-self:flex-end">${esc(t)}<div class="t12 mut" style="text-align:right;margin-top:4px">Just now · Sent</div></div>`).join('')}
+<div class="hrow t12" style="background:var(--gt);border-radius:16px;padding:10px 14px">${ic('info',16)}Not for emergencies. Messages aren't read at night. If you need help now, tap Get help.</div></div>
+<form data-form="msg" class="hrow" style="margin-top:16px;background:var(--card);border-radius:999px;padding:6px 6px 6px 18px"><input name="m" placeholder="Message Dr. Rao" aria-label="Message Dr. Rao" style="flex:1;border:0;background:none;font-size:15px;outline:none">${B('Send',{attr:'type="submit"'})}</form>`};
+S.sleep={tab:'habits',r:()=>`
+${nav('back')}${title('Sleep','From your Apple Watch · last 7 nights')}
+<div class="card" style="background:#fff;box-shadow:inset 0 0 0 1px #E4E4E0">${tag('Best this week','#B5D8F7')}<div class="big" style="font-size:56px;font-weight:400;margin:10px 0 12px">6h 10m</div>
+<svg viewBox="0 0 300 120" width="100%" height="120">${[4.8,3.9,4.2,5.0,4.6,4.4,6.2].map((h,i)=>Array.from({length:Math.round(h*3)},(_,j)=>`<circle cx="${22+i*43}" cy="${112-j*5.6}" r="2.6" fill="${i===6?'#161616':'#B5D8F7'}"/>`).join('')).join('')}</svg>
+<div class="between t12 mut" style="padding:0 14px">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}</div><p class="t13" style="margin:12px 0 0">Average 4h 50m · broken into short stretches</p></div>
+<div style="margin-top:8px">${row('time','Longest stretch: 2h 40m','Last night, 11:50 PM to 2:30 AM')}${row('morning','Woke 4 times','Mostly for feeds')}${row('partner','Arjun took the 2 AM feed','Sunday · your best night this week')}</div>
+<div class="card" style="background:var(--b);margin-top:10px"><div class="ov">Biggest pattern</div><p style="font-size:19px;font-weight:500;margin:8px 0 14px;line-height:1.3">Your mood dips after nights under 4 hours of sleep.</p>${B('Talk it through with Blu',{go:'chat'})}</div>`};
+S.mood={tab:'today',r:()=>`
+${nav('back')}${title('Mood','This week · 5 of 7 good days')}
+<div class="card"><div class="ov" style="margin-bottom:12px">Your week</div><div class="dots-week">${['good','okay','low','good','great','good','good'].map((m,i)=>`<div>${ic(m,28)}<i style="background:${{great:'#B8EE98',good:'#B8EE98',okay:'#B5D8F7',low:'#F0C8E2'}[m]}"></i>${'MTWTFSS'[i]}</div>`).join('')}</div><p class="t13" style="margin:14px 0">Lowest on Wednesday, after 3h 50m of sleep.</p><div class="hrow">${B('Check in now',{go:'checkin'})}${B('Log symptoms',{k:'s',go:'symptoms'})}</div></div>
+${sh('What lifts you','From your notes')}
+<div class="grid2"><div class="card" style="background:var(--p);padding:16px"><div class="t15">Arjun helped</div><div class="t12">3 of 5 good days</div></div><div class="card" style="background:var(--g);padding:16px"><div class="t15">Got outside</div><div class="t12">2 of 5 good days</div></div></div>
+${sh('Check-ins')}
+<div class="card" style="padding:6px 18px">${[['good','Today, 9:40 AM · Good','Slept a bit more · Baby settled'],['great','Fri, 8:15 AM · Great','Got outside · Arjun helped'],['low','Wed, 8:10 AM · Low','Worried · Body aches'],['okay','Tue, 9:05 PM · Okay','Tired']].map(([i,t,s])=>row(i,t,s)).join('')}</div>`};
+S.journal={tab:'habits',r:()=>`
+${nav('back')}${title('Journal','Private by default · only you see this')}
+<form class="card" data-form="journal" style="background:var(--pt)"><div class="t12" style="font-weight:600;margin-bottom:10px">One line about today</div><textarea name="j" class="inp" style="background:var(--p);border:0;height:90px" placeholder="Today I…" aria-label="Journal line"></textarea><div class="hrow" style="margin-top:12px">${B('Save line',{attr:'type="submit"'})}<button type="button" class="hrow t13" style="font-weight:600;gap:6px" data-toast="Listening… (prototype)">${ic('voice',16)}Hold to speak</button></div></form>
+<div class="sh"><b>Earlier</b><span>${st.journal.length} lines</span></div>
+<div class="stack" style="gap:10px">${st.journal.map(([d,t,c])=>`<div class="banded" style="background:var(--card)"><div class="bh" style="background:${c};font-size:12px">${esc(d)}</div><div class="bb" style="color:#161616;font-size:15px">${esc(t)}</div></div>`).join('')}</div>
+<div class="hrow t12" style="background:var(--gt);border-radius:16px;padding:12px 14px;margin-top:12px">${ic('privacy',16)}Blu never reads your journal. Share a line with Dr. Rao only if you want to.</div>`};
+S.breathe={bg:'#B5D8F7',noTab:1,r:()=>`
+<div class="nav"><button class="ib" data-back aria-label="Close">${ic('close',22)}</button>${gh()}</div>
+<h1 class="h1">Breathe with me</h1><p class="sub" style="color:#161616">1 min · follow the shape</p>
+<div style="display:grid;place-items:center;height:330px"><div id="bshape" style="transition:transform 4s ease-in-out;transform:scale(.72)">${shape(230,'#fff','<div id="bphase" style="font-size:20px;font-weight:500">Breathe in</div><div id="bcount" class="big" style="font-size:44px;font-weight:500">4</div>')}</div></div>
+<p class="t13" style="text-align:center;font-weight:500">In for 4 · hold for 4 · out for 6</p>
+<div class="hrow" style="justify-content:center;gap:6px;margin:14px 0 22px" id="bdots">${Array.from({length:6},(_,i)=>`<i style="width:7px;height:7px;border-radius:50%;background:${i===0?'#161616':'#fff'}"></i>`).join('')}</div>
+<div class="hrow" style="justify-content:center">${B(st.breath?'Pause':'Resume',{z:'C',act:'breath'})}${B('Sound: rain',{z:'C',k:'s',toast:'Rain sounds on.'})}</div>
+<p class="t12" style="text-align:center;margin-top:18px">If you feel dizzy, breathe normally and stop.</p>`};
+S.audio={tab:'today',dark:true,r:()=>`
+${nav('back','',true)}
+<h1 class="h1" style="color:#fff">Guided audio</h1><p class="sub" style="color:#aaa;margin-bottom:18px">Short, quiet, made for 3 AM</p>
+<div class="card" style="background:var(--b)"><div class="ov">${st.playing?'Now playing':'Paused'}</div><div style="font-size:24px;font-weight:500;letter-spacing:-.02em;margin:6px 0 2px">Letting go of the day</div><div class="t12">5 min · voice: Priya</div><div style="margin:16px 0 6px">${bar(30,'#161616')}</div><div class="between t12"><span>1:32</span><span>5:00</span></div><div class="hrow" style="margin-top:12px">${B(st.playing?'Pause':'Play',{act:'play'})}${B('Sleep timer',{k:'s',toast:'Sleep timer: 15 min.'})}</div></div>
+<div class="sh"><b style="color:#fff">More to listen to</b></div>
+<div class="stack" style="gap:8px">${[['Falling back asleep after a feed','6 min'],['Body scan for tired mums','8 min'],['Two-minute reset','2 min']].map(([t,s])=>`<div class="between" style="background:#262626;border-radius:20px;padding:12px 12px 12px 16px;color:#fff">${ic('audio',20,'#fff')}<div style="flex:1;margin-left:10px"><div class="t15">${t}</div><div class="t12" style="color:#aaa">${s}</div></div>${B('Play',{k:'i',toast:'Playing: '+t})}</div>`).join('')}</div>`};
+/* ---------- partner ---------- */
+S['p-invite']={r:()=>`
+<div style="height:30px"></div><div style="display:flex;justify-content:center">${shape(110,'#F0C8E2','<b style="font-size:40px;font-weight:500">D</b>')}</div>
+<h1 class="h1" style="text-align:center;margin-top:18px">Dee invited you to Blu</h1><p class="sub" style="text-align:center;font-size:15px">Be there for the hard nights, without having to ask.</p>
+<div class="card" style="margin-top:22px"><div class="t15" style="margin-bottom:10px">What you'll see</div>${[['good','A one-word daily mood, if Dee shares it'],['insight','Small, specific ways to help today'],['warning','An alert if Dee needs urgent support']].map(([i,t])=>`<div class="hrow t13" style="padding:7px 0">${ic(i,18)}${t}</div>`).join('')}<div class="hrow t12 mut" style="margin-top:8px">${ic('privacy',14,'#5C5C5C')}You never see her journal or symptom details.</div></div>
+<div class="stack" style="margin-top:20px;gap:10px">${B('Accept as +91 98300 12345',{z:'L',go:'p-home'})}${B('Not now',{z:'L',k:'s',toast:'No problem. The invite stays open for 7 days.'})}</div>`};
+const ptab=()=>'ptoday';
+S['p-home']={tab:'p-today',r:()=>{const deck=[['She slept 4h last night','Take the 2 AM feed tonight'],['Anxiety logged 3 times','Ask, don\'t fix: "What would help right now?"'],['Low appetite logged','Bring her a snack she likes, without asking']];const d=deck[st.deck%3];return `
+<div class="nav"><div class="l">${ava('A','#B5D8F7')}</div>${gh()}</div>
+<h1 class="h1">Hi Arjun.</h1><p class="sub" style="margin-bottom:18px">Thu 19 Nov · Here's how Dee is doing today.</p>
+<button class="card" style="text-align:left;width:100%" data-go="p-log"><div class="between"><div class="hrow">${ava('D')}<div><div class="t15">Dee</div><div class="t12 mut">Shared 2h ago</div></div></div>${chev}</div><div class="grid3" style="margin:12px 0 10px">${[['Mood','Low','#F0C8E2'],['Sleep','4h 10m','#B5D8F7'],['Check-in','Done','#B8EE98']].map(([a,b,c])=>`<div style="background:${c};border-radius:16px;padding:10px 12px"><div class="t12">${a}</div><div style="font-size:17px;font-weight:500">${b}</div></div>`).join('')}</div><div class="hrow t12">Logged: ${tag('Anxiety','#fff')}${tag('Fatigue','#fff')}</div><div class="hrow t12 mut" style="margin-top:8px">${ic('privacy',14,'#5C5C5C')}Dee chooses what you see: mood, sleep, symptoms.</div></button>
+<div class="card" style="background:var(--g);margin-top:12px"><div class="hrow t12" style="font-weight:600">${ava('D','#fff',22)}Dee asked you · 10 min ago</div><p style="font-size:20px;font-weight:500;letter-spacing:-.02em;margin:10px 0 14px;line-height:1.25">"Can you handle bedtime tonight? I need an early night."</p><div class="hrow">${B(st.ack?'Sent ✓':"I've got it",{act:'ack'})}${B('Reply',{k:'s',go:'p-log'})}</div></div>
+${sh('Ways to help today','All tips','p-help')}
+<div style="position:relative;padding-top:10px"><div style="position:absolute;left:14px;right:14px;top:0;height:30px;border-radius:24px;background:#B8EE98"></div><div style="position:absolute;left:7px;right:7px;top:5px;height:30px;border-radius:26px;background:#F0C8E2"></div><div class="card" style="background:var(--b);position:relative"><div class="ov">${d[0]}</div><div style="font-size:20px;font-weight:500;letter-spacing:-.02em;margin:6px 0 14px">${d[1]}</div><div class="hrow">${B("I'll do this",{act:'pdo'})}<button class="link" data-act="pskip">Not tonight</button><span class="t12" style="margin-left:auto">${st.deck%3+1} of 3</span></div></div></div>
+${sh('How are you holding up?')}
+<div class="card"><div class="between">${MOODS.map(([k,l])=>`<button data-toast="Thanks, Arjun. Logged: ${l}." style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:500">${ic(k,28)}${l}</button>`).join('')}</div><p class="t12 mut" style="margin:12px 0 0">About 1 in 10 partners also experience postnatal depression. Your check-ins are private.</p></div>`;}};
+S['p-log']={tab:'p-log',r:()=>`
+${title("Dee's log",'What Dee chose to share with you',gh())}
+<div class="card"><div class="ov" style="margin-bottom:12px">This week</div><div class="dots-week">${['good','okay','low','good','great','good','low'].map((m,i)=>`<div>${ic(m,26)}<i style="background:${{great:'#B8EE98',good:'#B8EE98',okay:'#B5D8F7',low:'#F0C8E2'}[m]}"></i>${'MTWTFSS'[i]}</div>`).join('')}</div></div>
+${sh('Today')}
+<div class="card" style="padding:6px 18px">${row('good','Mood · Low','Shared at 9:40 AM')}${row('sleep','Sleep · 4h 10m','Broken, woke 4 times')}${row('thoughts','Logged: anxiety, fatigue','Details stay private')}</div>
+${sh('Earlier')}
+<div class="card" style="padding:6px 18px">${row('great','Fri · Great','You took the 2 AM feed')}${row('low','Wed · Low','Short night, 3h 50m')}${row('okay','Tue · Okay','')}</div>
+<form data-form="pmsg" class="hrow" style="margin-top:16px;background:var(--card);border-radius:999px;padding:6px 6px 6px 18px"><input name="m" placeholder="Send Dee a note" aria-label="Send Dee a note" style="flex:1;border:0;background:none;font-size:15px;outline:none">${B('Send',{attr:'type="submit"'})}</form>`};
+S['p-help']={tab:'p-tips',r:()=>`
+${nav(null)}${title('How to help','Small, specific things for this week')}
+<div class="stack">
+<div class="card" style="background:var(--g);padding:16px 18px"><div class="between"><span class="ov">Committed for tonight</span><button class="link t12" data-toast="Undone.">Undo</button></div><div style="font-size:18px;font-weight:500;margin-top:6px">Take the 2 AM feed tonight</div></div>
+<div class="card" style="background:var(--p);padding:16px 18px"><div class="ov">Anxiety logged 3 times</div><div style="font-size:18px;font-weight:500;margin:6px 0 12px">Ask, don't fix. Try: "What would help right now?"</div><div class="hrow">${B("I'll do this",{toast:'Added to tonight.'})}${B('More phrases',{k:'s',toast:'More phrases open here.'})}</div></div>
+<div class="card" style="background:var(--b);padding:16px 18px"><div class="ov">Low appetite logged</div><div style="font-size:18px;font-weight:500;margin:6px 0 12px">Bring her a snack she likes, without asking.</div>${B('Not today',{k:'s',toast:'Okay, maybe tomorrow.'})}</div>
+<div class="card" style="background:#161616;color:#fff;padding:18px"><div class="t15" style="margin-bottom:10px">Know the warning signs</div>${["Talks about being a burden or not wanting to be here","Can't sleep even when the baby sleeps","Says she can't bond, or has scary thoughts about the baby","Withdraws from everyone for days"].map(t=>`<div class="hrow t13" style="align-items:flex-start;padding:4px 0"><i style="width:5px;height:5px;border-radius:50%;background:#fff;margin-top:8px;flex:none"></i>${t}</div>`).join('')}<p class="t13" style="margin:10px 0 14px">If you notice these, don't wait.</p>${B('Get help now',{k:'i',go:'help'})}</div>
+<button class="link" style="align-self:flex-start" data-toast="Guide opens here.">How to talk to Dee about getting help</button></div>`};
+S['p-you']={tab:'p-you',r:()=>`
+${title('You','',gh())}
+<div class="card hrow" style="gap:14px">${ava('A','#B5D8F7',56)}<div><div style="font-size:20px;font-weight:500">Arjun Sharma</div><div class="t12 mut">Connected to Dee · since 9 Oct</div></div></div>
+<div class="card" style="padding:6px 18px;margin-top:12px">${[['Daily summary from Dee','6:00 PM','pn1'],['Urgent alerts','Always on','pn2'],['Ways to help','Morning','pn3']].map(([t,s,k])=>row('',t,s,`<button class="tog${T(k)?' on':''}" data-act="tog" data-k="${k}" aria-label="${t}"></button>`)).join('')}</div>
+<div class="card" style="padding:6px 18px;margin-top:12px">${row('help','Support for partners','Talk to someone, free',chev,'help')}${row('privacy','What Dee shares with you','Dee controls this',chev,'','data-toast="Dee decides what you see."')}</div>`};
+/* ---------- onboarding ---------- */
+const OB=['onb-welcome','onb-phone','onb-who','onb-basics','onb-care','onb-partner','onb-consent','onb-device','onb-baseline','onb-done'];
+const obTop=(i,skip)=>`<div class="nav"><button class="ib" data-back aria-label="Back">${ic('back',22)}</button><div class="prog" style="flex:1;margin:0 8px">${OB.slice(1,9).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div>${skip?`<button class="t13" style="font-weight:600" data-go="${OB[i+1]}">Skip</button>`:'<span style="width:28px"></span>'}</div>`;
+const obNext=i=>OB[i+1];
+S['onb-welcome']={r:()=>`
+<div class="card" style="background:var(--b);height:300px;display:grid;place-items:center;margin-top:4px">${cloud(170,'#fff')}</div>
+<h1 class="h1" style="margin-top:26px">Ten seconds a day. Someone notices.</h1><p class="t13 mut" style="margin:10px 0 16px">Gentle support for your mind and body after birth, shared only with the people you choose.</p>
+${[['checkin','Check in within 10 seconds, even at 3 AM'],['doctor','Your doctor sees what matters, before you have to explain'],['partner','Your partner learns exactly how to help']].map(([i,t])=>`<div class="hrow t13" style="padding:6px 0;font-weight:500">${ic(i,18)}${t}</div>`).join('')}
+<div class="stack" style="margin-top:20px;gap:10px">${B('Set up in 3 minutes',{z:'L',go:'onb-phone'})}${B('I have an invite code',{z:'L',k:'s',act:'toPartner'})}</div>
+<p class="t12 mut" style="text-align:center;margin-top:14px">Blu supports your care. It doesn't replace your doctor.</p>`};
+S['onb-phone']={r:()=>`${obTop(1)}<h1 class="h1">What's your number?</h1><p class="sub" style="margin-bottom:22px">We'll text you a code. No passwords to remember.</p>
+<div class="field"><label for="ph">Mobile number</label><div class="hrow"><div class="inp" style="width:84px;display:flex;align-items:center">+91</div><input id="ph" class="inp" inputmode="tel" value="98300 54821"></div></div>
+<div class="field" style="margin-top:16px"><label>Code we sent</label><div class="otp">${['4','8','1','2','0','7'].map(d=>`<input value="${d}" maxlength="1" aria-label="digit" style="height:56px;border-radius:16px">`).join('')}</div></div>
+<div style="margin-top:26px">${B('Continue',{z:'L',go:'onb-who'})}</div>`};
+S['onb-who']={r:()=>`${obTop(2)}<h1 class="h1">Who's setting up Blu?</h1><p class="sub" style="margin-bottom:20px">This shapes what you see.</p>
+<div class="stack" style="gap:10px">${[['mum',"I've had a baby",'In the last year','#B8EE98'],['preg',"I'm pregnant",'Get ready for after birth','#B5D8F7'],['partner',"I'm a partner",'Support someone with Blu','#F0C8E2']].map(([k,t,s,c])=>`<button class="card hrow" data-act="who" data-v="${k}" style="text-align:left;padding:18px;background:${st.onbWho===k?c:'var(--card)'};box-shadow:${st.onbWho===k?'inset 0 0 0 1.5px #161616':'none'}"><div style="flex:1"><div class="t15">${t}</div><div class="t12">${s}</div></div>${st.onbWho===k?ic('check',18):''}</button>`).join('')}</div>
+<div style="margin-top:26px">${B('Continue',{z:'L',act:'whoNext'})}</div>`};
+S['onb-basics']={r:()=>`${obTop(3)}<h1 class="h1">A few basics</h1><p class="sub" style="margin-bottom:20px">So Blu knows where you are in recovery.</p>
+<div class="stack" style="gap:14px"><div class="field"><label for="nm">Your first name</label><input id="nm" class="inp" value="Dee"></div><div class="field"><label for="bd">Baby's birth date</label><input id="bd" class="inp" value="8 Oct 2026"></div>
+<div class="field"><label>How was your baby born?</label><div class="chips">${['Vaginal','C-section','Assisted'].map((t,i)=>`<button class="chip${(st.seg.del??1)===i?' on':''}" data-act="seg" data-k="del" data-v="${i}">${t}</button>`).join('')}</div></div></div>
+<div style="margin-top:26px">${B('Continue',{z:'L',go:'onb-care'})}</div>`};
+S['onb-care']={r:()=>`${obTop(4,true)}<h1 class="h1">Who looks after you?</h1><p class="sub" style="margin-bottom:20px">Your doctor sees your check-ins before visits. Only with your consent.</p>
+<div class="hrow" style="height:48px;border-radius:999px;background:var(--card);padding:0 16px;margin-bottom:14px">${ic('search',16,'#5C5C5C')}<span class="mut t13">Search doctor or clinic</span></div>
+<div class="card hrow" style="background:var(--b);box-shadow:inset 0 0 0 1.5px #161616">${ava('R','#fff',44)}<div style="flex:1"><div class="t15">Dr. Meera Rao</div><div class="t12">OB-GYN · Riverside Clinic, Pune</div></div>${ic('check',18)}</div>
+<p class="t12 mut" style="margin:12px 4px">Found from your hospital discharge. Not right? Search above.</p>
+<div style="margin-top:14px">${B('Confirm Dr. Rao',{z:'L',go:'onb-partner'})}</div>`};
+S['onb-partner']={r:()=>`${obTop(5,true)}<h1 class="h1">Invite your partner</h1><p class="sub" style="margin-bottom:20px">They'll learn how to help, and get an alert if you ever need urgent support.</p>
+<div class="stack" style="gap:14px"><div class="field"><label for="pn">Their name</label><input id="pn" class="inp" value="Arjun"></div><div class="field"><label for="pp">Their mobile</label><input id="pp" class="inp" value="+91 98300 12345"></div></div>
+<div class="card hrow t12" style="margin-top:14px;padding:12px 14px">${ic('privacy',16)}They see a one-word mood, never your journal or symptom details.</div>
+<div style="margin-top:22px">${B('Send invite',{z:'L',act:'invite'})}</div>`};
+S['onb-consent']={r:()=>`${obTop(6)}<h1 class="h1">You're in control</h1><p class="sub" style="margin-bottom:18px">Choose what's shared. You can change this any time.</p>
+<div class="card" style="padding:6px 18px">${[['Check-ins with Dr. Rao','Mood, symptoms, wellbeing score','c1',1],['Summary with Arjun','One word a day','c2',1],['Safety alerts','If you log thoughts of self-harm','c3',1],['Anonymous research','Helps improve postpartum care','c4',0]].map(([t,s,k,d])=>row('',t,s,`<button class="tog${T(k,!!d)?' on':''}" data-act="tog" data-k="${k}" data-d="${d}" aria-label="${t}"></button>`)).join('')}</div>
+<p class="t12 mut" style="margin:12px 4px">Your data is encrypted and never sold. Your journal stays on your phone.</p>
+<div style="margin-top:14px">${B('Agree & continue',{z:'L',go:'onb-device'})}</div>`};
+S['onb-device']={r:()=>`${obTop(7,true)}<h1 class="h1">Let Blu read your watch</h1><p class="sub" style="margin-bottom:18px">Sleep and heart rate fill in on their own.</p>
+<div class="card" style="padding:6px 18px">${[['Apple Health','Connected · 2 sources',1],['Google Health Connect','',0],['Fitbit','',0],['Mi / Amazfit','',0]].map(([t,s,on],i)=>row('heartbeat',t,s,on||T('dev'+i,false)?tag('Connected','#B8EE98'):B('Connect',{act:'dev',attr:`data-i="${i}"`}))).join('')}</div>
+<div class="t12" style="font-weight:600;margin:16px 0 8px">What Blu reads</div><div class="chips">${tag('Sleep','#B5D8F7')}${tag('Heart rate & HRV','#F0C8E2')}${tag('Steps','#B8EE98')}</div>
+<div style="margin-top:26px">${B('Continue',{z:'L',go:'onb-baseline'})}</div><div style="text-align:center;margin-top:12px"><button class="t13 mut" data-go="onb-baseline">I don't have a device</button></div>`};
+S['onb-baseline']={r:()=>`${obTop(8)}<h1 class="h1">One last thing: how are you today?</h1><p class="sub" style="margin-bottom:20px">This is your starting point. Blu compares future days to it.</p>
+<div class="card" style="background:var(--g)"><div class="between">${MOODS.map(([k,l])=>`<button data-act="mood" data-m="${k}" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:${st.mood===k?700:500}">${ic(k,32,st.mood===k?'#161616':'#5C5C5C')}${l}</button>`).join('')}</div></div>
+<div class="field" style="margin-top:18px"><label>Sleep last night</label><div class="chips">${['Under 4h','4–6h','6h+'].map((t,i)=>`<button class="chip${(st.seg.bs??1)===i?' on':''}" data-act="seg" data-k="bs" data-v="${i}">${t}</button>`).join('')}</div></div>
+<div class="field" style="margin-top:14px"><label>Anything on your mind?</label><div class="chips">${['Tired','Worried','Sore','Lonely','All good'].map(t=>`<button class="chip${st.behind.has(t)?' on':''}" data-act="behind" data-v="${t}">${t}</button>`).join('')}</div></div>
+<div style="margin-top:26px">${B('Save & continue',{z:'L',go:'onb-done'})}</div>`};
+S['onb-done']={r:()=>`<div style="height:60px"></div><div style="display:flex;justify-content:center">${shape(130,'#B8EE98','<b style="font-size:20px;font-weight:600">All set</b>')}</div>
+<h1 class="h1" style="text-align:center;margin-top:20px">Welcome to Blu, Dee.</h1><p class="sub" style="text-align:center;font-size:15px">Here's what's ready for you.</p>
+<div class="card" style="margin-top:22px;padding:6px 18px">${row('doctor','Dr. Rao','Sees your check-ins before visits',ic('check',16))}${row('partner','Arjun','Invite sent',ic('check',16))}${row('heartbeat','Apple Health','Sleep & heart rate',ic('check',16))}${row('notifications','Daily check-in','9:00 AM',ic('check',16))}</div>
+<div style="margin-top:22px">${B('Go to my Home',{z:'L',tab:'home'})}</div>`};
+/* ---------- clinician ---------- */
+const W={};
+const side=a=>`<aside class="side"><div class="hrow" style="padding:0 8px;gap:8px">${cloud(30)}<b style="font-size:20px;font-weight:600">Blu</b><span class="t12" style="opacity:.6">for clinicians</span></div><div class="lbl">GENERAL</div>${[['dash','today','Dashboard'],['patient','partner','Patients'],['sched','calendar','Schedule'],['msgs','message','Messages',5],['bill','report','Billing'],['rep','trend','Reports']].map(([k,i,t,b])=>`<button class="it${a===k?' on':''}" ${['dash','patient','sched','bill'].includes(k)?`data-tab="c-${k}"`:`data-toast="${t} isn't part of this prototype."`}>${ic(i,18)}${t}${b?`<span class="badge">${b}</span>`:''}</button>`).join('')}<div class="lbl">TOOLS</div><button class="it" data-toast="Settings isn't part of this prototype.">${ic('settings',18)}Settings</button><div style="margin-top:auto;background:#2a2a2a;border-radius:18px;padding:10px 12px" class="hrow">${ava('R','#B5D8F7',30)}<div><div class="t13" style="font-weight:600">Dr. Meera Rao</div><div class="t12" style="opacity:.6">OB-GYN · Riverside</div></div></div></aside>`;
+const wtop=()=>`<div class="wtop"><div class="search">${ic('search',16,'#5C5C5C')}Search patients, visits, invoices</div><div class="hrow" style="gap:18px">${ic('notifications',20)}${B('New appointment',{z:'C',toast:'New appointment form opens here.'})}</div></div>`;
+const shell=(a,inner)=>`<div class="web">${side(a)}<main class="main">${wtop()}${inner}</main></div>`;
+const PTS=[['Dee Sharma',29,6,'EPDS 14 (↑2) · mood low 5 of 7 days','High',80,'2h ago','Review'],['Ananya Bose',31,3,'Used crisis button last night','High',75,'9h ago','Call'],['Ritu Kapoor',27,10,'Missed sertraline 3 days','Medium',50,'1d ago','Message'],['Sara Khan',34,8,'Sleep under 4h for 6 nights','Medium',45,'5h ago','Review'],['Meghna Das',30,12,'No logs for 7 days','Low',20,'7d ago','Nudge']];
+const auth=(inner)=>`<div class="web" style="padding:16px;gap:0"><div style="width:680px;border-radius:32px;background:var(--b);padding:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:22px">${cloud(180,'#fff')}<h1 style="font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-.04em;margin:0">See who needs you, before they have to ask.</h1><p style="font-size:17px;font-weight:500;margin:0">Risk-ranked patients, pre-visit summaries and prescriptions that reach the app.</p></div><div style="flex:1;display:grid;place-items:center"><div style="width:440px;display:flex;flex-direction:column;gap:18px"><div class="hrow">${cloud(34)}<b style="font-size:24px;font-weight:600">Blu</b><span class="t13 mut">for clinicians</span></div>${inner}</div></div></div>`;
+W['c-signin']=()=>auth(`<h1 class="wh1">Sign in</h1><form data-form="signin" class="stack" style="gap:16px"><div class="field"><label for="em">Work email</label><input id="em" class="inp" value="meera.rao@riverside.in"></div><div class="field"><label for="pw">Password</label><input id="pw" class="inp" type="password" value="prototype"></div><div style="text-align:right"><button type="button" class="link" data-toast="Reset link sent.">Forgot password?</button></div>${B('Sign in',{z:'L',attr:'type="submit"'})}</form><div class="hrow t12 mut"><i style="flex:1;height:1px;background:var(--line)"></i>or<i style="flex:1;height:1px;background:var(--line)"></i></div>${B('Sign in with clinic SSO',{z:'L',k:'s',go:'c-verify'})}<p class="t13 mut">New to Blu? Request access for your clinic</p>`);
+W['c-verify']=()=>auth(`<h1 class="wh1">Verify it's you</h1><p class="t13 mut" style="margin:-6px 0 0">We sent a 6-digit code to +91 •••• 4821.</p><form data-form="otp" class="stack" style="gap:18px"><div class="otp">${['3','0','7','5','1',''].map(d=>`<input value="${d}" maxlength="1" placeholder=" " aria-label="digit">`).join('')}</div><label class="hrow t13" style="font-weight:600"><input type="checkbox" checked style="accent-color:#161616;width:18px;height:18px">Trust this device for 30 days</label>${B('Verify & continue',{z:'L',attr:'type="submit"'})}</form><div class="hrow" style="gap:20px"><button class="link" data-toast="Code sent by SMS.">Send code by SMS instead</button><button class="link mut" data-toast="Enter a backup code.">Use a backup code</button></div>`);
+W['c-dash']=()=>{const rows=PTS.filter(p=>st.dashF==='All'||p[4]==='High');return shell('dash',`<div><h1 class="wh1">3 patients need you today</h1><p class="sub">Thursday, 19 Nov · 8 appointments · 2 by video</p></div>
+<div class="wgrid" style="grid-template-columns:1fr 330px">
+<div class="wgrid"><div class="card" style="padding:22px 24px"><div class="between"><div><div style="font-size:20px;font-weight:500">Needs attention</div><div class="t13 mut">Ranked by risk signals from patients' Blu app</div></div><div class="hrow">${['All','High'].map(f=>`<button class="chip${st.dashF===f?' on':''}" data-act="dashF" data-v="${f}">${f==='All'?'All flags':'High only'}</button>`).join('')}</div></div>
+<table class="tbl" style="margin-top:12px"><thead><tr><th>Patient</th><th>Week</th><th>Flag</th><th>Risk</th><th>Last log</th><th></th></tr></thead><tbody>${rows.map(p=>`<tr class="click" data-tab="c-patient"><td><div class="hrow"><span class="av">${p[0][0]}</span><div><div style="font-weight:600;font-size:14px">${p[0]}</div><div class="t12 mut">${p[1]} yrs</div></div></div></td><td style="font-weight:600">Wk ${p[2]}</td><td style="max-width:210px">${p[3]}</td><td style="width:100px"><div class="t12" style="font-weight:600;margin-bottom:4px">${p[4]}</div>${bar(p[5],p[4]==='High'?'#F0C8E2':p[4]==='Medium'?'#B5D8F7':'#B8EE98')}</td><td class="mut">${p[6]}</td><td style="text-align:right">${B(p[7],{z:'R',k:'s',...(p[0]==='Dee Sharma'?{tab:'c-patient'}:{toast:p[7]+' '+p[0].split(' ')[0]+'…'})})}</td></tr>`).join('')}</tbody></table></div>
+<div class="wgrid" style="grid-template-columns:1.3fr 1fr"><div class="card" style="background:#161616;color:#fff;padding:22px 24px"><div class="hrow t13" style="font-weight:600">${cloud(26)}Blu · pre-visit summary</div><div style="font-size:22px;font-weight:500;margin:12px 0">Dee Sharma · Sat 21 Nov, 10:30</div><div class="chips">${tag('Mood low 5 of 7 days','#F0C8E2')}${tag('Sleep avg 4h 50m','#B5D8F7')}${tag('EPDS 12 → 14','#F0C8E2')}${tag('Hb 10.2 · low','#B8EE98')}</div><p class="t13" style="opacity:.85;margin:14px 0">Her question: "Is it okay that I don't feel bonded yet?"</p><div class="hrow">${B('Open summary',{k:'i',tab:'c-patient'})}${B('Start visit',{k:'is',tab:'c-visit'})}</div></div>
+<div class="card" style="padding:22px 24px"><div class="t13" style="font-weight:600">Average EPDS</div><div class="hrow" style="align-items:baseline;gap:8px;margin:8px 0 14px"><span class="big" style="font-size:40px">11.4</span><span class="t12 mut">42 patients</span></div><div class="hrow" style="align-items:flex-end;gap:5px;height:90px">${[30,36,34,42,46,50,48,56,60,64,62,80].map((h,i)=>`<i style="flex:1;height:${h}%;border-radius:8px;background:${i===11?'#161616':'#B5D8F7'}"></i>`).join('')}</div><div class="t12 mut" style="margin-top:8px">Last 12 weeks · threshold 13</div></div></div></div>
+<div class="wgrid" style="align-content:start"><div class="wgrid" style="grid-template-columns:1fr 1fr;gap:12px">${[['Need attention','3','1 more than yesterday','#F0C8E2'],['Appointments','8','2 video · 6 in person','#B5D8F7'],['Messages','5','2 marked urgent','#B8EE98'],['Outstanding','₹42,500','12 invoices · 3 overdue','#F1F1EF']].map(([a,b,c,f])=>`<div class="card" style="background:${f};padding:16px 18px"><div class="t12" style="font-weight:600">${a}</div><div class="big" style="font-size:${b.length>3?26:32}px;margin:8px 0 6px">${b}</div><div class="t12">${c}</div></div>`).join('')}</div>
+<div class="card" style="padding:20px 22px"><div class="between" style="margin-bottom:6px"><b style="font-weight:500;font-size:18px">Today's schedule</b><button class="t13 mut" data-tab="c-sched">Open</button></div>${[['09:00','Sara Khan','In person','Done'],['10:30','Ananya Bose','Video','Join'],['11:30','Farah Ali · new','In person'],['13:00','Ritu Kapoor','Video'],['15:00','Meghna Das','In person'],['16:30','Kavya R.','Video']].map(([t,n,k,s])=>`<div class="hrow" style="padding:10px 0;border-top:1px solid #E6E6E2"><span class="t13 mut" style="width:52px">${t}</span><div style="flex:1"><div class="t13" style="font-weight:600">${n}</div><div class="t12 mut">${k}</div></div>${s==='Join'?B('Join',{z:'R',k:'s',toast:'Joining video with Ananya…'}):s?`<span class="t12 mut">${s}</span>`:''}</div>`).join('')}</div></div></div>`);};
+W['c-patient']=()=>{const tb=st.ptab;let body='';
+if(tb==='Overview')body=`<div class="wgrid" style="grid-template-columns:1fr 360px"><div class="wgrid"><div class="wgrid" style="grid-template-columns:1fr 280px"><div class="card" style="padding:20px 22px"><div class="between" style="margin-bottom:10px"><b style="font-weight:500;font-size:18px">Signals</b><span class="t13 mut">Last 14 days</span></div>${[['Mood low','5 of 14 days',36,'#F0C8E2'],['Sleep','avg 4h 50m',48,'#B5D8F7'],['Anxiety','×5',50,'#F0C8E2'],['Fatigue','×4',40,'#F0C8E2'],['Low appetite','×2',20,'#B8EE98'],['Difficulty bonding','×1',10,'#F0C8E2']].map(([a,b,p,c])=>`<div style="margin:9px 0"><div class="between t13" style="margin-bottom:5px"><b style="font-weight:600">${a}</b><span class="mut">${b}</span></div><div class="bar" style="background:#fff"><i style="width:${p}%;background:${c}"></i></div></div>`).join('')}</div>
+<div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">EPDS trend</b><div class="hrow" style="align-items:baseline;gap:6px;margin:8px 0 14px"><span class="big" style="font-size:44px">14</span><span class="t12 mut">↑2 · above 13</span></div><div class="hrow" style="align-items:flex-end;gap:14px;height:120px">${[['Oct 8',9],['Oct 29',11],['Nov 12',12],['Nov 19',14]].map(([d,v],i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><i style="width:100%;height:${v*8}px;border-radius:12px;background:${i===3?'#161616':'#B5D8F7'}"></i><span class="t12 mut">${d}</span></div>`).join('')}</div></div></div>
+<div class="card" style="padding:20px 22px"><div class="between"><b style="font-weight:500;font-size:18px">Timeline</b><span class="t13 mut">All</span></div>${[['19 Nov','App alert','Mood low 5 of 7 days · anxiety logged','#F0C8E2'],['14 Nov','Report','CBC: Hb 10.2 g/dL (low)','#B5D8F7'],['12 Nov','Visit','Follow-up · sertraline 25 → 50 mg · Open visit details','#B8EE98',1],['29 Oct','3-week check','Notes, CBC ordered','#fff'],['8 Oct','Delivery','C-section · 38 wks','#fff']].map(([d,k,t,c,go])=>`<${go?'button data-tab="c-visit"':'div'} class="hrow" style="padding:9px 0;width:100%;text-align:left"><span class="t13 mut" style="width:64px">${d}</span>${tag(k,c)}<span class="t13" style="${go?'text-decoration:underline;text-underline-offset:3px':''}">${t}</span></${go?'button':'div'}>`).join('')}</div></div>
+<div class="wgrid" style="align-content:start"><div class="card" style="background:#161616;color:#fff;padding:22px"><div class="hrow t13" style="font-weight:600">${cloud(26)}Blu · pre-visit summary</div><div style="font-size:22px;font-weight:500;margin:10px 0">Sat 21 Nov, 10:30</div><p class="t13" style="opacity:.85;margin:0 0 14px">Mood has dipped since sertraline was increased; sleep is the strongest link. Her question: "Is it okay that I don't feel bonded yet?"</p>${B('Start visit',{k:'i',tab:'c-visit'})}</div>
+<div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">Active medications</b><div class="stack" style="gap:8px;margin-top:12px">${[['Sertraline 50 mg','nightly · since 12 Nov'],['Iron 65 mg','daily · adherence 92%'],['Calcium 500 mg','daily']].map(([a,b])=>`<div class="banded"><div class="bh" style="background:#B8EE98">${a}</div><div class="bb">${b}</div></div>`).join('')}</div></div>
+<div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">Conditions</b>${[['Postpartum depression','Active','#F0C8E2'],['Iron-deficiency anaemia','Active','#F0C8E2'],['Generalised anxiety (2021)','Managed','#B5D8F7']].map(([a,b,c])=>`<div class="between t13" style="padding:8px 0"><b style="font-weight:600">${a}</b>${tag(b,c)}</div>`).join('')}</div></div></div>`;
+else if(tb==='Visits')body=`<div class="card" style="padding:10px 22px">${[['12 Nov','Follow-up visit','Sertraline 25 → 50 mg · CBC ordered',1],['29 Oct','3-week check','Notes, CBC ordered'],['10 Oct','Discharge','C-section recovery plan']].map(([d,t,s,go])=>`<button class="row" ${go?'data-tab="c-visit"':'data-toast="Older visit notes open here."'} style="border-top:1px solid #E6E6E2"><span class="t13 mut" style="width:70px">${d}</span><div class="tx"><div class="tt">${t}</div><div class="ts">${s}</div></div>${chev}</button>`).join('')}</div>`;
+else if(tb==='Prescriptions')body=`<div class="wgrid" style="grid-template-columns:repeat(3,1fr)">${[['Sertraline 50 mg','1 tablet at night · 30 days','Changed 12 Nov','#F0C8E2'],['Iron 65 mg','1 daily after lunch · 60 days','Adherence 92%','#B8EE98'],['Calcium 500 mg','1 daily with lunch','Since 10 Oct','#B8EE98']].map(([a,b,c,f])=>`<div class="banded" style="background:var(--card)"><div class="bh" style="background:${f}">${a}<span class="t12">${c}</span></div><div class="bb">${b}</div></div>`).join('')}</div>`;
+else body=`<div class="wgrid" style="grid-template-columns:1fr 1fr"><div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">History</b>${[['Generalised anxiety','2021 · managed with therapy'],['Pregnancy','G1P1 · uncomplicated until 36 wks'],['Delivery','C-section, 8 Oct 2026, 38 wks'],['Allergies','Penicillin (rash)']].map(([a,b])=>`<div class="between t13" style="padding:10px 0;border-top:1px solid #E6E6E2"><b style="font-weight:600">${a}</b><span class="mut">${b}</span></div>`).join('')}</div><div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">Family</b><p class="t13 mut">Mother: depression after second child. Partner Arjun connected in Blu, receives safety alerts.</p></div></div>`;
+return shell('patient',`<button class="hrow t13" style="font-weight:600" data-tab="c-dash">${ic('back',16)}<span class="mut">All patients</span><span class="mut">/</span>Dee Sharma</button>
+<div class="hrow" style="gap:18px">${ava('D','#F0C8E2',72)}<div style="flex:1"><h1 class="wh1">Dee Sharma</h1><div class="hrow" style="margin-top:8px">${tag('Risk: High · EPDS 14','#F0C8E2')}${tag('Allergy: Penicillin','#FBEAF3')}${tag('Anaemia','#B5D8F7')}<span class="t13 mut">29 yrs · Week 6 postpartum · C-section</span></div></div><div class="hrow">${B('Message',{z:'C',k:'s',toast:'Message to Dee opens here.'})}${B('Prescribe',{z:'C',k:'s',toast:'Prescription pad opens here.'})}${B('Start visit',{z:'C',tab:'c-visit'})}</div></div>
+<div class="seg" style="align-self:flex-start">${['Overview','Clinical history','Visits','Prescriptions'].map(t=>`<button class="${tb===t?'on':''}" data-act="ptab" data-v="${t}" style="padding:0 18px">${t}</button>`).join('')}</div>${body}`);};
+W['c-visit']=()=>shell('patient',`<button class="hrow t13" style="font-weight:600" data-tab="c-patient">${ic('back',16)}<span class="mut">Dee Sharma</span><span class="mut">/</span>Visit · 12 Nov</button>
+<div class="between"><div><h1 class="wh1">Follow-up visit</h1><div class="hrow" style="margin-top:8px">${tag('Completed','#B8EE98')}<span class="t13 mut">Thu 12 Nov · 11:00 · In clinic · Dr. Meera Rao</span></div></div><div class="hrow">${B('Download PDF',{z:'C',k:'s',toast:'PDF ready (prototype).'})}${B('Share to app',{z:'C',toast:'Shared to Dee\'s Blu app.'})}</div></div>
+<div class="wgrid" style="grid-template-columns:1fr 380px"><div class="wgrid"><div class="wgrid" style="grid-template-columns:repeat(4,1fr);gap:14px">${[['BP','118/76','mmHg','#B8EE98'],['Pulse','82','bpm','#B5D8F7'],['Weight','64.2','kg','#F1F1EF'],['EPDS','12','moderate','#F0C8E2']].map(([a,b,c,f])=>`<div class="card" style="background:${f};padding:18px 20px"><div class="t13" style="font-weight:600">${a}</div><div class="hrow" style="align-items:baseline;gap:6px"><span class="big" style="font-size:34px">${b}</span><span class="t12 mut">${c}</span></div></div>`).join('')}</div>
+<div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">Clinical notes</b>${[['Subjective','Low mood most days, poor sleep even when baby sleeps. Worried she is "not bonding". Partner supportive.'],['Objective','Incision healing well. Pale conjunctiva. Affect flat, engaged, no SI.'],['Assessment','Postpartum depression, partial response to sertraline 25 mg. Suspected anaemia.'],['Plan','Increase sertraline to 50 mg. CBC + ferritin. Review in 2 weeks. Share sleep tips with partner.']].map(([a,b])=>`<div class="hrow" style="align-items:flex-start;padding:9px 0;gap:16px"><span class="t13 mut" style="width:96px;font-weight:600">${a}</span><span class="t13" style="flex:1;font-size:14px">${b}</span></div>`).join('')}</div>
+<div class="card" style="padding:20px 22px"><div class="between"><b style="font-weight:500;font-size:18px">Prescribed</b><span class="t13 mut">Sent to Dee's app</span></div><div class="wgrid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">${[['Sertraline 50 mg','1 tablet at night · 30 days','Changed','#F0C8E2'],['Iron 65 mg','1 daily after lunch · 60 days','Continued','#B8EE98']].map(([a,b,c,f])=>`<div class="banded"><div class="bh" style="background:${f}">${a}<span class="t12">${c}</span></div><div class="bb">${b}</div></div>`).join('')}</div></div></div>
+<div class="wgrid" style="align-content:start"><div class="card" style="background:#161616;color:#fff;padding:22px"><div class="hrow t13" style="font-weight:600">${cloud(26)}Blu · what Dee saw</div><div style="font-size:22px;font-weight:500;margin:10px 0">Your plan, in plain words</div><p class="t13" style="opacity:.85;margin:0">"Dr. Rao raised your dose to help with low mood. It can take 2 to 4 weeks to feel the change. A blood test will check your iron."</p></div>
+<div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">Orders</b><div class="between t13" style="padding:10px 0"><b style="font-weight:600">CBC + ferritin</b>${tag('Result in · 14 Nov','#B8EE98')}</div><div class="between t13"><b style="font-weight:600">Thyroid panel</b>${tag('Not ordered','#fff')}</div></div>
+<div class="card" style="background:var(--b);padding:22px"><div class="t13" style="font-weight:600">Next visit</div><div style="font-size:26px;font-weight:500;letter-spacing:-.03em;margin:6px 0 4px">Sat 21 Nov, 10:30</div><div class="t13 mut" style="margin-bottom:12px">2-week review · In clinic</div>${B('Reschedule',{z:'R',k:'s',toast:'Reschedule options open here.'})}</div></div></div>`);
+const EVS=[[0,9,.75,'Priya N.','','g'],[0,10.5,1,'Rhea M.','60 min','p'],[0,14,2,'Admin & reports','','x'],[1,9.5,.75,'Ishita P.','','b'],[1,11,.75,'Naina G.','','g'],[1,13,1,'Lunch','','x'],[1,15,.75,'Tanvi S.','','g'],[2,9,2,'Ward rounds','','x'],[2,11.5,1,'Kavya R.','','p'],[2,14,.75,'Priya N.','','g'],[3,9,.75,'Sara Khan','','g'],[3,10.5,.75,'Ananya Bose','','b'],[3,11.5,1,'Farah Ali','','p'],[3,13,.75,'Ritu Kapoor','','b'],[3,15,.75,'Meghna Das','Follow-up','g'],[3,16.5,.6,'Kavya R.','','b'],[4,10,.75,'Ritu Kapoor','','b'],[5,10.5,.85,'Dee Sharma','Follow-up','g',1],[5,12,1.5,'New mums circle','Group · 8 booked','g']];
+W['c-sched']=()=>{const CW=840,G=64,HH=88,TOP=70,col=(CW-G-20)/6;const fill={g:'#B8EE98',b:'#B5D8F7',p:'#F0C8E2',x:'transparent'};
+return shell('sched',`<div class="between"><div><h1 class="wh1">Schedule</h1><p class="sub">Week of 16 to 21 Nov · 16 appointments</p></div><div class="hrow" style="gap:14px"><span class="hrow t13" style="font-weight:600;gap:10px">${ic('back',16)}Today${ic('next',16)}</span><div class="seg" style="width:240px">${['Day','Week','Month'].map((t,i)=>`<button class="${i===1?'on':''}" data-toast="${t} view isn't part of this prototype.">${t}</button>`).join('')}</div></div></div>
+<div class="hrow t13 mut" style="gap:24px;font-weight:500">${[['#B8EE98','In person · 8'],['#B5D8F7','Video · 5'],['#F0C8E2','New patient · 3']].map(([c,l])=>`<span class="hrow" style="gap:8px"><i style="width:16px;height:16px;border-radius:5px;background:${c}"></i>${l}</span>`).join('')}<span class="hrow" style="gap:8px"><i style="width:16px;height:16px;border-radius:5px;border:1.5px dashed #A8A8A4"></i>Blocked</span></div>
+<div class="wgrid" style="grid-template-columns:${CW}px 1fr"><div class="cal" style="height:${TOP+HH*8+30}px">${['Mon 16','Tue 17','Wed 18','Thu 19','Fri 20','Sat 21'].map((d,i)=>`<div style="position:absolute;top:22px;left:${G+i*col}px;width:${col}px;text-align:center"><span style="display:inline-block;padding:6px 14px;border-radius:999px;font-weight:${i===3?600:500};background:${i===3?'#B8EE98':'none'}">${d}</span></div>`).join('')}
+${Array.from({length:9},(_,k)=>`<div style="position:absolute;left:${G-8}px;right:16px;top:${TOP+k*HH}px;height:1px;background:#EFEFEC"></div><span class="t12 mut" style="position:absolute;left:18px;top:${TOP+k*HH-8}px">${(9+k)>12?9+k-12:9+k} ${9+k>=12?'PM':'AM'}</span>`).join('')}
+<div style="position:absolute;left:${G+3*col}px;width:${col-4}px;top:${TOP+1.25*HH}px;height:2px;background:#161616"></div><i style="position:absolute;left:${G+3*col-4}px;top:${TOP+1.25*HH-4}px;width:10px;height:10px;border-radius:50%;background:#161616"></i>
+${EVS.map(([d,s,du,n,sub,k,go])=>`<button class="ev" ${go?'data-tab="c-patient"':`data-toast="${esc(n)} · ${k==='x'?'blocked time':'appointment details open here'}"`} style="left:${G+d*col+5}px;top:${TOP+(s-9)*HH+3}px;width:${col-10}px;height:${du*HH-6}px;background:${fill[k]};${k==='x'?'border:1.5px dashed #D6D6D2;color:#8A8A86;font-weight:500':''}">${n}${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>
+<div class="wgrid" style="align-content:start"><div class="card" style="background:#161616;color:#fff;padding:22px"><div class="t13" style="opacity:.7;font-weight:600">Up next · 10:30</div><div style="font-size:26px;font-weight:500;margin:6px 0">Ananya Bose</div><p class="t13" style="opacity:.85;margin:0 0 14px">Video follow-up · Blu flagged poor sleep 4 of the last 7 nights</p><div class="hrow">${B('Open prep',{k:'i',toast:'Prep for Ananya opens here.'})}${B('Join video',{k:'is',toast:'Joining video with Ananya…'})}</div></div>
+<div class="card" style="padding:20px 22px"><b style="font-weight:500;font-size:18px">Open slots</b><div class="stack" style="gap:8px;margin-top:12px">${['Thu 19 · 14:00','Fri 20 · 12:00','Sat 21 · 09:00'].map(s=>`<button class="between" style="background:#fff;border-radius:16px;padding:12px 14px;font-weight:600;font-size:14px" data-toast="Booking ${s}…">${s}${ic('next',14)}</button>`).join('')}</div></div></div></div>`);};
+const INV=[['INV-2291','Dee Sharma','Follow-up visit','12 Nov','₹1,200','Paid'],['INV-2290','Nisha Patel','Urgent review','11 Nov','₹1,800','Pending'],['INV-2288','Priya Nair','3-week check + CBC','10 Nov','₹2,350','Paid'],['INV-2285','Sana Mirza','Video consult','8 Nov','₹900','Overdue'],['INV-2281','Leah Thomas','6-week check','6 Nov','₹1,600','Insurance'],['INV-2279','Kavya S.','Follow-up visit','5 Nov','₹1,200','Paid']];
+W['c-bill']=()=>{const sc={Paid:'#B8EE98',Pending:'#B5D8F7',Overdue:'#F0C8E2',Insurance:'#B5D8F7'};const rows=INV.filter(r=>st.billF==='All'||r[5]===st.billF);return shell('bill',`<div class="between"><div><h1 class="wh1">Billing</h1><p class="sub">November 2026</p></div>${B('Create invoice',{z:'C',toast:'New invoice opens here.'})}</div>
+<div class="wgrid" style="grid-template-columns:repeat(4,1fr);gap:16px">${[['Collected','₹1,84,500','↑12% vs Oct','#B8EE98'],['Outstanding','₹42,800','9 invoices','#F0C8E2'],['Insurance pending','₹28,000','4 claims','#B5D8F7'],['Avg. per visit','₹1,450','62 visits','#F1F1EF']].map(([a,b,c,f])=>`<div class="card" style="background:${f}"><div class="t13" style="font-weight:600">${a}</div><div class="big" style="font-size:32px;margin:8px 0 6px">${b}</div><div class="t12">${c}</div></div>`).join('')}</div>
+<div class="card" style="padding:14px 18px"><div class="chips" style="margin:4px 0 8px">${['All','Paid','Pending','Overdue','Insurance'].map(f=>`<button class="chip${st.billF===f?' on':''}" data-act="billF" data-v="${f}">${f}</button>`).join('')}</div><table class="tbl"><thead><tr><th>Invoice</th><th>Patient</th><th>Service</th><th>Date</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr class="click" data-toast="${r[0]} · ${r[1]}"><td class="mut">${r[0]}</td><td style="font-weight:600">${r[1]}</td><td>${r[2]}</td><td class="mut">${r[3]}</td><td style="text-align:right;font-weight:600">${r[4]}</td><td>${tag(r[5],sc[r[5]])}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">No invoices in this filter.</td></tr>'}</tbody></table></div>`);};
+/* ---------- journeys ---------- */
+const J={onb:{name:'Mother · first launch',start:'onb-welcome',kind:'m',guide:'Onboarding in under 3 minutes.',tries:[['Choose who you are','onb-who'],['Pick your doctor','onb-care'],['Decide what\'s shared','onb-consent'],['Finish and land on Home','onb-done']]},
+daily:{name:'Mother · daily use',start:'home',kind:'m',guide:'A day in Dee\'s life, week 6 after birth.',tries:[['Do a 10-second check-in','checkin'],['Log symptoms (try "Thoughts of harming myself")','symptoms'],['Ask Blu why you\'re tired','chat'],['Take the wellbeing check','epds'],['Breathe for a minute','breathe']]},
+partner:{name:'Partner app',start:'p-invite',kind:'m',guide:'Arjun sees just enough to help.',tries:[['Accept Dee\'s invite','p-invite'],['See what Dee shared','p-log'],['Pick a way to help','p-help']]},
+clinic:{name:'Clinician web',start:'c-signin',kind:'w',guide:'Dr. Rao sees who needs her first.',tries:[['Sign in','c-signin'],['Review the riskiest patient','c-patient'],['Open last visit','c-visit'],['Check the week','c-sched'],['Filter invoices','c-bill']]}};
+const TABS={m:[['today','Today','home'],['habits','Habits','habits'],['add','','logsheet'],['care','Care','care'],['you','You','you']],p:[['today','Today','p-home','p-today'],['report','Log','p-log','p-log'],['insight','Tips','p-help','p-tips'],['you','You','p-you','p-you']]};
+const cur=()=>st.stack[st.stack.length-1];
+const root=$('#root');
+function draw(){
+ if(st.view==='start'){root.innerHTML=startHTML();try{if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}return;}
+ const j=J[st.journey];const id=cur();
+ const top=`<div class="top"><button class="tbtn" data-act="home">← Journeys</button><div class="brand">${cloud(28)}<span>Blu</span></div><div class="jseg">${Object.entries(J).map(([k,v])=>`<button class="${k===st.journey?'on':''}" data-act="journey" data-v="${k}">${v.name}</button>`).join('')}</div><button class="tbtn rs" data-act="restart">Restart</button></div>`;
+ if(j.kind==='w'){root.innerHTML=top+`<div class="stage" style="display:block;padding:12px 16px 40px"><div class="webwrap" id="ww">${W[id]()}</div></div>`;fitWeb();return;}
+ const s=S[id];const sheet=s.sheet;const base=sheet?S[st.stack[st.stack.length-2]]||S[sheet]:s;const show=sheet?base:s;
+ const tabSpec=show.tab&&!show.noTab?(id.startsWith('p-')||(sheet&&st.stack[st.stack.length-2]?.startsWith('p-'))?TABS.p:TABS.m):null;
+ const dark=!!show.dark;const bg=show.bg||(dark?'#161616':'#FCFCFA');
+ const screen=`<div class="vp ${tabSpec?'tabbed':''} ${sheet?'under':'a-'+st.dir}" id="vp" style="background:${bg}">${show.r()}</div>`;
+ const tabs=tabSpec?`<nav class="tabbar">${tabSpec.map(([i,l,go,key])=>{const on=(key||i)===show.tab||(i==='today'&&show.tab==='today');return `<button class="${on?'on':''}" ${i==='add'?`data-go="${go}"`:`data-tab="${go}"`} aria-label="${l||'Log'}">${ic(i,i==='add'?26:22)}${l}</button>`;}).join('')}</nav>`:'';
+ const shtml=sheet?`<div class="scrim" data-back></div><div class="sheet"><div class="grab"></div>${s.r()}</div>`:'';
+ const guide=`<aside class="guide"><div class="t13" style="font-weight:600;color:var(--shell-mut)">${j.name}</div><h2>${j.guide}</h2><p>Tap anything that looks tappable. Screens scroll inside the phone.</p><div class="try">${j.tries.map(([t,g],i)=>`<button data-act="jump" data-v="${g}"><span class="n">${i+1}</span>${t}</button>`).join('')}</div><small>Every button is black; colour only ever means something. Get help is one tap away on every screen.</small></aside>`;
+ root.innerHTML=top+`<div class="stage">${guide}<div class="devwrap" id="dw"><div class="phone ${dark&&!sheet?'dark':''}" id="ph"><div class="sbar">${statusBar()}</div>${screen}${tabs}${shtml}<div class="hind"></div></div></div></div>`;
+ fitPhone();after(id);try{location.hash=st.journey;}catch(e){}
+}
+const statusBar=()=>`<span>9:41</span><span class="hrow" style="gap:6px"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.4 10.4 0 0 0 8 .5 10.4 10.4 0 0 0 .7 3.5L2 4.9a8.4 8.4 0 0 1 6-2.4Zm0 3.8c1.3 0 2.5.5 3.4 1.3l1.4-1.4A6.8 6.8 0 0 0 8 4.3 6.8 6.8 0 0 0 3.2 6.2l1.4 1.4c.9-.8 2.1-1.3 3.4-1.3ZM8 12l2.3-2.4a3.3 3.3 0 0 0-4.6 0Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".4"/></svg></span>`;
+function fitPhone(){const ph=$('#ph'),dw=$('#dw');if(!ph)return;if(innerWidth<=620){const h=innerHeight-52;ph.style.width=innerWidth+'px';ph.style.height=h+'px';ph.style.transform='none';dw.style.height=h+'px';return;}const sc=Math.min(1,(innerHeight-80)/872);ph.style.transform=`scale(${sc})`;dw.style.height=(852*sc+20)+'px';dw.style.width=(393*sc+20)+'px';ph.style.margin='10px';}
+function fitWeb(){const ww=$('#ww');if(!ww)return;const avail=innerWidth-32;const sc=Math.min(1,avail/1440);ww.style.transform=`scale(${sc})`;ww.style.width='1440px';ww.parentElement.style.height=(ww.firstElementChild.offsetHeight*sc+60)+'px';}
+addEventListener('resize',()=>{fitPhone();fitWeb();});
+let btimer;
+function after(id){clearInterval(btimer);if(id==='breathe'&&st.breath){const ph=[['Breathe in',4,1],['Hold',4,1],['Breathe out',6,.72]];let p=0,c=4,n=0;const sh=$('#bshape'),pe=$('#bphase'),ce=$('#bcount');if(!sh)return;sh.style.transform='scale(1)';btimer=setInterval(()=>{c--;if(c<=0){p=(p+1)%3;if(p===0)n=(n+1)%6;c=ph[p][1];pe.textContent=ph[p][0];sh.style.transition=`transform ${ph[p][1]}s ease-in-out`;sh.style.transform=`scale(${ph[p][2]})`;document.querySelectorAll('#bdots i').forEach((d,i)=>d.style.background=i<=n?'#161616':'#fff');}ce.textContent=c;},1000);}}
+function redraw(){const v0=document.getElementById('vp');const y=v0?v0.scrollTop:0;st.dir='none';draw();const v=document.getElementById('vp');if(v)v.scrollTop=y;}
+function go(id){if(!S[id]&&!W[id])return;if(W[id]&&J[st.journey].kind!=='w'){return;}st.stack.push(id);st.dir='push';draw();}
+function back(){if(st.stack.length>1){st.stack.pop();st.dir='back';draw();}}
+function tab(id){if(W[id]&&J[st.journey].kind!=='w')return;if(S[id]&&J[st.journey].kind==='w')return;st.stack=[id];st.dir='fade';draw();}
+function openJ(k,startAt){st.view='app';st.journey=k;st.stack=[startAt||J[k].start];st.dir='fade';draw();scrollTo(0,0);}
+/* ---------- start ---------- */
+const startHTML=()=>`<div class="start"><div class="in"><div class="eyebrow">${cloud(40,'#fff')}Blu · interactive prototype</div><h1>Postpartum care that notices.</h1><p class="lede">Three connected apps: one for mum, one for her partner, one for her doctor. Pick a journey and use it like the real thing. Everything is clickable, and the screens match the final Figma designs.</p>
+<div class="jgrid">${[['onb','1','#FFFFFF','#161616','Mother · first launch','Onboarding, care team, partner invite, baseline check.'],['daily','2','#B8EE98','#161616','Mother · daily use','Check in, log symptoms, Blu chat, safety, care, medicine.'],['partner','3','#F0C8E2','#161616','Partner app','Accept the invite, see what Dee shared, learn how to help.'],['clinic','4','#161616','#FFFFFF','Clinician web','Risk-ranked dashboard, patient, visit, schedule, billing.']].map(([k,n,bg,fg,t,d])=>`<button class="jcard" data-act="journey" data-v="${k}" style="background:${bg};color:${fg}"><span class="num">${n}</span><h3>${t}</h3><p>${d}</p><span class="b C ${fg==='#FFFFFF'?'i':'p'} go">Open journey</span></button>`).join('')}</div>
+<div class="meta"><span>51 screens</span><span>3 apps</span><span>DM Sans · Blu palette</span><span>One action colour</span><span>Get help on every screen</span></div><p class="t12" style="margin-top:22px;opacity:.7">Sample patient data. Calls and messages are simulated.</p></div></div>`;
+/* ---------- actions ---------- */
+const A={
+ home:()=>{st.view='start';draw();},journey:el=>openJ(el.dataset.v),restart:()=>openJ(st.journey),
+ jump:el=>{const g=el.dataset.v;const j=J[st.journey];st.stack=j.kind==='w'||g===j.start||['home','habits','care','you','p-home','p-log','p-help','p-you'].includes(g)?[g]:[j.start,g];if(g==='epds')st.q=0;st.dir='fade';draw();},
+ mood:el=>{st.mood=el.dataset.m;redraw();},behind:el=>{const v=el.dataset.v;st.behind.has(v)?st.behind.delete(v):st.behind.add(v);el.classList.toggle('on');},
+ sym:el=>{const v=el.dataset.v;if(v==='Thoughts of harming myself'&&!st.sym.has(v)){st.sym.add(v);go('safety');return;}st.sym.has(v)?st.sym.delete(v):st.sym.add(v);redraw();},
+ symclear:()=>{st.sym.clear();redraw();},symgo:()=>{if(!st.sym.size){toast('Pick at least one, or tap back.');return;}go('more');},
+ strength:el=>{st.strength=+el.dataset.v;redraw();},dur:el=>{st.dur=el.dataset.v;redraw();},
+ epdsStart:()=>{st.q=0;go('epds');},epds:el=>{st.epds[st.q]=+el.dataset.v;redraw();},enext:()=>{if(st.q<9){st.q++;st.dir='push';draw();}else{st.stack[st.stack.length-1]='results';st.dir='push';draw();}},eprev:()=>{st.q--;st.dir='back';draw();},
+ take:el=>{st.taken.add(el.dataset.med);toast(el.dataset.med+' marked as taken');redraw();},remind:()=>toast('Reminder set for 21:00'),
+ seg:el=>{st.seg[el.dataset.k]=+el.dataset.v;redraw();},
+ tog:el=>{const k=el.dataset.k;st.tog[k]=!T(k,el.dataset.d!==undefined?el.dataset.d==='1':true);el.classList.toggle('on');},
+ breath:()=>{st.breath=!st.breath;redraw();},play:()=>{st.playing=!st.playing;redraw();},
+ addq:()=>{if(!st.qs.includes('Should I get my Hb rechecked?'))st.qs.push('Should I get my Hb rechecked?');toast('Added to your visit questions');},
+ ask:el=>{const q=el.dataset.q;st.chat.push(['me',q]);st.chat.push(['blu',q.includes('Arjun')?"I can send Arjun a gentle note: \"Dee's having a hard day. A hug and a quiet evening would help.\" Want me to?":'Small things help most: daylight in the morning, one protected stretch of sleep, and saying it out loud to someone. Your logs show you feel better on days Arjun takes a feed.']);draw();setTimeout(()=>{const v=$('#vp');v.scrollTop=v.scrollHeight;},30);},
+ confirm:()=>{toast("Confirmed. Dr. Rao's clinic has been told.");},
+ ack:()=>{st.ack=true;redraw();toast('Dee will see: Arjun has bedtime tonight.');},pdo:()=>{toast('Committed. Dee will see it.');st.deck++;redraw();},pskip:()=>{st.deck++;redraw();},
+ toPartner:()=>openJ('partner'),who:el=>{st.onbWho=el.dataset.v;redraw();},whoNext:()=>{if(st.onbWho==='partner'){openJ('partner');return;}go('onb-basics');},
+ invite:()=>{toast('Invite sent to Arjun');go('onb-consent');},dev:el=>{st.tog['dev'+el.dataset.i]=true;toast('Connected');redraw();},
+ dashF:el=>{st.dashF=el.dataset.v;redraw();},billF:el=>{st.billF=el.dataset.v;redraw();},ptab:el=>{st.ptab=el.dataset.v;redraw();},
+ symsearch:()=>{}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-go],[data-back],[data-tab],[data-toast]');if(!t||t.tagName==='INPUT')return;
+ if(t.dataset.act){e.preventDefault();A[t.dataset.act]&&A[t.dataset.act](t);return;}
+ if(t.hasAttribute('data-back')){back();return;}
+ if(t.dataset.go){go(t.dataset.go);return;}
+ if(t.dataset.tab){if(t.dataset.tab==='c-patient')st.ptab='Overview';tab(t.dataset.tab);return;}
+ if(t.dataset.toast)toast(t.dataset.toast);});
+document.addEventListener('input',e=>{if(e.target.dataset.act==='symsearch'){const q=e.target.value.toLowerCase();document.querySelectorAll('#symcats [data-cat]').forEach(c=>{let any=0;c.querySelectorAll('.chip').forEach(ch=>{const m=ch.textContent.toLowerCase().includes(q);ch.style.display=m?'':'none';any|=m;});c.style.display=any?'':'none';});}
+ if(e.target.closest('.otp')&&e.target.value&&e.target.nextElementSibling)e.target.nextElementSibling.focus();});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form;const v=f.elements[0]&&f.elements[0].value?f.elements[0].value.trim():'';
+ if(k==='chat'){if(!v)return;st.chat.push(['me',v]);st.chat.push(['blu',"Thank you for telling me. I can't diagnose, but I can share this with Dr. Rao before Saturday, or help you breathe for a minute right now."]);draw();setTimeout(()=>{const p=$('#vp');p.scrollTop=p.scrollHeight;},30);}
+ else if(k==='msg'){if(!v)return;st.msgs.push(v);draw();setTimeout(()=>{const p=$('#vp');p.scrollTop=p.scrollHeight;},30);toast('Sent to Dr. Rao');}
+ else if(k==='pmsg'){if(!v)return;toast('Sent to Dee');f.reset();}
+ else if(k==='q'){if(!v)return;st.qs.push(v);redraw();}
+ else if(k==='journal'){if(!v){toast('Write one line first.');return;}st.journal.unshift(['Today',v,'#F0C8E2']);draw();toast('Saved. Only you can see it.');}
+ else if(k==='signin')tab('c-verify');else if(k==='otp')tab('c-dash');});
+document.addEventListener('keydown',e=>{if(st.view!=='app')return;if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='Escape')back();if(e.key==='r'||e.key==='R')openJ(st.journey);});
+const h=(location.hash||'').slice(1);if(J[h])openJ(h);else draw();
+}
+</script>
+</body>
+</html>
