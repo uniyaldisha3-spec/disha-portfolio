@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "./proto/asset";
 
-type Item = { id: string; x: number; y: number; tilt: number; node: React.ReactNode };
+type Item = { id: string; x: number; y: number; tilt: number; w?: number; node: React.ReactNode };
 
 const DESIGN_W = 1440;
 
@@ -82,15 +82,41 @@ function pieceNode(p: Piece, w: number | string) {
   );
 }
 
+/* Desktop: one wide wall, one screen tall. Pieces sit in three loose lanes
+   (tall pieces span two or three), so people move sideways instead of scrolling down. */
+const LANE = 250, LANES = 3, WALL_H = LANE * LANES;
+function wallLayout() {
+  const cur = [40, 70, 20];
+  const out: { p: Piece; x: number; y: number; w: number }[] = [];
+  PIECES.forEach((p, i) => {
+    let w = p.w * 1.05;
+    let h = w * (AR[p.src] ?? 1);
+    const span = h <= LANE - 30 ? 1 : h <= LANE * 2 - 30 ? 2 : 3;
+    if (h > WALL_H - 40) { w = w * (WALL_H - 40) / h; h = WALL_H - 40; }
+    let best = 0, bx = Infinity;
+    for (let l = 0; l + span <= LANES; l++) {
+      const x = Math.max(...cur.slice(l, l + span));
+      if (x < bx) { bx = x; best = l; }
+    }
+    const slack = span * LANE - h;
+    const y = best * LANE + Math.max(10, Math.min(slack - 10, slack * jit(i + 11, 0.2, 0.8)));
+    const x = bx + jit(i + 5, 0, 26);
+    for (let l = best; l < best + span; l++) cur[l] = x + w + jit(i + l, 40, 76);
+    out.push({ p, x, y, w });
+  });
+  return { items: out, width: Math.max(...cur) + 40 };
+}
+const WALL = wallLayout();
+
 function initialItems(): Item[] {
-  return PIECES.map((p) => ({
-    id: p.src, x: p.x, y: p.y, tilt: 0,
+  return WALL.items.map(({ p, x, y, w }) => ({
+    id: p.src, x, y, tilt: 0, w,
     node:
       p.kind === "video" ? (
-        <video className="sk sk-video" src={asset(`sketches/${p.src}`)} width={p.w} autoPlay muted loop playsInline preload="metadata" aria-label={p.alt} />
+        <video className="sk sk-video" src={asset(`sketches/${p.src}`)} width={w} autoPlay muted loop playsInline preload="metadata" aria-label={p.alt} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className={`sk sk-${p.kind}`} style={p.r ? { borderRadius: p.r } : undefined} src={asset(`sketches/${p.src}`)} alt={p.alt} width={p.w} loading="lazy" draggable={false} />
+        <img className={`sk sk-${p.kind}`} style={p.r ? { borderRadius: p.r } : undefined} src={asset(`sketches/${p.src}`)} alt={p.alt} width={w} loading="lazy" draggable={false} />
       ),
   }));
 }
@@ -99,17 +125,42 @@ function initialItems(): Item[] {
 export default function Board({ images, children }: { images?: string[]; children: React.ReactNode }) {
   const [items, setItems] = useState(() => initialItems());
   const [z, setZ] = useState<Record<string, number>>({});
-  const [offset, setOffset] = useState(0);
+  const [pan, setPan] = useState(0);
+  const [k, setK] = useState(1);
+  const [vw, setVw] = useState(1440);
   const [dragId, setDragId] = useState<string | null>(null);
+  const [panning, setPanning] = useState(false);
   const top = useRef(1);
   const start = useRef({ px: 0, py: 0, ox: 0, oy: 0 });
-  const boardRef = useRef<HTMLDivElement>(null);
+  const wallRef = useRef<HTMLDivElement>(null);
+  const maxPan = Math.max(0, WALL.width * k - vw);
+  const clampPan = (v: number) => Math.min(maxPan, Math.max(0, v));
 
   useEffect(() => {
-    const fit = () => setOffset(((boardRef.current?.clientWidth ?? DESIGN_W) - DESIGN_W) / 2);
+    const el = wallRef.current;
+    if (!el) return;
+    const fit = () => { setK(el.clientHeight / WALL_H); setVw(el.clientWidth); };
     fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Scrolling over the wall moves it sideways; at either end the page scrolls as usual
+  useEffect(() => {
+    const el = wallRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      setPan((p) => {
+        const max = Math.max(0, WALL.width * (el.clientHeight / WALL_H) - el.clientWidth);
+        const n = Math.min(max, Math.max(0, p + d));
+        if (n !== p) e.preventDefault();
+        return n;
+      });
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
   const isControl = (t: EventTarget | null) => !!(t as HTMLElement)?.closest?.("button, a, input");
@@ -124,33 +175,48 @@ export default function Board({ images, children }: { images?: string[]; childre
   };
   const onItemMove = (e: React.PointerEvent, id: string) => {
     if (dragId !== id) return;
-    const dx = e.clientX - start.current.px, dy = e.clientY - start.current.py;
+    const dx = (e.clientX - start.current.px) / k, dy = (e.clientY - start.current.py) / k;
     setItems((arr) => arr.map((i) => (i.id === id ? { ...i, x: start.current.ox + dx, y: start.current.oy + dy } : i)));
   };
   const endItem = () => setDragId(null);
 
+  // Dragging the empty wall pans it
+  const onWallDown = (e: React.PointerEvent) => {
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    start.current = { px: e.clientX, py: 0, ox: pan, oy: 0 };
+    setPanning(true);
+  };
+  const onWallMove = (e: React.PointerEvent) => { if (panning) setPan(clampPan(start.current.ox - (e.clientX - start.current.px))); };
+  const endWall = () => setPanning(false);
 
   return (
     <>
-      <div
-        ref={boardRef}
-        className="board"
-      >
-        <div className="board-layer">
-          {children}
-          {items.map((it) => (
-            <div
-              key={it.id}
-              className={`sketch${dragId === it.id ? " dragging" : ""}`}
-              style={{ left: offset + it.x, top: it.y, zIndex: z[it.id] ?? 1, ["--tilt" as string]: `${it.tilt}deg` }}
-              onPointerDown={(e) => onItemDown(e, it)}
-              onPointerMove={(e) => onItemMove(e, it.id)}
-              onPointerUp={endItem}
-              onPointerCancel={endItem}
-            >
-              {it.node}
-            </div>
-          ))}
+      <div className="board">
+        {children}
+        <div
+          ref={wallRef}
+          className={`wall${panning ? " panning" : ""}${pan > 4 ? " at-mid" : ""}${pan < maxPan - 4 ? " has-more" : ""}`}
+          onPointerDown={onWallDown}
+          onPointerMove={onWallMove}
+          onPointerUp={endWall}
+          onPointerCancel={endWall}
+        >
+          <div className="wall-canvas" style={{ width: WALL.width, height: WALL_H, transform: `translateX(${-pan}px) scale(${k})` }}>
+            {items.map((it) => (
+              <div
+                key={it.id}
+                className={`sketch${dragId === it.id ? " dragging" : ""}`}
+                style={{ left: it.x, top: it.y, zIndex: z[it.id] ?? 1 }}
+                onPointerDown={(e) => onItemDown(e, it)}
+                onPointerMove={(e) => onItemMove(e, it.id)}
+                onPointerUp={endItem}
+                onPointerCancel={endItem}
+              >
+                {it.node}
+              </div>
+            ))}
+          </div>
+          <div className="wall-bar" aria-hidden><i style={{ width: `${Math.min(100, (vw / (WALL.width * k)) * 100)}%`, left: `${maxPan ? (pan / maxPan) * (100 - Math.min(100, (vw / (WALL.width * k)) * 100)) : 0}%` }} /></div>
         </div>
       </div>
 
