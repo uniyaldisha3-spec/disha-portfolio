@@ -219,9 +219,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .so-books .book:hover, .so-books .book:focus-visible { transform: translateY(-16px) rotate(var(--tilt)); z-index: 5 !important; }
 .so-books .book:hover img, .so-books .book:focus-visible img { filter: drop-shadow(0 18px 16px rgba(0,0,0,.22)); }
 .so-books:has(.book:hover) .book:not(:hover) img { filter: brightness(.9) saturate(.85) drop-shadow(0 8px 10px rgba(0,0,0,.16)); }
-/* "How Design…" is cut where the Eames book covers it, so it always stays behind Eames */
-.so-books .book:nth-child(2):hover, .so-books .book:nth-child(2):focus-visible { z-index: 2 !important; }
-.so-books .book:nth-child(3) { z-index: 3 !important; }
+
 .so-books .book:active { transform: translateY(-10px) rotate(var(--tilt)) scale(.97); }
 .so-books .book .tip { z-index: 6; }
 
@@ -236,16 +234,17 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .sketch .sk-icon { filter: drop-shadow(0 10px 18px rgba(20,20,20,.18)); }
 .sketch .sk-video { border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 16px 36px -14px rgba(20,20,20,.2); }
 
-/* Night shelf: the lamp lights a dark room */
-.shelf-wrap { transition: background-color .9s ease; border-radius: 24px; margin: 0 auto; max-width: 1180px; padding-bottom: 40px; }
+/* Night: turning the lamp on darkens the whole page; the lamp lights the shelf and its objects */
+body { transition: background-color .9s ease, color .9s ease; }
+html.night body { background: #110f14; --ink: #f3ede6; --c56: rgba(243,237,230,.6); --c44: rgba(243,237,230,.48); --c32: rgba(243,237,230,.34); --muted: rgba(243,237,230,.56); --surface: #1c1a20; color: var(--ink); }
+html.night img[src*="logos/"] { filter: brightness(.9); }
+.shelf-wrap { padding-bottom: 40px; }
 .scene .so > img, .scene .so .face img, .scene .so-books .book img, .gs { transition: filter .9s ease; }
-.lamplight { position: absolute; left: 180px; top: 380px; width: 900px; height: 900px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .9s ease;
-  background: radial-gradient(closest-side, rgba(255,176,96,.34), rgba(255,150,70,.16) 38%, rgba(255,140,60,.05) 65%, transparent); mix-blend-mode: screen; z-index: 0; }
-.shelf-wrap.night { background-color: #121016; }
-.shelf-wrap.night .lamplight { opacity: 1; }
-.shelf-wrap.night .gs { filter: brightness(.38) sepia(.35); }
-.shelf-wrap.night .so:not(.so-lamp) > img, .shelf-wrap.night .so .face img, .shelf-wrap.night .so-books .book img { filter: brightness(.5) sepia(.25) saturate(.9) drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
-.shelf-wrap.night .so-books .book:hover img { filter: brightness(.72) sepia(.2) drop-shadow(0 18px 16px rgba(0,0,0,.4)); }
-.shelf-wrap.night .clock-label { color: rgba(255,236,214,.6); }
-.shelf-wrap.night .so-lamp.on .glow { opacity: 1; transform: translate(-50%, -38%) scale(1.25); }
-.shelf-wrap.night .so-lamp.on > img { filter: brightness(1.15) saturate(1.15) drop-shadow(0 0 28px rgba(255,150,60,.7)); }
+.lamplight { position: absolute; left: 180px; top: 420px; width: 1500px; height: 1300px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .9s ease;
+  background: radial-gradient(closest-side, rgba(255,178,100,.42), rgba(255,156,80,.24) 30%, rgba(255,140,64,.1) 58%, transparent); mix-blend-mode: screen; z-index: 0; }
+html.night .lamplight { opacity: 1; }
+html.night .gs { filter: brightness(.7) sepia(.4) saturate(1.2); }
+html.night .so:not(.so-lamp) > img, html.night .so .face img, html.night .so-books .book img { filter: brightness(.86) sepia(.22) saturate(1.05) drop-shadow(0 0 22px rgba(255,170,90,.18)) drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+html.night .so-books .book:hover img { filter: brightness(1) sepia(.15) drop-shadow(0 18px 16px rgba(0,0,0,.45)); }
+html.night .so-lamp.on .glow { opacity: 1; transform: translate(-50%, -38%) scale(1.35); }
+html.night .so-lamp.on > img { filter: brightness(1.2) saturate(1.15) drop-shadow(0 0 34px rgba(255,150,60,.8)); }

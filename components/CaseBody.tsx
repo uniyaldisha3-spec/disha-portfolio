@@ -7,13 +7,17 @@ import ZoomImg from "./ZoomImg";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
+/* Browser-window screens that already have their own frame: no grey panel behind them */
+const BARE = new Set(["1-2435", "1-2735", "1-5785"]);
+
 const cols = (n: number) => (n <= 3 ? n : n === 4 ? 2 : 3);
 
 function Shots({ slug, items, single }: { slug: string; items: N[]; single?: boolean }) {
   const wide = items.length === 1 && items[0].w / items[0].h > 1.2;
   const bleed = items.every((it: N) => it.bleed);
+  const bare = items.every((it: N) => BARE.has(it.id));
   return (
-    <figure className={`cb-shots${wide ? " wide" : ""}${single ? " single" : ""}${bleed ? " bleed" : ""}`} style={{ ["--n" as string]: items.length }}>
+    <figure className={`cb-shots${wide ? " wide" : ""}${single ? " single" : ""}${bleed ? " bleed" : ""}${bare ? " bare" : ""}`} style={{ ["--n" as string]: items.length }}>
       {items.map((it: N) => (
         <div className="cb-shot" key={it.id}>
           {(() => {

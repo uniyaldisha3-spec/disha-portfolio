@@ -58,9 +58,9 @@ function Lamp({ on, setOn }: { on: boolean; setOn: (v: boolean) => void }) {
 function Books() {
   // positions inside the 260 × 148 group, measured from the photo; How Design sits behind Eames
   const books = [
-    { n: "book-design", l: 0, t: 24, w: 90, h: 116, tilt: -5 },
-    { n: "book-how", l: 97, t: 1, w: 64, h: 139, tilt: -3 },
-    { n: "book-eames", l: 150, t: 0, w: 96, h: 148, tilt: 4 },
+    { n: "book-design", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
+    { n: "book-how", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
+    { n: "book-eames", l: 180, t: 20, w: 82, h: 127, tilt: 4 },
   ];
   return (
     <div className="so so-books" style={{ left: 330, top: 372, width: 260, height: 148 }}>
@@ -80,6 +80,10 @@ function Books() {
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
   // Turning the lamp on turns the shelf into a warm, lamp-lit night scene
   const [night, setNight] = useState(false);
+  useEffect(() => {
+    document.documentElement.classList.toggle("night", night);
+    return () => document.documentElement.classList.remove("night");
+  }, [night]);
   return (
     <section className={`shelf-wrap${night ? " night" : ""}`} aria-label="My shelf — things I like">
       <div className="scene">

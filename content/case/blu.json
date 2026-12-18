@@ -395,13 +395,16 @@
         ]
        },
        {
-        "r": "shots",
-        "items": [
+        "r": "card",
+        "dark": false,
+        "kids": [
          {
-          "id": "1-1659",
-          "w": 520,
-          "h": 190,
-          "alt": "Node · Safety screen"
+          "r": "label",
+          "t": "Safety screen"
+         },
+         {
+          "r": "note",
+          "t": "Logging stops · Tele MANAS 14416 · message doctor · ask partner"
          }
         ]
        },
