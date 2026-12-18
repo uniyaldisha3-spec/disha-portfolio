@@ -11,7 +11,6 @@ const links = [
 
 export default function Nav() {
   const path = usePathname();
-  if (path.startsWith("/work")) return null; // case studies have no nav, like helin.design
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <nav className="nav" aria-label="Main">

@@ -45,11 +45,10 @@ function Clock() {
   );
 }
 
-function Lamp() {
-  const [on, setOn] = useState(true);
+function Lamp({ on, setOn }: { on: boolean; setOn: (v: boolean) => void }) {
   return (
     <button className={`so so-lamp${on ? " on" : ""}`} aria-pressed={on} aria-label={on ? "Turn the lamp off" : "Turn the lamp on"} onClick={() => setOn(!on)} style={{ left: 132, top: 330, width: 96, height: 190 }}>
-      <span className="tip">{on ? "Lights off?" : "Lights on"}</span>
+      <span className="tip">{on ? "Lights off" : "Turn on the lamp"}</span>
       <span className="glow" aria-hidden />
       <img src={img("lamp")} alt="" />
     </button>
@@ -60,8 +59,8 @@ function Books() {
   // positions inside the 260 × 148 group, measured from the photo; How Design sits behind Eames
   const books = [
     { n: "book-design", l: 0, t: 24, w: 90, h: 116, tilt: -5 },
-    { n: "book-how", l: 100, t: 1, w: 64, h: 139, tilt: -3 },
-    { n: "book-eames", l: 164, t: 0, w: 96, h: 148, tilt: 4 },
+    { n: "book-how", l: 97, t: 1, w: 64, h: 139, tilt: -3 },
+    { n: "book-eames", l: 150, t: 0, w: 96, h: 148, tilt: 4 },
   ];
   return (
     <div className="so so-books" style={{ left: 330, top: 372, width: 260, height: 148 }}>
@@ -79,15 +78,18 @@ function Books() {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
+  // Turning the lamp on turns the shelf into a warm, lamp-lit night scene
+  const [night, setNight] = useState(false);
   return (
-    <section className="shelf-wrap" aria-label="My shelf — things I like">
+    <section className={`shelf-wrap${night ? " night" : ""}`} aria-label="My shelf — things I like">
       <div className="scene">
         <div className="gs" aria-hidden>
           {[40, 320, 600, 880].map((x) => <i key={x} className="post" style={{ left: x }} />)}
           {[300, 520, 740].map((y) => [44, 324, 604].map((x) => <b key={`${x}-${y}`} className="glass" style={{ left: x, top: y, width: 272 }} />))}
         </div>
         <Clock />
-        <Lamp />
+        <Lamp on={night} setOn={setNight} />
+        <span className="lamplight" aria-hidden />
         <Books />
         <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" style={{ left: 650, top: 320, width: 181, height: 200 }}>
           <img src={img("bonsai")} alt="" />

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { asset } from "@/components/proto/asset";
 import { site, about } from "@/content/site";
 import Shelf from "@/components/Shelf";
-import RoleLines from "@/components/RoleLines";
 import { publicFileExists } from "@/lib/media";
 
 export const metadata: Metadata = { title: "About" };
@@ -10,7 +9,12 @@ export const metadata: Metadata = { title: "About" };
 export default function About() {
   return (
     <>
-      <section className="container about-top rise"><RoleLines /></section>
+      <section className="container about-top rise">
+        <div className="avatar about-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(site.photo.replace(/^\//, ""))} alt={`Portrait of ${site.name}`} />
+        </div>
+      </section>
       <section className="container about-intro">
         <h1 className="serif rise rise-1">{about.heading}</h1>
         <div className="body rise rise-2">

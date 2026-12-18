@@ -2,6 +2,7 @@
    Each Figma section becomes one block; text stays text, screens sit in grey panels. */
 import { Fragment } from "react";
 import { asset } from "./proto/asset";
+import ZoomImg from "./ZoomImg";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -15,16 +16,12 @@ function Shots({ slug, items, single }: { slug: string; items: N[]; single?: boo
     <figure className={`cb-shots${wide ? " wide" : ""}${single ? " single" : ""}${bleed ? " bleed" : ""}`} style={{ ["--n" as string]: items.length }}>
       {items.map((it: N) => (
         <div className="cb-shot" key={it.id}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={asset(it.src ?? `work/${slug}/s/${it.id}.webp`)}
-            width={it.w}
-            height={it.h}
-            alt={it.alt}
-            loading="lazy"
-            decoding="async"
-            className={it.w / it.h < 0.9 ? "tall" : it.h < 260 && it.w < 600 ? "chip" : undefined}
-          />
+          {(() => {
+            const cls = it.w / it.h < 0.9 ? "tall" : it.h < 260 && it.w < 600 ? "chip" : undefined;
+            const p = { src: asset(it.src ?? `work/${slug}/s/${it.id}.webp`), width: it.w, height: it.h, alt: it.alt, loading: "lazy" as const, decoding: "async" as const, className: cls };
+            // eslint-disable-next-line @next/next/no-img-element
+            return cls === "chip" ? <img {...p} alt={p.alt} /> : <ZoomImg {...p} />;
+          })()}
           {it.cap && (
             <figcaption>
               <b>{it.cap[0]}</b>
@@ -37,11 +34,18 @@ function Shots({ slug, items, single }: { slug: string; items: N[]; single?: boo
   );
 }
 
+/* Key figures in the context rows (22%, 3 of 14, ₹4,057 crore…) are set in ink so they stand out */
+const FIG = /(₹[\d,.]+(?:\s(?:crore|lakh))?|\d+(?:\.\d+)?%|\b\d+ of \d+\b|\b(?:two|five|ten|fifteen|twenty|thirty) minutes\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b)/;
+function figures(t: string) {
+  const parts = t.split(FIG);
+  return parts.length === 1 ? t : parts.map((x, i) => (i % 2 ? <strong className="cb-fig" key={i}>{x}</strong> : x));
+}
+
 function isText(n: N) {
   return typeof n.t === "string";
 }
 
-function Node({ n, slug }: { n: N; slug: string }) {
+function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
   switch (n.r) {
     case "h2":
       return <h2 className="cb-h2">{n.t}</h2>;
@@ -69,7 +73,7 @@ function Node({ n, slug }: { n: N; slug: string }) {
           {n.t.split("\n").map((l: string, i: number) => (
             <Fragment key={i}>
               {i > 0 && <br />}
-              {l}
+              {hi ? figures(l) : l}
             </Fragment>
           ))}
         </p>
@@ -116,7 +120,7 @@ function Node({ n, slug }: { n: N; slug: string }) {
         <div className={`cb-row${cells ? " cells" : ""}`} data-cols={cols(n.kids.length)} style={{ ["--cols" as string]: cols(n.kids.length) }}>
           {n.kids.map((k: N, i: number) => (
             <div className="cb-stack" key={i}>
-              <Node n={k} slug={slug} />
+              <Node n={k} slug={slug} hi={cells} />
             </div>
           ))}
         </div>

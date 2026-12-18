@@ -5,7 +5,8 @@
   Screens are laid out in Figma pixels and scaled into the phone.
 */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Mode, Phone, Stage, useAutoplay } from "./Engine";
+import { Mode, Phone, Stage, useAutoplay, StatusIcons } from "./Engine";
+import { BL_ICONS } from "./blIcons";
 
 /* ── Tokens (sampled from the Figma screens) ── */
 // green #bff2a2 · pink #f0c8e2 · sky #b5d8f7 · ink #161616 · card #f1f1ef · bg #fcfcfa
@@ -78,7 +79,7 @@ function StatusBar({ dark }: { dark?: boolean }) {
   return (
     <div className={`bl-status${dark ? " dark" : ""}`}>
       <span>9:41</span>
-      <span className="bl-sicons"><i /><i /><b /></span>
+      <StatusIcons />
     </div>
   );
 }
@@ -94,7 +95,12 @@ function TopBar({ left, title, dark }: { left?: React.ReactNode; title?: string;
 function TabBar({ items, active = 0 }: { items: string[]; active?: number }) {
   return (
     <div className="bl-tabs">
-      {items.map((t, k) => <span key={t} className={k === active ? "on" : ""}>{t}</span>)}
+      {items.map((t, k) => (
+        <span key={t} className={k === active ? "on" : ""}>
+          <i dangerouslySetInnerHTML={{ __html: BL_ICONS[t.toLowerCase()] ?? "" }} />
+          {t}
+        </span>
+      ))}
     </div>
   );
 }

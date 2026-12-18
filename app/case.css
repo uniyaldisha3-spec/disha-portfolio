@@ -108,3 +108,21 @@
 .cb-swatch b { font-weight: 600; color: var(--ink); font-size: 14px; }
 .cb-swatch code { font-family: var(--sans); font-size: 11px; line-height: 16px; color: var(--c44); margin-top: 4px; }
 @media (max-width: 720px) { .cb-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* review fixes */
+.cb-fig { font-weight: 600; color: var(--ink); }
+.cb-row:has(> .cb-stack > .cb-card) { align-items: stretch; }
+.cb-row > .cb-stack:has(> .cb-card:only-child) { display: flex; }
+.cb-row > .cb-stack > .cb-card:only-child { flex: 1; }
+.cb > .cb-split + .cb-shots, .cb > .cb-shots + .cb-split, .cb > .cb-split + .cb-split { margin-top: 48px; }
+.cb-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.cb-zoom img { display: block; margin: 0 auto; }
+.cb-zoom-hint { position: absolute; right: 8px; top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(19,19,19,.82); color: #fff; font-size: 12px; font-weight: 500; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; }
+.cb-zoom-hint svg { width: 12px; height: 12px; }
+.cb-zoom:hover .cb-zoom-hint, .cb-zoom:focus-visible .cb-zoom-hint { opacity: 1; transform: none; }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 48px; background: rgba(245,245,245,.92); --bf: blur(12px); backdrop-filter: var(--bf); cursor: zoom-out; animation: lb-in .2s ease; }
+.lightbox img { max-width: min(1400px, 100%); max-height: calc(100vh - 96px); width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 24px 48px rgba(0,0,0,.16)); cursor: default; }
+.lightbox-x { position: fixed; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #131313; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.lightbox-x svg { width: 16px; height: 16px; }
+@keyframes lb-in { from { opacity: 0; } }
+@media (hover: none) { .cb-zoom-hint { opacity: 1; transform: none; } }

@@ -30,9 +30,10 @@
   font-size: 12px; color: #151515;
 }
 .pt-phone.dark { background: #0c0c0c; color: #fff; }
-.pt-status { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-weight: 600; font-size: 12px; z-index: 10; }
+.pt-status { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 30px; font-weight: 600; font-size: 12px; z-index: 10; }
 .pt-island { width: 84px; height: 24px; border-radius: 14px; background: #000; }
-.pt-bat { width: 20px; height: 10px; border-radius: 3px; background: currentColor; opacity: .9; }
+.pt-sicons { display: inline-flex; align-items: center; gap: 5px; }
+.pt-sicons svg { display: block; }
 .pt-screen { position: absolute; inset: 0; }
 .pt-view { position: absolute; inset: 0; padding: 52px 16px 16px; transition: transform .55s cubic-bezier(.3,.7,.2,1), opacity .4s; display: flex; flex-direction: column; }
 .pt-view.top { padding-top: 92px; }

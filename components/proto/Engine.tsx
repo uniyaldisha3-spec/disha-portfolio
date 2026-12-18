@@ -42,7 +42,16 @@ export function useAutoplay(script: () => Step[], reset: () => void, mode: Mode)
     const W = c.offsetWidth, H = c.offsetHeight;
     const cx = (er.left - cr.left + er.width / 2) / k, cy = (er.top - cr.top + er.height / 2) / k;
     const clamp = (v: number, lo: number) => Math.min(0, Math.max(lo, v));
-    setCamera({ x: clamp(W / 2 - cx * scale, W - W * scale), y: clamp(H / 2 - cy * scale, H - H * scale), s: scale });
+    let y = H / 2 - cy * scale;
+    // On phones, never crop both ends: keep the top corners (or the bottom ones) in view
+    const ph = c.querySelector<HTMLElement>(".pt-phone");
+    if (ph) {
+      const pr = ph.getBoundingClientRect();
+      const top = (pr.top - cr.top) / k, bot = (pr.bottom - cr.top) / k;
+      if (cy < (top + bot) / 2) y = Math.max(y, 10 - top * scale);
+      else y = Math.min(y, H - 10 - bot * scale);
+    }
+    setCamera({ x: clamp(W / 2 - cx * scale, W - W * scale), y: clamp(y, H - H * scale), s: scale });
   };
 
   const loop = useCallback(async (id: number) => {
@@ -111,10 +120,21 @@ export function Cursor({ c }: { c: { x: number; y: number; tap: boolean; show: b
   );
 }
 
+/** iOS-style signal, wi-fi and battery icons for the demo status bars */
+export function StatusIcons() {
+  return (
+    <span className="pt-sicons" aria-hidden>
+      <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx=".8" fill="currentColor"/></svg>
+      <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.2-1.3A10 10 0 0 0 8 .8 10 10 0 0 0 1.1 3.5l1.2 1.3A8.2 8.2 0 0 1 8 2.6Zm0 3.5c1.2 0 2.4.5 3.3 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4.3a6.6 6.6 0 0 0-4.5 1.8l1.2 1.3c.9-.8 2.1-1.3 3.3-1.3Zm0 3.4c.4 0 .8.2 1 .5L8 11.2 7 10c.2-.3.6-.5 1-.5Z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" strokeOpacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"/><path d="M24.5 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" fillOpacity=".45"/></svg>
+    </span>
+  );
+}
+
 export function Phone({ children, dark, className = "", bare }: { children: React.ReactNode; dark?: boolean; className?: string; bare?: boolean }) {
   return (
     <div className={`pt-phone${dark ? " dark" : ""} ${className}`}>
-      {!bare && <div className="pt-status"><span>9:41</span><i className="pt-island" /><span className="pt-bat" /></div>}
+      {!bare && <div className="pt-status"><span>9:41</span><i className="pt-island" /><StatusIcons /></div>}
       <div className="pt-screen">{children}</div>
     </div>
   );
@@ -159,7 +179,6 @@ export function Stage({
       <div className="pt-fit">
         <div className="pt-root" ref={demo.root} style={{ width: size[0], height: size[1], transform: `scale(${s})` }}>
           {children}
-          <Cursor c={demo.cursor} />
         </div>
       </div>
       </div>
