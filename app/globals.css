@@ -271,3 +271,13 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .so-record .lab { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background-size: cover; }
 .so-record:hover .disc, .so-record:focus-visible .disc { animation-play-state: running; }
 @keyframes vinyl { to { transform: rotate(360deg); } }
+
+/* now-playing bars */
+.tip-np { display: inline-flex; align-items: center; gap: 7px; }
+.tip-np .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.tip-np .eq i { width: 2px; height: 100%; border-radius: 1px; background: #fa2d48; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
+.tip-np .eq i:nth-child(2) { animation-duration: .7s; animation-delay: -.3s; }
+.tip-np .eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.6s; }
+.tip-np .eq i:nth-child(4) { animation-duration: .8s; animation-delay: -.15s; }
+@keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .tip-np .eq i { animation: none; transform: scaleY(.6); } }

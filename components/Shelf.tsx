@@ -128,7 +128,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <img src={img("quest")} alt="" />
         </div>
         <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hotel California by the Eagles" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} style={{ left: 340, top: 582, width: 240, height: 158 }}>
-          <span className="tip">Now playing: Hotel California, Eagles</span>
+          <span className="tip tip-np"><span className="eq" aria-hidden><i /><i /><i /><i /></span>Hotel California · Eagles</span>
           <img src={img("turntable")} alt="" />
           <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>
