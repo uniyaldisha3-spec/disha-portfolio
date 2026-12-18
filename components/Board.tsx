@@ -133,71 +133,110 @@ const CELLS = PIECES.map((p, i) => {
 const ROWS = Math.ceil(PIECES.length / COLS);
 
 export default function Board({ images, children }: { images?: string[]; children: React.ReactNode }) {
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [size, setSize] = useState({ w: 1440, h: 600 });
-  const [moving, setMoving] = useState(false);
-  const [off, setOff] = useState<Record<string, { x: number; y: number }>>({});
-  const [held, setHeld] = useState<string | null>(null);
   const [open, setOpen] = useState<Piece | null>(null);
-  const start = useRef({ px: 0, py: 0, ox: 0, oy: 0, moved: false, id: "" as string, hold: false });
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, setHeld] = useState<string | null>(null);
+  const [grab, setGrab] = useState(false);
   const wallRef = useRef<HTMLDivElement>(null);
+  const cells = useRef<Record<string, HTMLDivElement | null>>({});
+  // Motion lives in refs and a requestAnimationFrame loop, so nothing re-renders while moving
+  const m = useRef({ x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, W: 1440, H: 600, down: false, moved: false, hold: false, id: "", px: 0, py: 0, lx: 0, ly: 0, lt: 0, ox: 0, oy: 0, off: {} as Record<string, { x: number; y: number }>, idleAt: 0 });
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const B = size.h * 0.34;           // every piece fits a B × B box at the centre
-  const gx = B * 1.2, gy = B * 1.12;  // grid spacing: an even gap around each box
-  const gridW = (COLS - 0.5) * gx, gridH = (ROWS - 1) * gy;
-  const lim = { x: gridW / 2, y: gridH / 2 };
-  const clamp = (v: { x: number; y: number }) => ({ x: Math.max(-lim.x, Math.min(lim.x, v.x)), y: Math.max(-lim.y, Math.min(lim.y, v.y)) });
+  const geo = () => {
+    const B = m.current.H * 0.34, gx = B * 1.2, gy = B * 1.12;
+    return { B, gx, gy, lx: Math.max(0, ((COLS - 0.5) * gx) / 2 - m.current.W * 0.3), ly: Math.max(0, ((ROWS - 1) * gy) / 2 - m.current.H * 0.18) };
+  };
+  const clampT = () => {
+    const g = geo(), s = m.current;
+    s.tx = Math.max(-g.lx, Math.min(g.lx, s.tx));
+    s.ty = Math.max(-g.ly, Math.min(g.ly, s.ty));
+  };
+  // ease the nearest piece into the centre, like the Watch
+  const snap = () => {
+    const g = geo(), s = m.current;
+    let best = { d: Infinity, x: s.tx, y: s.ty };
+    for (const c of CELLS) {
+      const x = (c.col - (COLS - 0.5) / 2) * g.gx - g.gx * 0.25, y = (c.row - (ROWS - 1) / 2) * g.gy;
+      const d = Math.hypot(x - s.tx, y - s.ty);
+      if (d < best.d) best = { d, x, y };
+    }
+    s.tx = best.x; s.ty = best.y; clampT();
+  };
 
   useEffect(() => {
     const el = wallRef.current;
     if (!el) return;
-    const fit = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    const s = m.current;
+    const fit = () => { s.W = el.clientWidth; s.H = el.clientHeight; };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
+    let raf = 0;
+    const tick = () => {
+      if (!s.down) {
+        // momentum after a flick, then settle
+        if (Math.abs(s.vx) + Math.abs(s.vy) > 0.05) { s.tx += s.vx; s.ty += s.vy; s.vx *= 0.88; s.vy *= 0.88; clampT(); s.idleAt = performance.now(); }
+        else if (s.idleAt && performance.now() - s.idleAt > 140) { snap(); s.idleAt = 0; }
+      }
+      s.x += (s.tx - s.x) * 0.16; s.y += (s.ty - s.y) * 0.16;
+      const g = geo(), cx = s.W / 2, cy = s.H / 2, R = Math.hypot(s.W / 2, s.H / 2) * 0.6;
+      for (const c of CELLS) {
+        const node = cells.current[c.p.src];
+        if (!node) continue;
+        const vx = (c.col - (COLS - 0.5) / 2) * g.gx - g.gx * 0.25 - s.x, vy = (c.row - (ROWS - 1) / 2) * g.gy - s.y;
+        const d = Math.min(1.7, Math.hypot(vx, vy) / R);
+        const k = Math.max(0.34, 1 - 0.42 * d * d), pull = 1 - 0.1 * d * d;
+        const ar = AR[c.p.src] ?? 1, w = ar > 1 ? g.B / ar : g.B, h = w * ar;
+        const o = s.off[c.p.src] ?? { x: 0, y: 0 };
+        const lifted = s.hold && s.id === c.p.src;
+        node.style.width = `${w}px`;
+        node.style.transform = `translate3d(${cx + vx * pull - w / 2 + o.x}px, ${cy + vy * pull - h / 2 + o.y}px, 0) scale(${lifted ? Math.max(k, 0.9) * 1.06 : k})`;
+        node.style.opacity = String(Math.min(1, Math.max(0, (1.55 - d) * 1.4)));
+        node.style.zIndex = lifted ? "999" : String(Math.round(k * 100));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      setPan((p) => {
-        const B2 = el.clientHeight * 0.34, lx = ((COLS - 0.5) * B2 * 1.2) / 2, ly = ((ROWS - 1) * B2 * 1.12) / 2;
-        return { x: Math.max(-lx, Math.min(lx, p.x + e.deltaX)), y: Math.max(-ly, Math.min(ly, p.y + e.deltaY)) };
-      });
+      s.tx += e.deltaX; s.ty += e.deltaY; s.vx = s.vy = 0; clampT(); s.idleAt = performance.now();
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => { ro.disconnect(); el.removeEventListener("wheel", onWheel); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); el.removeEventListener("wheel", onWheel); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Tap a piece to open it, press and hold to pick it up and move it, drag anywhere else to move the grid
+  // Tap a piece to open it, press and hold to pick it up, drag anywhere else to move the grid
   const onDown = (e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const s = m.current;
     const id = (e.target as HTMLElement).closest<HTMLElement>("[data-id]")?.dataset.id ?? "";
-    const o = off[id] ?? { x: 0, y: 0 };
-    start.current = { px: e.clientX, py: e.clientY, ox: pan.x, oy: pan.y, moved: false, id, hold: false };
-    if (id) {
-      timer.current = setTimeout(() => { start.current.hold = true; start.current.ox = o.x; start.current.oy = o.y; setHeld(id); }, 260);
-    }
-    setMoving(true);
+    Object.assign(s, { down: true, moved: false, hold: false, id, px: e.clientX, py: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), ox: s.tx, oy: s.ty, vx: 0, vy: 0, idleAt: 0 });
+    setGrab(true);
+    if (id) timer.current = setTimeout(() => {
+      const o = s.off[id] ?? { x: 0, y: 0 };
+      s.hold = true; s.ox = o.x; s.oy = o.y; setHeld(id);
+    }, 260);
   };
   const onMove = (e: React.PointerEvent) => {
-    if (!moving) return;
-    const dx = e.clientX - start.current.px, dy = e.clientY - start.current.py;
-    if (!start.current.moved && Math.abs(dx) + Math.abs(dy) > 4) {
-      start.current.moved = true;
-      if (!start.current.hold && timer.current) clearTimeout(timer.current);
-    }
-    if (start.current.hold) {
-      const id = start.current.id;
-      setOff((m) => ({ ...m, [id]: { x: start.current.ox + dx, y: start.current.oy + dy } }));
-    } else if (start.current.moved) {
-      setPan(clamp({ x: start.current.ox - dx, y: start.current.oy - dy }));
-    }
+    const s = m.current;
+    if (!s.down) return;
+    const dx = e.clientX - s.px, dy = e.clientY - s.py;
+    if (!s.moved && Math.abs(dx) + Math.abs(dy) > 4) { s.moved = true; if (!s.hold && timer.current) clearTimeout(timer.current); }
+    if (s.hold) { s.off[s.id] = { x: s.ox + dx, y: s.oy + dy }; return; }
+    if (!s.moved) return;
+    const now = performance.now(), dt = Math.max(1, now - s.lt);
+    s.vx = (-(e.clientX - s.lx) / dt) * 9; s.vy = (-(e.clientY - s.ly) / dt) * 9;
+    s.lx = e.clientX; s.ly = e.clientY; s.lt = now;
+    s.tx = s.ox - dx; s.ty = s.oy - dy; clampT();
   };
   const onUp = () => {
+    const s = m.current;
     if (timer.current) clearTimeout(timer.current);
-    const { id, moved, hold } = start.current;
-    if (id && !moved && !hold) setOpen(PIECES.find((p) => p.src === id) ?? null);
-    setMoving(false);
-    setHeld(null);
+    if (s.id && !s.moved && !s.hold) setOpen(PIECES.find((p) => p.src === s.id) ?? null);
+    if (performance.now() - s.lt > 80) { s.vx = s.vy = 0; s.idleAt = performance.now(); }
+    s.down = false; s.hold = false;
+    setGrab(false); setHeld(null);
   };
 
   useEffect(() => {
@@ -207,34 +246,16 @@ export default function Board({ images, children }: { images?: string[]; childre
     return () => window.removeEventListener("keydown", k);
   }, [open]);
 
-  const cx = size.w / 2, cy = size.h / 2;
-  const R = Math.hypot(size.w / 2, size.h / 2) * 0.62;
-
   return (
     <>
       <div className="board">
         {children}
-        <div ref={wallRef} className={`wall hive${moving ? " panning" : ""}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-          {CELLS.map(({ p, col, row }) => {
-            // position on the flat grid, relative to the centre of the view
-            const vx = (col - (COLS - 0.5) / 2) * gx - pan.x - (gx * 0.25);
-            const vy = (row - (ROWS - 1) / 2) * gy - pan.y;
-            const d = Math.min(1.6, Math.hypot(vx, vy) / R);
-            const s = Math.max(0.36, 1 - 0.42 * d * d);          // shrink towards the edge
-            const pull = 1 - 0.1 * d * d;                        // and pull inward
-            const ar = AR[p.src] ?? 1;
-            const w = ar > 1 ? B / ar : B, h = w * ar;
-            return (
-              <div
-                key={p.src}
-                data-id={p.src}
-                className={`hive-cell${held === p.src ? " held" : ""}`}
-                style={{ transform: `translate(${cx + vx * pull - w / 2 + (off[p.src]?.x ?? 0)}px, ${cy + vy * pull - h / 2 + (off[p.src]?.y ?? 0)}px) scale(${held === p.src ? Math.max(s, 0.9) * 1.06 : s})`, width: w, zIndex: held === p.src ? 999 : Math.round(s * 100), opacity: Math.min(1, s * 1.6) }}
-              >
-                {pieceNode(p, "100%")}
-              </div>
-            );
-          })}
+        <div ref={wallRef} className={`wall hive${grab ? " panning" : ""}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          {CELLS.map(({ p }) => (
+            <div key={p.src} data-id={p.src} ref={(n) => { cells.current[p.src] = n; }} className={`hive-cell${held === p.src ? " held" : ""}`}>
+              {pieceNode(p, "100%")}
+            </div>
+          ))}
           <span className="hive-hint" aria-hidden>Drag to explore · tap to open · hold to move a piece</span>
         </div>
       </div>
