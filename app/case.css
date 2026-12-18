@@ -133,3 +133,4 @@
 .cb-flow { align-items: center; gap: 10px; }
 .cb-flow > .cb-step > .cb-card { min-height: 128px; align-content: center; }
 .cb-branch .cb-card { min-height: 0; }
+.cb-branch .cb-av { display: none; }
