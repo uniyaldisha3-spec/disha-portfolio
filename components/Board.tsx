@@ -143,8 +143,8 @@ export default function Board({ images, children }: { images?: string[]; childre
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wallRef = useRef<HTMLDivElement>(null);
 
-  const B = size.h * 0.4;            // full size of a piece at the centre
-  const gx = B * 1.08, gy = B * 0.95; // grid spacing
+  const B = size.h * 0.34;           // every piece fits a B × B box at the centre
+  const gx = B * 1.2, gy = B * 1.12;  // grid spacing: an even gap around each box
   const gridW = (COLS - 0.5) * gx, gridH = (ROWS - 1) * gy;
   const lim = { x: gridW / 2, y: gridH / 2 };
   const clamp = (v: { x: number; y: number }) => ({ x: Math.max(-lim.x, Math.min(lim.x, v.x)), y: Math.max(-lim.y, Math.min(lim.y, v.y)) });
@@ -159,7 +159,7 @@ export default function Board({ images, children }: { images?: string[]; childre
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       setPan((p) => {
-        const B2 = el.clientHeight * 0.4, lx = ((COLS - 0.5) * B2 * 1.08) / 2, ly = ((ROWS - 1) * B2 * 0.95) / 2;
+        const B2 = el.clientHeight * 0.34, lx = ((COLS - 0.5) * B2 * 1.2) / 2, ly = ((ROWS - 1) * B2 * 1.12) / 2;
         return { x: Math.max(-lx, Math.min(lx, p.x + e.deltaX)), y: Math.max(-ly, Math.min(ly, p.y + e.deltaY)) };
       });
     };
@@ -220,8 +220,8 @@ export default function Board({ images, children }: { images?: string[]; childre
             const vx = (col - (COLS - 0.5) / 2) * gx - pan.x - (gx * 0.25);
             const vy = (row - (ROWS - 1) / 2) * gy - pan.y;
             const d = Math.min(1.6, Math.hypot(vx, vy) / R);
-            const s = Math.max(0.32, 1 - 0.5 * d * d);          // shrink towards the edge
-            const pull = 1 - 0.16 * d * d;                        // and pull inward
+            const s = Math.max(0.36, 1 - 0.42 * d * d);          // shrink towards the edge
+            const pull = 1 - 0.1 * d * d;                        // and pull inward
             const ar = AR[p.src] ?? 1;
             const w = ar > 1 ? B / ar : B, h = w * ar;
             return (
