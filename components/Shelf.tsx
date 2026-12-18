@@ -82,12 +82,21 @@ function Books() {
 function usePreview() {
   const a = useRef<HTMLAudioElement | null>(null);
   const fade = useRef<number>(0);
+  const [playing, setPlaying] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
+  useEffect(() => {
+    const u = () => setUnlocked(true);
+    window.addEventListener("pointerdown", u, { once: true });
+    window.addEventListener("keydown", u, { once: true });
+    return () => { window.removeEventListener("pointerdown", u); window.removeEventListener("keydown", u); };
+  }, []);
   useEffect(() => {
     const w = window as unknown as Record<string, unknown>;
     w.__pmPreview = (d: { results?: { previewUrl?: string }[] }) => {
       const url = d.results?.[0]?.previewUrl;
       if (!url) return;
       const el = new Audio(url); el.loop = true; el.volume = 0; el.preload = "auto"; a.current = el;
+      el.onplay = () => setPlaying(true); el.onpause = () => setPlaying(false);
     };
     const sc = document.createElement("script");
     sc.src = "https://itunes.apple.com/search?term=eagles+hotel+california&entity=song&limit=1&callback=__pmPreview";
@@ -105,7 +114,12 @@ function usePreview() {
     };
     step();
   };
-  return { play: () => to(0.6), stop: () => to(0) };
+  return {
+    playing, unlocked,
+    play: () => { if (unlocked) to(0.6); },
+    stop: () => to(0),
+    toggle: () => { const el = a.current; if (!el) return; if (el.paused || el.volume < 0.3) to(0.6); else to(0); },
+  };
 }
 
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
@@ -127,8 +141,8 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <span className="tip">Meta Quest 2</span>
           <img src={img("quest")} alt="" />
         </div>
-        <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hotel California by the Eagles" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} style={{ left: 340, top: 582, width: 240, height: 158 }}>
-          <span className="tip tip-np"><span className="eq" aria-hidden><i /><i /><i /><i /></span>Hotel California · Eagles</span>
+        <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hotel California by the Eagles" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} onClick={music.toggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); music.toggle(); } }} style={{ left: 340, top: 582, width: 240, height: 158 }}>
+          <span className="tip tip-np">{music.playing ? <><span className="eq" aria-hidden><i /><i /><i /><i /></span>Hotel California · Eagles</> : <>Click to play · Hotel California</>}</span>
           <img src={img("turntable")} alt="" />
           <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>

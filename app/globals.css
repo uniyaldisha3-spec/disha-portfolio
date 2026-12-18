@@ -273,6 +273,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 @keyframes vinyl { to { transform: rotate(360deg); } }
 
 /* now-playing bars */
+.so-record { cursor: pointer; }
 .tip-np { display: inline-flex; align-items: center; gap: 7px; }
 .tip-np .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
 .tip-np .eq i { width: 2px; height: 100%; border-radius: 1px; background: #fa2d48; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
