@@ -45,10 +45,11 @@ function Clock() {
   );
 }
 
-function Lamp({ on, setOn }: { on: boolean; setOn: (v: boolean) => void }) {
+function Lamp() {
+  const [on, setOn] = useState(true);
   return (
     <button className={`so so-lamp${on ? " on" : ""}`} aria-pressed={on} aria-label={on ? "Turn the lamp off" : "Turn the lamp on"} onClick={() => setOn(!on)} style={{ left: 132, top: 330, width: 96, height: 190 }}>
-      <span className="tip">{on ? "Lights off" : "Turn on the lamp"}</span>
+      <span className="tip">{on ? "Lights off" : "Lights on"}</span>
       <span className="glow" aria-hidden />
       <img src={img("lamp")} alt="" />
     </button>
@@ -78,22 +79,15 @@ function Books() {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
-  // Turning the lamp on turns the shelf into a warm, lamp-lit night scene
-  const [night, setNight] = useState(false);
-  useEffect(() => {
-    document.documentElement.classList.toggle("night", night);
-    return () => document.documentElement.classList.remove("night");
-  }, [night]);
   return (
-    <section className={`shelf-wrap${night ? " night" : ""}`} aria-label="My shelf — things I like">
+    <section className="shelf-wrap" aria-label="My shelf — things I like">
       <div className="scene">
         <div className="gs" aria-hidden>
           {[40, 320, 600, 880].map((x) => <i key={x} className="post" style={{ left: x }} />)}
           {[300, 520, 740].map((y) => [44, 324, 604].map((x) => <b key={`${x}-${y}`} className="glass" style={{ left: x, top: y, width: 272 }} />))}
         </div>
         <Clock />
-        <Lamp on={night} setOn={setNight} />
-        <span className="lamplight" aria-hidden />
+        <Lamp />
         <Books />
         <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" style={{ left: 650, top: 320, width: 181, height: 200 }}>
           <img src={img("bonsai")} alt="" />
