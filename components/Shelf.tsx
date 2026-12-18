@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site, about } from "@/content/site";
 import { asset } from "./proto/asset";
 
@@ -77,7 +77,39 @@ function Books() {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
+// Paramore "Hard Times": Apple's official 30-second preview, looked up in the visitor's browser
+function usePreview() {
+  const a = useRef<HTMLAudioElement | null>(null);
+  const fade = useRef<number>(0);
+  useEffect(() => {
+    const w = window as unknown as Record<string, unknown>;
+    w.__pmPreview = (d: { results?: { previewUrl?: string }[] }) => {
+      const url = d.results?.[0]?.previewUrl;
+      if (!url) return;
+      const el = new Audio(url); el.loop = true; el.volume = 0; el.preload = "auto"; a.current = el;
+    };
+    const sc = document.createElement("script");
+    sc.src = "https://itunes.apple.com/search?term=paramore+hard+times&entity=song&limit=1&callback=__pmPreview";
+    document.body.appendChild(sc);
+    return () => { sc.remove(); a.current?.pause(); };
+  }, []);
+  const to = (target: number) => {
+    const el = a.current; if (!el) return;
+    cancelAnimationFrame(fade.current);
+    if (target > 0 && el.paused) el.play().catch(() => {});
+    const step = () => {
+      el.volume = Math.max(0, Math.min(1, el.volume + (target > el.volume ? 0.04 : -0.04)));
+      if (Math.abs(el.volume - target) > 0.04) fade.current = requestAnimationFrame(step);
+      else { el.volume = target; if (target === 0) el.pause(); }
+    };
+    step();
+  };
+  return { play: () => to(0.6), stop: () => to(0) };
+}
+
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
+  const music = usePreview();
   return (
     <section className="shelf-wrap" aria-label="My shelf — things I like">
       <div className="scene">
@@ -95,7 +127,7 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
           <span className="tip">Meta Quest 2</span>
           <img src={img("quest")} alt="" />
         </div>
-        <div className="so so-record" tabIndex={0} aria-label="Record player" style={{ left: 340, top: 582, width: 240, height: 158 }}>
+        <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hard Times by Paramore" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} style={{ left: 340, top: 582, width: 240, height: 158 }}>
           <img src={img("turntable")} alt="" />
           <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>
