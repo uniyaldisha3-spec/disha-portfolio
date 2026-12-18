@@ -236,17 +236,12 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 
 /* Home previews: stills at rest, demo on hover */
 .cp { position: absolute; inset: 0; }
-.cp-stills { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2%; padding: 8px 3% 34px; transition: opacity .35s ease; }
-.cp-stills img { height: 112%; width: auto; max-width: 33%; object-fit: contain; }
+.cp-stills { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px 0; transition: opacity .35s ease; }
+.cp-stills img { width: 32%; height: auto; max-height: 86%; object-fit: contain; position: relative; }
+.cp-stills img:nth-child(2) { width: 36%; max-height: 98%; z-index: 2; margin: 0 -7%; }
+.cp-stills img:nth-child(1), .cp-stills img:nth-child(3) { opacity: .96; }
 .cp.one .cp-stills { padding: 28px 7%; }
-.cp.one .cp-stills img { max-width: 100%; width: 100%; height: auto; border-radius: 8px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.12)); }
+.cp.one .cp-stills img { height: auto; width: 100%; max-height: none; margin: 0; border-radius: 8px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.12)); }
 .cp-demo { position: absolute; inset: 0; animation: cp-in .35s ease both; }
 .cp.on .cp-stills { opacity: 0; }
 @keyframes cp-in { from { opacity: 0; } }
-.cp-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: #131313; white-space: nowrap; z-index: 6;
-  background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.35)); --bf: blur(14px) saturate(1.5); backdrop-filter: var(--bf);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 6px 20px -6px rgba(0,0,0,.18); transition: opacity .3s ease, transform .3s ease; }
-.cp-note svg { width: 10px; height: 10px; }
-.cp.on .cp-note { opacity: 0; transform: translate(-50%, 6px); }
-.cp-tap { display: none; }
-@media (hover: none) { .cp-hover { display: none; } .cp-tap { display: inline; } }

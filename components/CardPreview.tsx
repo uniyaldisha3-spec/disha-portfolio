@@ -28,11 +28,6 @@ export default function CardPreview({ slug }: { slug: string }) {
         ))}
       </div>
       {on && <div className="cp-demo"><Proto slug={slug} mode="card" /></div>}
-      <span className="cp-note" aria-hidden>
-        <svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6 3.5 2.2Z" fill="currentColor" /></svg>
-        <span className="cp-hover">Hover to play the demo</span>
-        <span className="cp-tap">Tap to open the case study</span>
-      </span>
     </div>
   );
 }
