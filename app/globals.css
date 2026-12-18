@@ -282,3 +282,21 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .tip-np .eq i:nth-child(4) { animation-duration: .8s; animation-delay: -.15s; }
 @keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .tip-np .eq i { animation: none; transform: scaleY(.6); } }
+
+/* lamp pull chain */
+.so-lamp .chain { position: absolute; left: 53.3px; top: 75.8px; width: 7.7px; height: 36px; transform-origin: 50% 0; pointer-events: none; }
+.so-lamp .chain.swing { animation: chain 1.4s cubic-bezier(.3,.6,.4,1); }
+@keyframes chain { 0% { transform: rotate(0); } 15% { transform: rotate(14deg); } 35% { transform: rotate(-9deg); } 55% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+/* bonsai leaf */
+.so-plant .leaf { position: absolute; top: 46px; width: 6px; height: 10px; border-radius: 60% 0 60% 0; background: #3f6b34; pointer-events: none; opacity: 0;
+  animation: leaf 2.6s ease-in forwards; }
+@keyframes leaf { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 10% { opacity: 1; } 35% { transform: translate(14px,40px) rotate(80deg); } 65% { transform: translate(-6px,85px) rotate(170deg); opacity: .9; } 100% { transform: translate(8px,128px) rotate(260deg); opacity: 0; } }
+/* headset wakes up */
+.so-vm .wake { position: absolute; left: 12%; top: 18%; width: 62%; height: 55%; border-radius: 40%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(120,170,255,.55), rgba(120,170,255,0)); mix-blend-mode: screen; filter: blur(6px); transition: opacity .6s; }
+.so-vm:hover .wake, .so-vm:focus-visible .wake { opacity: 1; animation: wake 2.4s ease-in-out .6s infinite; }
+@keyframes wake { 50% { opacity: .55; } }
+/* bird tilts its head */
+.so-bird:hover img, .so-bird:focus-visible img { animation: tilt .9s var(--ease); transform-origin: 30% 30%; }
+@keyframes tilt { 30% { transform: rotate(-8deg); } 60% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .so-lamp .chain.swing, .so-plant .leaf, .so-vm .wake, .so-bird img { animation: none !important; } }

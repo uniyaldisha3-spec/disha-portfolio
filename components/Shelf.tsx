@@ -44,13 +44,38 @@ function Clock() {
   );
 }
 
+
+// tiny synthesized sounds (no audio files); browsers only allow them after the visitor's first click
+let ctx: AudioContext | null = null;
+function sfx(kind: "click" | "chirp") {
+  try {
+    ctx = ctx || new AudioContext();
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    if (kind === "click") {
+      o.type = "square"; o.frequency.setValueAtTime(1800, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.03);
+      g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); o.start(t); o.stop(t + 0.06);
+    } else {
+      o.type = "sine";
+      [0, 0.13].forEach((d) => {
+        o.frequency.setValueAtTime(2600, t + d); o.frequency.exponentialRampToValueAtTime(4200, t + d + 0.06); o.frequency.exponentialRampToValueAtTime(3000, t + d + 0.1);
+        g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.06, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.1);
+      });
+      o.start(t); o.stop(t + 0.26);
+    }
+  } catch { /* no sound available */ }
+}
+
 function Lamp() {
   const [on, setOn] = useState(true);
+  const [pull, setPull] = useState(0);
   return (
-    <button className={`so so-lamp${on ? " on" : ""}`} aria-pressed={on} aria-label={on ? "Turn the lamp off" : "Turn the lamp on"} onClick={() => setOn(!on)} style={{ left: 132, top: 330, width: 96, height: 190 }}>
+    <button className={`so so-lamp${on ? " on" : ""}`} aria-pressed={on} aria-label={on ? "Turn the lamp off" : "Turn the lamp on"} onClick={() => { setOn(!on); setPull((p) => p + 1); sfx("click"); }} style={{ left: 132, top: 330, width: 96, height: 190 }}>
       <span className="tip">{on ? "Lights off" : "Lights on"}</span>
       <span className="glow" aria-hidden />
       <img src={img("lamp")} alt="" />
+      <img key={pull} className={`chain${pull ? " swing" : ""}`} src={img("lamp-chain")} alt="" />
     </button>
   );
 }
@@ -58,9 +83,9 @@ function Lamp() {
 function Books() {
   // positions inside the 260 × 148 group, measured from the photo; How Design sits behind Eames
   const books = [
-    { n: "book-design", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
-    { n: "book-how", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
-    { n: "book-eames", l: 180, t: 20, w: 82, h: 127, tilt: 4 },
+    { n: "book-design", by: "Charlotte & Peter Fiell", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
+    { n: "book-how", by: "Sarah Hyndman", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
+    { n: "book-eames", by: "Gloria Koenig", l: 180, t: 20, w: 82, h: 127, tilt: 4 },
   ];
   return (
     <div className="so so-books" style={{ left: 330, top: 372, width: 260, height: 148 }}>
@@ -68,7 +93,7 @@ function Books() {
         <a key={b.title} href={b.href} target="_blank" rel="noopener noreferrer" className="book"
           style={{ left: books[i].l, top: books[i].t, width: books[i].w, height: books[i].h, ["--tilt" as string]: `${books[i].tilt}deg`, zIndex: i + 1 }}
           aria-label={`A book I love: ${b.title}`}>
-          <span className="tip">{b.title} ↗</span>
+          <span className="tip">{b.title} · {books[i].by} ↗</span>
           <img src={img(books[i].n)} alt="" />
         </a>
       ))}
@@ -124,6 +149,7 @@ function usePreview() {
 
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
   const music = usePreview();
+  const [leaf, setLeaf] = useState(0);
   return (
     <section className="shelf-wrap" aria-label="My shelf — things I like">
       <div className="scene">
@@ -134,19 +160,21 @@ export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
         <Clock />
         <Lamp />
         <Books />
-        <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" style={{ left: 650, top: 320, width: 181, height: 200 }}>
+        <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" onMouseEnter={() => setLeaf((n) => n + 1)} style={{ left: 650, top: 320, width: 181, height: 200 }}>
           <img src={img("bonsai")} alt="" />
+          {leaf > 0 && <i key={leaf} className="leaf" aria-hidden style={{ left: 40 + ((leaf * 37) % 80) }} />}
         </div>
         <div className="so so-vm" tabIndex={0} aria-label="A Meta Quest 2 headset" style={{ left: 95, top: 639, width: 170, height: 101 }}>
           <span className="tip">Meta Quest 2</span>
           <img src={img("quest")} alt="" />
+          <i className="wake" aria-hidden />
         </div>
         <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hotel California by the Eagles" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} onClick={music.toggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); music.toggle(); } }} style={{ left: 340, top: 582, width: 240, height: 158 }}>
           <span className="tip tip-np">{music.playing ? <><span className="eq" aria-hidden><i /><i /><i /><i /></span>Hotel California · Eagles</> : <>Click to play · Hotel California</>}</span>
           <img src={img("turntable")} alt="" />
           <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>
-        <div className="so so-bird" tabIndex={0} aria-label="An Eames House Bird" style={{ left: 705, top: 656, width: 71, height: 84 }}>
+        <div className="so so-bird" tabIndex={0} aria-label="An Eames House Bird" onMouseEnter={() => sfx("chirp")} style={{ left: 705, top: 656, width: 71, height: 84 }}>
           <img src={img("bird")} alt="" />
         </div>
       </div>
