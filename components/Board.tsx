@@ -169,21 +169,18 @@ export default function Board({ images, children }: { images?: string[]; childre
       }
       s.x += (s.tx - s.x) * 0.16; s.y += (s.ty - s.y) * 0.16;
       const R0 = Math.hypot(s.W / 2, s.H / 2) * 0.62, HX = Math.min(330, s.W * 0.3), HY = 125;
-      // fisheye: compress towards the edges, then bulge around the heading in the middle
+      // fisheye: smooth, continuous compression towards the edges (no jumps)
       const lens = (vx: number, vy: number) => {
-        const r = Math.hypot(vx, vy), d = r / R0, f = r ? 1 / (1 + 0.38 * d) : 1;
-        let x = vx * f, y = vy * f;
-        const nx = x / HX, ny = y / HY, n = Math.hypot(nx, ny);
-        const push = n < 1e-4 ? 1e4 : Math.sqrt(n * n + 1) / n;
-        x *= push; y *= push;
-        return { x, y, d };
+        const r = Math.hypot(vx, vy), d = r / R0, f = 1 / (1 + 0.34 * d);
+        const x = vx * f, y = vy * f;
+        return { x, y, d, n: Math.hypot(x / HX, y / HY) };
       };
       const cv = gridRef.current, ctx = cv?.getContext("2d");
       if (cv && ctx) {
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         if (cv.width !== Math.round(s.W * dpr)) { cv.width = Math.round(s.W * dpr); cv.height = Math.round(s.H * dpr); }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, s.W, s.H);
-        ctx.strokeStyle = "rgba(19,19,19,.07)"; ctx.lineWidth = 1; ctx.beginPath();
+        ctx.strokeStyle = "rgba(19,19,19,.05)"; ctx.lineWidth = 1; ctx.beginPath();
         const S = 48, ext = Math.max(s.W, s.H) * 1.6, ox = ((s.x % S) + S) % S, oy = ((s.y % S) + S) % S;
         for (let a = -ext - ox; a <= ext; a += S) {
           for (let b = -ext; b <= ext; b += 24) { const p = lens(a, b); if (b === -ext) ctx.moveTo(s.W / 2 + p.x, s.H / 2 + p.y); else ctx.lineTo(s.W / 2 + p.x, s.H / 2 + p.y); }
@@ -199,13 +196,15 @@ export default function Board({ images, children }: { images?: string[]; childre
         if (!node) continue;
         const vx = (c.col - (COLS - 0.5) / 2) * g.gx - g.gx * 0.25 - s.x, vy = (c.row - (ROWS - 1) / 2) * g.gy - s.y;
         const L = lens(vx, vy), d = Math.min(2.2, L.d);
-        const k = Math.max(0.3, 1 / (1 + 0.55 * d * d));
+        const k = Math.max(0.32, 1 / (1 + 0.5 * d * d));
+        // pieces slip quietly under the heading instead of covering it
+        const t = Math.min(1, Math.max(0, (L.n - 0.55) / 0.75)), under = t * t * (3 - 2 * t);
         const ar = AR[c.p.src] ?? 1, w = ar > 1 ? g.B / ar : g.B, h = w * ar;
         const o = s.off[c.p.src] ?? { x: 0, y: 0 };
         const lifted = s.hold && s.id === c.p.src;
         node.style.width = `${w}px`;
         node.style.transform = `translate3d(${cx + L.x - w / 2 + o.x}px, ${cy + L.y - h / 2 + o.y}px, 0) scale(${lifted ? Math.max(k, 0.9) * 1.06 : k})`;
-        node.style.opacity = String(Math.min(1, Math.max(0, (2.1 - d) * 1.6)));
+        node.style.opacity = String(Math.min(1, Math.max(0, (2.1 - d) * 1.6)) * (0.08 + 0.92 * under));
         node.style.zIndex = lifted ? "999" : String(Math.round(k * 100));
       }
       raf = requestAnimationFrame(tick);
