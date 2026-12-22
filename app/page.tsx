@@ -4,12 +4,14 @@ import { projects } from "@/content/projects";
 import { publicFileExists } from "@/lib/media";
 import ProjectCard from "@/components/ProjectCard";
 import RoleLines from "@/components/RoleLines";
+import Floaties from "@/components/Floaties";
 
 export default function Home() {
   const hasPhoto = publicFileExists(site.photo);
   return (
     <>
       <section className="hero container">
+        <Floaties />
         <div className="avatar rise">
           {hasPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element

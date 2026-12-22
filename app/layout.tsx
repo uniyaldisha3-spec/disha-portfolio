@@ -13,8 +13,11 @@ import "./proto.css";
 import "./blu.css";
 import "./case.css";
 import "./lumen.css";
+import "./motion.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import MotionLayer from "@/components/MotionLayer";
+import { ViewTransition } from "react";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -32,8 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
-        <main id="main">{children}</main>
+        <ViewTransition><main id="main">{children}</main></ViewTransition>
         <Footer />
+        <MotionLayer />
       </body>
     </html>
   );

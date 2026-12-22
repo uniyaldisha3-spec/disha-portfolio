@@ -250,7 +250,7 @@ export default function Board({ images, children }: { images?: string[]; childre
     <>
       <div className="board">
         {children}
-        <div ref={wallRef} className={`wall hive${grab ? " panning" : ""}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        <div ref={wallRef} data-lenis-prevent className={`wall hive${grab ? " panning" : ""}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           {CELLS.map(({ p }) => (
             <div key={p.src} data-id={p.src} ref={(n) => { cells.current[p.src] = n; }} className={`hive-cell${held === p.src ? " held" : ""}`}>
               {pieceNode(p, "100%")}
