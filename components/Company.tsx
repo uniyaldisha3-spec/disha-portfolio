@@ -34,16 +34,18 @@ export default function Company() {
 
     const point = async (i: number, e: HTMLElement) => {
       busy = i; done.add(e);
-      let r = e.getBoundingClientRect();
-      const right = () => Math.min(r.right + 16, innerWidth - 250);
+      const own = e.closest<HTMLElement>(".sel"), host = own ?? e, col = e.closest<HTMLElement>(".ab-col, .ab-row > div"); // text that is already selected keeps one box, recoloured
+      let r = host.getBoundingClientRect();
+      const side = () => Math.max(r.right, col?.getBoundingClientRect().right ?? 0), right = () => Math.min(side() + 16, innerWidth - 250); // stay beside the column, not on the words
       go(i, right(), r.top - 30); await sleep(1500);
       const y0 = scrollY, ok = () => live && !rogue() && Math.abs(scrollY - y0) < 8;
       if (ok()) {
-        r = e.getBoundingClientRect(); go(i, right(), r.top - 30);
-        box.style.cssText = `left:${r.left - 8}px;top:${r.top - 6}px;width:${r.width + 16}px;height:${r.height + 12}px;--accent:${PEOPLE[i].c};opacity:1`;
+        r = host.getBoundingClientRect(); go(i, right(), r.top - 30);
+        const px = own ? 0 : 8, py = own ? 0 : 6;
+        box.style.cssText = `left:${r.left - px}px;top:${r.top - py}px;width:${r.width + px * 2}px;height:${r.height + py * 2}px;--accent:${PEOPLE[i].c};opacity:1`;
         tag.textContent = e.dataset.tag ?? "Text";
         const p = e.dataset.panel ?? "", el = L.querySelector<HTMLElement>(".cur-panel")!;
-        if (p && r.right + 230 < innerWidth) { el.style.left = `${r.right + 28}px`; el.style.top = `${r.top + 62}px`; setPanel(p); }
+        if (p && side() + 230 < innerWidth) { el.style.left = `${side() + 28}px`; el.style.top = `${r.top + 62}px`; setPanel(p); }
         const t = Number(e.dataset.by) === i ? e.dataset.note ?? "" : "";
         for (let k = 1; k <= t.length && ok(); k++) { say(i, t.slice(0, k)); await sleep(32); }
         for (let k = 0; k < (t ? 24 : 12) && ok(); k++) await sleep(100);
