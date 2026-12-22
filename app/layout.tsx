@@ -14,6 +14,7 @@ import "./blu.css";
 import "./case.css";
 import "./lumen.css";
 import "./motion.css";
+import "./home.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import MotionLayer from "@/components/MotionLayer";

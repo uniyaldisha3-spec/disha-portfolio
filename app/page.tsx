@@ -3,7 +3,9 @@ import { asset } from "@/components/proto/asset";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { publicFileExists } from "@/lib/media";
-import ProjectCard from "@/components/ProjectCard";
+import Chapters from "@/components/home/Chapters";
+import Principles from "@/components/home/Principles";
+import SketchWall from "@/components/home/SketchWall";
 import RoleLines from "@/components/RoleLines";
 import Silk from "@/components/Silk";
 
@@ -38,11 +40,9 @@ export default function Home() {
         </a>
       </section>
 
-      <section id="work" className="container grid rise rise-2" aria-label="Selected work">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} p={p} />
-        ))}
-      </section>
+      <Chapters projects={projects} />
+      <Principles />
+      <SketchWall />
     </>
   );
 }

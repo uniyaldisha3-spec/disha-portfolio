@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
-const REVEAL = ".card, .cb > *, .cs-overview > *, .cs-images > *, .cs-foot, .about-grid > *, .about section, .testimonials > *, .footer";
+const REVEAL = ".card, .sec-head, .ch-text > *, .pr-tabs, .sw-cta, .ft-in > *, .cb > *, .cs-overview > *, .cs-images > *, .cs-foot, .about-grid > *, .about section, .testimonials > *, .footer";
 
 export default function MotionLayer() {
   const path = usePathname();
@@ -41,7 +41,7 @@ function count(el: HTMLElement) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter((e) => !e.closest(".lightbox"));
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("rv-in"); en.target.querySelectorAll<HTMLElement>(".cb-stat").forEach(count); if ((en.target as HTMLElement).matches(".cb-stat")) count(en.target as HTMLElement); io.unobserve(en.target); } });
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("rv-in"); en.target.querySelectorAll<HTMLElement>(".cb-stat, .ct").forEach(count); if ((en.target as HTMLElement).matches(".cb-stat, .ct")) count(en.target as HTMLElement); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach((e, i) => {
       const r = e.getBoundingClientRect();
