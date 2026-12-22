@@ -34,20 +34,22 @@ function Chapter({ p, i, n }: { p: Project; i: number; n: number }) {
     return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
+  const outcome = p.summary?.find((x) => x.label === "Outcome")?.text;
   return (
     <article ref={ref} className={`ch${look.dark ? " dark" : ""}`} style={{ ["--bg" as string]: look.bg, ["--i" as string]: i }} data-slug={p.slug}>
+      <Link href={`/work/${p.slug}`} className="ch-demo" aria-label={`Open the ${p.name} case study`}>
+        <span className="ch-logo">{p.name}</span>
+        <span className="ch-cat mono">{p.category}</span>
+        {live && <Proto slug={p.slug} mode="card" />}
+      </Link>
       <div className="ch-text">
-        <p className="ch-idx"><span>{String(i + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")} · {p.kicker}</p>
-        <h2 className="ch-name serif">{p.name}</h2>
-        <p className="ch-head">{p.headline}</p>
+        <p className="ch-head"><span className="ch-idx mono">({String(i + 1).padStart(2, "0")})</span>{p.headline}</p>
+        <Link href={`/work/${p.slug}`} className="ch-go">See case</Link>
         <dl className="ch-stats">
           {look.stats.map(([v, l]) => <div key={l}><dt className="ct">{v}</dt><dd>{l}</dd></div>)}
         </dl>
-        <Link href={`/work/${p.slug}`} className="ch-go">Read the case study <span aria-hidden>→</span></Link>
+        {outcome && <p className="ch-note"><span aria-hidden>↘</span>{outcome}</p>}
       </div>
-      <Link href={`/work/${p.slug}`} className="ch-demo" aria-label={`Open the ${p.name} case study`}>
-        {live && <Proto slug={p.slug} mode="card" />}
-      </Link>
     </article>
   );
 }
@@ -57,7 +59,7 @@ export default function Chapters({ projects }: { projects: Project[] }) {
     <section id="work" className="chapters" aria-label="Selected work">
       <header className="sec-head">
         <p className="sec-eye">Selected work</p>
-        <h2 className="sec-title serif">Four products, each built around<br />one hard moment.</h2>
+        <h2 className="sec-title">Four products, each built<br />around one hard moment.</h2>
       </header>
       <div className="ch-stack">
         {projects.map((p, i) => <Chapter key={p.slug} p={p} i={i} n={projects.length} />)}

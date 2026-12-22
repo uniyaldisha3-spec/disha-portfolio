@@ -1,74 +1,71 @@
 "use client";
-/* First visit: the screen fills with living silk and Disha's name, huge, blurring into focus
-   while a counter runs. Then the whole splash shrinks into the home stage underneath it
-   (same silk, same frame), and the page comes up around it. Once per session; any key or click skips. */
+/* First visit: a ring loader with Disha's name running around it counts to 100 over the halo.
+   Her photo settles into the ring with one line and an Enter button (it also enters on its own).
+   Once per session; any key or click skips. */
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { asset } from "./proto/asset";
 import Silk from "./Silk";
 
 export default function Splash() {
   const [on, setOn] = useState(false);
+  const [ready, setReady] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const done = useRef(false);
 
   useEffect(() => { if (document.documentElement.classList.contains("intro")) setOn(true); }, []);
 
-  useEffect(() => {
-    if (!on || !root.current) return;
-    const el = root.current, html = document.documentElement;
-    const E = "cubic-bezier(0.25, 1, 0.5, 1)";
-    const anims: Animation[] = [];
-    const A = (n: Element, k: Keyframe[], o: KeyframeAnimationOptions) => { const a = n.animate(k, { fill: "both", easing: E, ...o }); anims.push(a); return a; };
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const at = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
-    let raf = 0;
-
-    const finish = () => {
-      if (done.current) return; done.current = true;
-      cancelAnimationFrame(raf);
+  const finish = () => {
+    if (done.current || !root.current) return; done.current = true;
+    const html = document.documentElement;
+    html.classList.add("intro-release");
+    const a = root.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: "cubic-bezier(.25,1,.5,1)", fill: "both" });
+    root.current.querySelector(".spx-core")?.animate([{ transform: "scale(1)", filter: "blur(0px)" }, { transform: "scale(1.6)", filter: "blur(12px)" }], { duration: 700, easing: "cubic-bezier(.6,0,.2,1)", fill: "both" });
+    a.onfinish = () => {
       try { sessionStorage.setItem("intro", "1"); } catch {}
       html.classList.remove("intro", "intro-release"); html.classList.add("intro-ran");
       setOn(false);
     };
+  };
 
-    // name blurs in, letter by letter
-    el.querySelectorAll(".spl-name i").forEach((l, i) => A(l, [{ opacity: 0, transform: "translateY(-0.08em)", filter: "blur(18px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }], { duration: 1100, delay: 250 + i * 55 }));
-    el.querySelectorAll(".spl-meta").forEach((m, i) => A(m, [{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)" }], { duration: 700, delay: 500 + i * 120 }));
-    // counter 0 → 100
-    const t0 = performance.now();
-    const tick = (t: number) => { const p = Math.min(1, (t - t0) / 1900); if (num.current) num.current.textContent = String(Math.round(100 * (1 - Math.pow(1 - p, 3)))).padStart(3, "0"); if (p < 1) raf = requestAnimationFrame(tick); };
+  useEffect(() => {
+    if (!on) return;
+    let raf = 0; const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / 1800);
+      if (num.current) num.current.textContent = `${Math.round(100 * (1 - Math.pow(1 - p, 3)))}%`;
+      if (p < 1) raf = requestAnimationFrame(tick); else setReady(true);
+    };
     raf = requestAnimationFrame(tick);
-
-    // the splash shrinks into the home stage
-    at(2150, () => {
-      A(el.querySelector(".spl-words")!, [{ opacity: 1, filter: "blur(0px)", transform: "none" }, { opacity: 0, filter: "blur(14px)", transform: "scale(.96)" }], { duration: 520 });
-      el.querySelectorAll(".spl-meta").forEach((m) => A(m, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }));
-      const stage = document.querySelector<HTMLElement>(".stage")?.getBoundingClientRect();
-      const W = innerWidth, H = innerHeight;
-      const to = stage && stage.height ? `inset(${stage.top}px ${W - stage.right}px ${H - stage.bottom}px ${stage.left}px round 24px)` : `inset(0px 0px ${H}px 0px round 0px)`;
-      A(el, [{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: to }], { duration: 950, delay: 220, easing: "cubic-bezier(0.7, 0, 0.2, 1)" });
-    });
-    at(2650, () => html.classList.add("intro-release"));
-    at(3250, finish);
-
-    const skip = () => { anims.forEach((a) => a.cancel()); timers.forEach(clearTimeout); finish(); };
-    window.addEventListener("keydown", skip, { once: true });
-    el.addEventListener("pointerdown", skip, { once: true });
-    return () => { timers.forEach(clearTimeout); cancelAnimationFrame(raf); window.removeEventListener("keydown", skip); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === "Escape" || e.key === " ") finish(); };
+    window.addEventListener("keydown", key);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", key); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on]);
 
+  useEffect(() => { if (!ready) return; const t = setTimeout(finish, 2600); return () => clearTimeout(t); }, [ready]);
+
   if (!on) return null;
+  const ring = `${site.name.toUpperCase()} · PRODUCT DESIGNER · PORTFOLIO ’26 · `;
   return (
-    <div className="splash" ref={root} aria-hidden>
+    <div className={`splash${ready ? " ready" : ""}`} ref={root} aria-hidden onClick={finish}>
       <Silk />
-      <div className="spl-dots" />
-      <div className="spl-words">
-        <p className="spl-name serif">{[...site.name].map((ch, i) => <i key={i}>{ch === " " ? "\u00a0" : ch}</i>)}</p>
+      <div className="spx-top mono"><span className="spx-dot" />Index ’26<span className="spx-code" />Delhi, IN</div>
+      <div className="spx-core">
+        <svg viewBox="0 0 200 200" className="spx-ring">
+          <defs><path id="spx-c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
+          <circle cx="100" cy="100" r="92" />
+          <text><textPath href="#spx-c">{ring}{ring}</textPath></text>
+        </svg>
+        <span className="spx-pct mono" ref={num}>0%</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="spx-face" src={asset(site.photo.replace(/^\//, ""))} alt="" />
       </div>
-      <span className="spl-meta spl-l"><span ref={num}>000</span></span>
-      <span className="spl-meta spl-c">{site.role}</span>
-      <span className="spl-meta spl-r">Portfolio ’26</span>
+      <div className="spx-copy">
+        <p className="spx-line">{site.name}. Product designer<br />for the hardest moments.</p>
+        <button type="button" className="spx-enter mono" onClick={(e) => { e.stopPropagation(); finish(); }}>Enter <span aria-hidden>→</span></button>
+      </div>
     </div>
   );
 }
