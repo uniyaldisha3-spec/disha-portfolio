@@ -19,6 +19,7 @@ export default function Nav() {
           {l.label}
         </Link>
       ))}
+      <button type="button" className="nav-k" onClick={() => window.dispatchEvent(new Event("open-cmdk"))} aria-label="Open the jump menu (Command K)"><kbd>⌘K</kbd></button>
       <a className="nav-cta" href={`mailto:${site.email}`} target="_blank" rel="noopener noreferrer">Contact me</a>
     </nav>
   );
