@@ -13,10 +13,8 @@ import "./proto.css";
 import "./blu.css";
 import "./case.css";
 import "./lumen.css";
-import "./viewmodes.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import ViewModes from "@/components/ViewModes";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -36,7 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <ViewModes />
       </body>
     </html>
   );
