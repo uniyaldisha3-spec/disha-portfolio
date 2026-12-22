@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { brands, type Brand } from "@/content/branding";
 import { coverMedia } from "@/lib/media";
-import CoverVideo from "./CoverVideo";
+import HoverVideo from "./HoverVideo";
 
 export function BrandCard({ b }: { b: Brand }) {
   const { video, image } = coverMedia(b.slug);
@@ -10,7 +10,7 @@ export function BrandCard({ b }: { b: Brand }) {
       <h3 className="card-label"><b>{b.name}</b> {b.category}</h3>
       <div className="card-media">
         <div className="inner">
-          {video ? <CoverVideo src={video} poster={image} /> : image ? (
+          {video ? <HoverVideo src={video} poster={image} /> : image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="cover-img" src={image} alt="" loading="lazy" decoding="async" />
           ) : null}
