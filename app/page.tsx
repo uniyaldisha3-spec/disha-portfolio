@@ -4,7 +4,6 @@ import { projects } from "@/content/projects";
 import { publicFileExists } from "@/lib/media";
 import ProjectCard from "@/components/ProjectCard";
 import RoleLines from "@/components/RoleLines";
-import AskHero from "@/components/AskHero";
 
 export default function Home() {
   const hasPhoto = publicFileExists(site.photo);
@@ -20,7 +19,6 @@ export default function Home() {
           )}
         </div>
         <RoleLines as="h1" className="rise rise-1" />
-        <AskHero />
       </section>
 
       <section className="container grid rise rise-2" aria-label="Selected work">

@@ -1,7 +1,6 @@
 /* Renders a case study written in content/case/<slug>.json.
    Each Figma section becomes one block; text stays text, screens sit in grey panels. */
 import { Fragment } from "react";
-import ConsentMap from "./ConsentMap";
 import { asset } from "./proto/asset";
 import ZoomImg from "./ZoomImg";
 
@@ -174,8 +173,6 @@ function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
           ))}
         </div>
       );
-    case "consent":
-      return <ConsentMap />;
     case "diagram":
       return (
         <div className="cb-diagram">
