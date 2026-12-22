@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { asset } from "@/components/proto/asset";
 import { site, about } from "@/content/site";
+import Silk from "@/components/Silk";
 import Shelf from "@/components/Shelf";
 import { publicFileExists } from "@/lib/media";
 
@@ -9,22 +10,34 @@ export const metadata: Metadata = { title: "About" };
 export default function About() {
   return (
     <>
-      <section className="container about-top rise">
-        <div className="avatar about-photo">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(site.photo.replace(/^\//, ""))} alt={`Portrait of ${site.name}`} />
+      <section className="stage ab-stage" aria-label="About">
+        <Silk />
+        <div className="stage-dots" aria-hidden />
+        <div className="stage-in">
+          <div className="avatar ab-photo rise">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(site.photo.replace(/^\//, ""))} alt={`Portrait of ${site.name}`} />
+          </div>
+          <h1 className="stage-head serif rise rise-1">{about.heading}</h1>
+          <p className="ab-sub rise rise-2">{site.role} · {site.currentCompany}</p>
         </div>
       </section>
-      <section className="container about-intro">
-        <h1 className="serif rise rise-1">{about.heading}</h1>
-        <div className="body rise rise-2">
-          {about.paragraphs.map((t, i) => <p key={i}>{t}</p>)}
-        </div>
+      <section className="ab-intro" aria-label="Introduction">
+        {about.paragraphs.map((t, i) => <p key={i}>{t}</p>)}
       </section>
 
+      <header className="sec-head ab-shelf-head">
+        <p className="sec-eye">On my shelf</p>
+        <h2 className="sec-title serif">A few things I keep close.</h2>
+        <p className="ab-hint">Hover around. Some of them do things.</p>
+      </header>
       <div className="rise rise-3"><Shelf hasPhoto={publicFileExists(site.photo)} /></div>
 
-      <section className="container" aria-label="Experience">
+      <header className="sec-head ab-xp-head">
+        <p className="sec-eye">Experience</p>
+        <h2 className="sec-title serif">Where I’ve worked.</h2>
+      </header>
+      <section className="container ab-xp" aria-label="Experience">
         <ul className="xp-list">
           {about.experience.map((x) => (
             <li key={x.company + x.title} className="xp">
