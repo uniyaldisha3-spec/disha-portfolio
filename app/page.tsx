@@ -6,6 +6,7 @@ import HeroObjects from "@/components/HeroObjects";
 import WorksFan from "@/components/WorksFan";
 import { Cap } from "@/components/Things";
 import Sel from "@/components/Sel";
+import Branding from "@/components/Branding";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         </div>
       </section>
       <WorksFan>{projects.map((p) => <ProjectCard key={p.slug} p={p} />)}</WorksFan>
+      <Branding />
     </>
   );
 }

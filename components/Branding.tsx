@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { brands, type Brand } from "@/content/branding";
+import { coverMedia } from "@/lib/media";
+import CoverVideo from "./CoverVideo";
+
+export function BrandCard({ b }: { b: Brand }) {
+  const { video, image } = coverMedia(b.slug);
+  return (
+    <Link href={`/work/${b.slug}`} className="card">
+      <h3 className="card-label"><b>{b.name}</b> {b.category}</h3>
+      <div className="card-media">
+        <div className="inner">
+          {video ? <CoverVideo src={video} poster={image} /> : image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="cover-img" src={image} alt="" loading="lazy" decoding="async" />
+          ) : null}
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+/* "Branding" section, shown after Selected work on Home and Works. */
+export default function Branding() {
+  if (!brands.length) return null;
+  return (
+    <section className="container branding" id="branding" aria-label="Branding">
+      <header><h2>Branding</h2><p>Identity, packaging and illustration.</p></header>
+      <div className="grid">{brands.map((b) => <BrandCard key={b.slug} b={b} />)}</div>
+    </section>
+  );
+}

@@ -12,7 +12,7 @@ import CaseBody from "@/components/CaseBody";
 import { caseBodies } from "@/content/case";
 
 export function generateStaticParams() {
-  return projects.filter((p) => p.slug !== "baro-masa").map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

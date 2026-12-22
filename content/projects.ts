@@ -243,21 +243,6 @@ export const projects: Project[] = [
       { title: "What this taught me" },
     ],
   },
-  {
-    slug: "baro-masa",
-    client: "Passion project · redesign",
-    bg: "#ffffff",
-    name: "Baro Masa",
-    category: "Branding",
-    kicker: "Rum identity and packaging · three regional editions",
-    headline: "Identity, packaging and illustration for a sugarcane rum in three regional editions.",
-    meta: [
-      { label: "Role", value: "Brand and packaging designer" },
-      { label: "Scope", value: "Identity, packaging, illustration" },
-      { label: "Type", value: "Passion project, redesign" },
-    ],
-    sections: [],
-  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

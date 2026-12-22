@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { projects, getProject } from "@/content/projects";
+import { projects } from "@/content/projects";
+import { getBrand } from "@/content/branding";
 import { site } from "@/content/site";
 import ProjectCard from "@/components/ProjectCard";
 import CaseNav from "@/components/CaseNav";
@@ -13,7 +14,7 @@ import "./baro.css";
    Images and loops live in public/work/baro-masa/. */
 
 const P = "/work/baro-masa/";
-const p = getProject("baro-masa")!;
+const p = getBrand("baro-masa")!;
 
 export const metadata: Metadata = {
   title: p.name,
@@ -118,7 +119,7 @@ function Block({ it }: { it: Item }) {
 }
 
 export default function BaroMasa() {
-  const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const next = projects[0];
   return (
     <article className="bm" data-bg="#ffffff">
       <CaseNav slug={p.slug} />
