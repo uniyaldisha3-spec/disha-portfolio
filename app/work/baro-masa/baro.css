@@ -1,0 +1,59 @@
+/* Baro Masa case study: full-width studio layout.
+   24px margins, 12px column gap, 24px between rows, 52px title, 32px pull quotes. */
+.bm { --m: 24px; --gx: 12px; --gy: 24px; padding: 60px 0 96px; position: relative; font-family: var(--display); color: var(--ink); }
+.bm img, .bm video { display: block; width: 100%; height: auto; object-fit: cover; background: var(--surface); }
+
+.bm-top { padding: 64px var(--m) 0; }
+.bm-top h1 { font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.bm-top .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 48px; }
+.bm-top p { max-width: 658px; font-size: 16px; line-height: 22px; margin: 0; }
+.bm-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.bm-tags span { font-size: 13px; line-height: 16px; color: var(--c56); background: rgb(var(--ink-rgb) / .07); border-radius: 4px; padding: 4px 8px; }
+
+.bm-about { display: flex; align-items: center; gap: 12px; background: rgb(var(--ink-rgb) / .08); backdrop-filter: blur(12px); border: 0; border-radius: 4px; padding: 8px 8px 8px 12px; cursor: pointer; white-space: nowrap; font: 14px/20px var(--display); color: var(--ink); }
+.bm-about i { font-style: normal; width: 14px; text-align: center; }
+.bm-about.pin { position: fixed; right: var(--m); bottom: 96px; z-index: 30; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.bm-about.pin.on { opacity: 1; pointer-events: auto; }
+.bm-veil { position: fixed; inset: 0; background: rgb(var(--ink-rgb) / .2); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.bm-veil.on { opacity: 1; pointer-events: auto; }
+.bm-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(704px, 100%); background: var(--bg); z-index: 61; overflow: auto; padding: 18px var(--m) 48px; transform: translateX(100%); transition: transform .45s cubic-bezier(.2,.7,.2,1); box-shadow: -1px 0 0 rgb(var(--ink-rgb) / .08); }
+.bm-panel.on { transform: none; }
+.bm-panel .bar { display: flex; justify-content: space-between; align-items: center; height: 24px; margin-bottom: 48px; font-size: 14px; }
+.bm-panel .bar button { background: none; border: 0; cursor: pointer; color: var(--ink); font: inherit; }
+.bm-panel .txt p { font-size: 19px; line-height: 25px; margin: 0 0 20px; }
+.bm-panel dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--gx); margin: 48px 0 0; }
+.bm-panel dt { font-weight: 500; font-size: 14px; }
+.bm-panel dd { margin: 0; font-size: 14px; color: var(--c56); }
+
+.bm-work { padding: 48px var(--m) 0; display: flex; flex-direction: column; gap: var(--gy); }
+.bm-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bm-fig figcaption, .bm-cap { font-size: 14px; line-height: 18px; color: var(--c56); max-width: 560px; margin: 0; }
+.bm-group { display: flex; flex-direction: column; gap: 10px; }
+.bm-loop { margin-top: 72px; scroll-margin-top: 40px; }
+.bm-loop:first-child { margin-top: 0; }
+.bm-loop video { aspect-ratio: 16 / 10; }
+.bm-full img { aspect-ratio: 16 / 9; }
+.bm-full43 img { aspect-ratio: 4 / 3; }
+.bm-frame img { aspect-ratio: 1440 / 1024; }
+.bm-pair, .bm-three { display: grid; gap: var(--gx); align-items: start; }
+.bm-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bm-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bm-three img, .bm-pair.frame img { aspect-ratio: 1440 / 1024; }
+.bm-pair.tall img, .bm-three.tall img { aspect-ratio: 4 / 5; }
+.bm-quote { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gx); padding: 8px 0; margin: 0; }
+.bm-quote p { grid-column: 2; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; text-indent: -.36em; padding-right: 32px; margin: 0; }
+
+.bm-end { width: min(800px, 100%); margin: 96px auto 0; }
+
+@media (max-width: 760px) {
+  .bm { --m: 16px; --gy: 16px; padding-top: 84px; }
+  .bm-top { padding-top: 24px; }
+  .bm-top h1 { font-size: 36px; }
+  .bm-top .row { flex-direction: column; align-items: flex-start; margin-top: 24px; }
+  .bm-pair, .bm-three, .bm-quote { grid-template-columns: 1fr; }
+  .bm-quote p { grid-column: 1; font-size: 24px; padding: 0 0 0 .36em; }
+  .bm-loop { margin-top: 48px; }
+}
+
+/* the chapter list would sit over the full-width images here */
+body:has(.bm) .toc { display: none; }
