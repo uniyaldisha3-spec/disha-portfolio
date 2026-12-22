@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
-const REVEAL = ".card, .cb, .cs-overview, .cs-images > *, .cs-foot, .about-grid > *, .about section, .testimonials > *, .footer";
+const REVEAL = ".card, .cb > *, .cs-overview > *, .cs-images > *, .cs-foot, .about-grid > *, .about section, .testimonials > *, .footer";
 
 export default function MotionLayer() {
   const path = usePathname();
@@ -20,17 +20,34 @@ export default function MotionLayer() {
     return () => { cancelAnimationFrame(id); lenis.destroy(); };
   }, []);
 
-  // ease sections in as they scroll into view
+  // big figures count up to their value, once
+function count(el: HTMLElement) {
+  if (el.dataset.counted) return; el.dataset.counted = "1";
+  const txt = el.textContent ?? "", m = txt.match(/\d[\d,]*(\.\d+)?/);
+  if (!m) return;
+  const raw = m[0], end = parseFloat(raw.replace(/,/g, "")), dec = m[1] ? m[1].length - 1 : 0, grouped = raw.includes(",");
+  const fmt = (v: number) => { const f = v.toFixed(dec); return grouped ? Number(f).toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : f; };
+  const t0 = performance.now(), D = 1100;
+  const step = (t: number) => {
+    const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 4);
+    el.textContent = txt.replace(raw, fmt(end * e));
+    if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
+  };
+  requestAnimationFrame(step);
+}
+
+// ease sections in as they scroll into view
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter((e) => !e.closest(".lightbox"));
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); } });
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("rv-in"); en.target.querySelectorAll<HTMLElement>(".cb-stat").forEach(count); if ((en.target as HTMLElement).matches(".cb-stat")) count(en.target as HTMLElement); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach((e, i) => {
       const r = e.getBoundingClientRect();
       if (r.top < innerHeight * 0.92) return; // already on screen: leave it alone
-      e.classList.add("rv"); e.style.setProperty("--rv-d", `${(i % 2) * 70}ms`); io.observe(e);
+      const sib = e.parentElement ? [...e.parentElement.children].indexOf(e) : i;
+      e.classList.add("rv"); e.style.setProperty("--rv-d", `${Math.min(sib, 4) * 70}ms`); io.observe(e);
     });
     return () => io.disconnect();
   }, [path]);

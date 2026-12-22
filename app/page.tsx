@@ -10,6 +10,7 @@ export default function Home() {
   return (
     <>
       <section className="hero container">
+        <div className="hero-aura" aria-hidden><i /><i /><i /><i /></div>
         <div className="avatar rise">
           {hasPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element

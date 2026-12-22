@@ -7,6 +7,7 @@ import { sectionImage, coverMedia } from "@/lib/media";
 import Proto from "@/components/proto";
 import { hasProto } from "@/components/proto/has";
 import CaseBody from "@/components/CaseBody";
+import CaseRail from "@/components/CaseRail";
 import { caseBodies } from "@/content/case";
 
 export function generateStaticParams() {
@@ -82,6 +83,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </section>
 
       {body.length > 0 && <CaseBody slug={p.slug} sections={body} />}
+      {body.length > 0 && <CaseRail />}
 
       <footer className="cs-foot">
         <p className="note">All designs on this website were created by {site.name}. Some of the featured works are concept projects.</p>

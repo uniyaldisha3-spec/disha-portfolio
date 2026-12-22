@@ -29,7 +29,7 @@ export default function Splash() {
     if (!on || !root.current) return;
     const el = root.current, html = document.documentElement;
     const q = <T extends Element>(s: string) => [...el.querySelectorAll<T>(s)];
-    const E = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const E = "cubic-bezier(0.25, 1, 0.5, 1)";
     const anims: Animation[] = [];
     const A = (n: Element, k: Keyframe[], o: KeyframeAnimationOptions) => { const a = n.animate(k, { fill: "both", easing: E, ...o }); anims.push(a); return a; };
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -44,10 +44,10 @@ export default function Splash() {
 
     const tiles = q<HTMLElement>(".sp-tile"), letters = q<HTMLElement>(".sp-name i"), role = el.querySelector(".sp-role")!, photo = el.querySelector<HTMLElement>(".sp-photo")!, name = el.querySelector(".sp-words")!;
     // 1. the four products arrive
-    tiles.forEach((t, i) => A(t, [{ opacity: 0, transform: "translateY(18px) scale(.7)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 80 + i * 90 }));
+    tiles.forEach((t, i) => A(t, [{ opacity: 0, transform: "translateY(-8px) scale(.85)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }], { duration: 800, delay: 80 + i * 110 }));
     // 2. the name writes in, letter by letter
-    letters.forEach((l, i) => A(l, [{ transform: "translateY(105%)" }, { transform: "none" }], { duration: 800, delay: 380 + i * 28 }));
-    A(role, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 900 });
+    letters.forEach((l, i) => A(l, [{ opacity: 0, transform: "translateY(-6px)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }], { duration: 900, delay: 420 + i * 38 }));
+    A(role, [{ opacity: 0, transform: "translateY(-4px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }], { duration: 700, delay: 1000 });
     // 3. tiles gather into one, and the photo appears
     at(1550, () => {
       const mid = el.querySelector(".sp-tiles")!.getBoundingClientRect();
