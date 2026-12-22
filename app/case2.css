@@ -1,0 +1,68 @@
+/* ── Case study v2 ── */
+.csh { --bg: #f2f2f2; margin: 12px; min-height: calc(100svh - 24px); border-radius: 28px; background: var(--bg); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; overflow: hidden; position: relative; isolation: isolate; }
+.csh.dark { color: #fff; }
+.csh-text { padding: 108px 24px 48px 56px; display: flex; flex-direction: column; gap: 18px; }
+.csh-back { align-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px 7px 9px; border-radius: 99px; font-family: var(--display); font-size: 13px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); color: var(--c56); transition: color .2s, background .2s; }
+.csh-back svg { width: 15px; height: 15px; }
+.csh-back:hover { color: var(--ink); background: #fff; }
+.csh.dark .csh-back { background: rgba(255,255,255,.08); color: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.csh-kick { margin: 18px 0 0; font-family: var(--display); font-size: 13px; color: var(--c56); }
+.csh.dark .csh-kick { color: rgba(255,255,255,.5); }
+.csh-name { margin: 0; font-size: clamp(96px, 12vw, 188px); line-height: .8; letter-spacing: -0.035em; }
+.csh-head { margin: 6px 0 0; max-width: 26ch; font-family: var(--display); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.28; letter-spacing: -0.015em; }
+.csh-meta { margin: auto 0 0; padding-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; border-top: 1px solid rgba(0,0,0,.08); }
+.csh.dark .csh-meta { border-color: rgba(255,255,255,.12); }
+.csh-meta dt { font-family: var(--display); font-size: 12px; color: var(--c44); }
+.csh.dark .csh-meta dt { color: rgba(255,255,255,.45); }
+.csh-meta dd { margin: 3px 0 0; font-family: var(--display); font-size: 14px; line-height: 1.35; }
+.csh-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.csh-links a { display: inline-flex; gap: 6px; padding: 10px 16px; border-radius: 99px; font-family: var(--display); font-size: 13.5px; background: var(--ink); color: #fff; transition: transform .4s cubic-bezier(.25,1,.5,1); }
+.csh-links a.ghost { background: rgba(255,255,255,.55); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.csh.dark .csh-links a { background: #fff; color: var(--ink); }
+.csh.dark .csh-links a.ghost { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.csh-links a:hover { transform: translateY(-2px); }
+.csh-proto { position: relative; margin: 12px 12px 12px 0; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.4); min-height: 640px; }
+.csh.dark .csh-proto { background: rgba(255,255,255,.04); }
+.csh-proto > :not(.csh-live) { position: absolute; inset: 0; }
+.csh-proto.wide { align-self: center; min-height: 0; aspect-ratio: 16 / 10; }
+.csh-live { position: absolute; left: 16px; top: 16px; z-index: 6; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 99px; font-family: var(--display); font-size: 12px; background: rgba(255,255,255,.75); color: var(--c56); --bf: blur(10px); backdrop-filter: var(--bf); pointer-events: none; }
+.csh-live i { width: 6px; height: 6px; border-radius: 50%; background: #2fbf71; animation: live-ping 2s infinite; }
+@keyframes live-ping { 0% { box-shadow: 0 0 0 0 rgba(47,191,113,.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(47,191,113,0); } }
+
+.cs-sum { width: min(1200px, 100% - 48px); margin: 96px auto 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.cs-sum > div { padding-top: 18px; border-top: 1px solid rgba(0,0,0,.12); }
+.cs-sum-l { margin: 0; font-family: var(--display); font-size: 12.5px; color: var(--c44); }
+.cs-sum-t { margin: 10px 0 0; font-family: var(--display); font-size: 16px; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); }
+
+/* body: same content, more air, serif headings */
+.cs2 .cs { width: min(800px, 100% - 48px); padding-top: 40px; min-height: 0; }
+.cs2 .cs::after { display: none; }
+.cs2 .cs-overview { padding: 64px 0; border-bottom: 0; }
+.cs2 .cs-overview h2 { font-family: var(--display); font-size: 13px; color: var(--c44); display: flex; align-items: center; gap: 10px; }
+.cs2 .cs-overview h2::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+.cs2 .cs-overview .body { font-family: var(--display); font-size: 22px; line-height: 1.45; letter-spacing: -0.015em; gap: 20px; }
+.cs2 .cs-images { padding: 40px 0; border-bottom: 0; }
+.cs2 .cb { padding: 96px 0 40px; border-bottom: 0; gap: 18px; }
+.cs2 .cb-h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.02em; }
+.cs2 .cb-eye { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.cs2 .cb-eye::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+.cs2 .cb-p { font-size: 15px; line-height: 23px; }
+.cs2 .cb-stat { font-size: 40px; line-height: 1; }
+
+.cs-next { --bg: #eee; display: grid; gap: 14px; margin: 120px 12px 12px; padding: 64px 56px 72px; border-radius: 28px; background: var(--bg); color: var(--ink); transition: transform .6s cubic-bezier(.25,1,.5,1); }
+.cs-next.dark { color: #fff; }
+.cs-next:hover { transform: translateY(-4px); }
+.cs-next-l { font-family: var(--display); font-size: 14px; opacity: .6; transition: opacity .3s; }
+.cs-next:hover .cs-next-l { opacity: 1; }
+.cs-next-n { font-size: clamp(96px, 14vw, 220px); line-height: .82; letter-spacing: -0.035em; }
+.cs-next-h { max-width: 34ch; font-family: var(--display); font-size: 20px; line-height: 1.35; opacity: .7; }
+.cs-note { width: min(1200px, 100% - 48px); margin: 0 auto 36px; font-family: var(--display); font-size: 12px; color: var(--c44); text-align: center; }
+.cs-next + .cs-note { margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .csh { grid-template-columns: 1fr; margin: 8px; border-radius: 20px; }
+  .csh-text { padding: 92px 24px 24px; }
+  .csh-proto { margin: 0 8px 8px; min-height: 620px; }
+  .cs-sum { grid-template-columns: 1fr 1fr; margin-top: 64px; }
+  .cs-next { padding: 40px 24px 48px; margin: 80px 8px 8px; }
+}

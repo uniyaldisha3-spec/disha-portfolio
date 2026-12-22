@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
-const REVEAL = ".card, .sec-head, .ch-text > *, .pr-tabs, .sw-cta, .ft-in > *, .cb > *, .cs-overview > *, .cs-images > *, .cs-foot, .about-grid > *, .about section, .testimonials > *, .footer";
+const REVEAL = ".card, .sec-head, .ch-text > *, .pr-tabs, .sw-cta, .ft-in > *, .cb > *, .cs-overview > *, .cs-images > *, .cs-sum > div, .cs-next, .about-grid > *, .about section, .testimonials > *, .footer";
 
 export default function MotionLayer() {
   const path = usePathname();

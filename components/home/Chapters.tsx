@@ -5,18 +5,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/content/projects";
 import Proto from "../proto";
-
-const LOOK: Record<string, { bg: string; dark?: boolean; stats: [string, string][] }> = {
-  blu: { bg: "#e4effa", stats: [["10 sec", "a day to check in"], ["51", "screens prototyped"], ["3", "apps, one system"]] },
-  saath: { bg: "#efe7da", stats: [["3", "apps for one family"], ["11", "screens prototyped"], ["1", "pause before money moves"]] },
-  khwaaish: { bg: "#eceef2", stats: [["17%", "shorter final cart"], ["2", "taps to answer the agent"], ["1", "tap to reorder"]] },
-  lumen: { bg: "#14161b", dark: true, stats: [["172", "wireframe variants"], ["8", "rounds of iteration"], ["2 min", "with a doctor, made to count"]] },
-};
+import { lookOf } from "@/lib/look";
 
 function Chapter({ p, i, n }: { p: Project; i: number; n: number }) {
   const ref = useRef<HTMLElement>(null);
   const [live, setLive] = useState(false);
-  const look = LOOK[p.slug] ?? { bg: "#f2f2f2", stats: [] };
+  const look = lookOf(p.slug);
 
   useEffect(() => {
     const el = ref.current;
