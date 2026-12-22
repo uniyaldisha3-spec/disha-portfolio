@@ -6,6 +6,13 @@ import NowCard from "@/components/canvas/NowCard";
 import Toolkit from "@/components/canvas/Toolkit";
 import { publicFileExists } from "@/lib/media";
 
+const TOOL_FILE: Record<string, string> = { Figma: "figma", Illustrator: "illustrator", Photoshop: "photoshop", "After Effects": "after-effects", Rhino: "rhinoceros" };
+const toolSrc = (name: string) => {
+  const base = `tools/${TOOL_FILE[name] ?? name.toLowerCase().replace(/\s+/g, "-")}`;
+  for (const ext of ["svg", "png", "webp"]) if (publicFileExists(`/${base}.${ext}`)) return `${base}.${ext}`;
+  return null;
+};
+
 export const metadata: Metadata = { title: "About" };
 
 export default function About() {
@@ -27,7 +34,7 @@ export default function About() {
       <section className="qrows" aria-label="More about me">
         <div className="qrow"><h2>Now</h2><div><NowCard /></div></div>
         <div className="qrow wide"><h2>On my shelf</h2><div className="qrow-shelf"><Shelf hasPhoto={publicFileExists(site.photo)} /></div></div>
-        <div className="qrow"><h2>My toolkit</h2><div><Toolkit tools={about.tools} /></div></div>
+        <div className="qrow"><h2>My toolkit</h2><div><Toolkit tools={about.tools.map((name) => ({ name, src: toolSrc(name) }))} /></div></div>
         <div className="qrow"><h2>Experience</h2>
           <ul className="qlist">
             {about.experience.map((x) => (

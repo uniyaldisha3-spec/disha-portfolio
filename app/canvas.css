@@ -57,17 +57,6 @@ html[data-tool="comment"] .tb, html[data-tool="comment"] .tb *, html[data-tool="
 .tp-th .on { color: #fff; box-shadow: inset 1px 0 0 #0d99ff, inset -1px 0 0 #0d99ff, inset 0 1px 0 #0d99ff; }
 .tp-foot { margin: 0; padding: 9px 14px; border-top: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.5); }
 
-/* home: cards deal out of a selection frame */
-.deal { position: relative; }
-.deal .card { transition: none; will-change: transform; }
-.deal-frame { --o: calc(1 - var(--deal, 0) * 2.4); position: absolute; left: 50%; top: 380px; width: min(640px, 82%); height: 340px; transform: translate(-50%, -50%); outline: 1px solid var(--sel); opacity: max(0, var(--o)); pointer-events: none; z-index: 30; }
-.deal-frame > i { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid var(--sel); }
-.deal-frame > i:nth-of-type(1) { left: -4px; top: -4px; } .deal-frame > i:nth-of-type(2) { right: -4px; top: -4px; }
-.deal-frame > i:nth-of-type(3) { left: -4px; bottom: -4px; } .deal-frame > i:nth-of-type(4) { right: -4px; bottom: -4px; }
-.deal-tag { position: absolute; left: -1px; top: -21px; padding: 2px 6px; border-radius: 3px 3px 3px 0; background: var(--sel); color: #fff; font-family: var(--display); font-size: 11px; }
-.deal-mate { position: absolute; right: 18%; bottom: -14px; display: flex; align-items: flex-start; }
-.deal-mate b { margin: 14px 0 0 -3px; padding: 2px 7px; border-radius: 99px 99px 99px 4px; background: #14AE5C; color: #fff; font-family: var(--display); font-size: 11.5px; font-weight: 400; }
-
 /* about: Quentin-style rows with a label column */
 .ab-rows { padding-top: 120px; display: grid; gap: 90px; }
 .ab-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: start; }

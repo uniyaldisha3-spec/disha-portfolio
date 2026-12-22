@@ -4,13 +4,15 @@ import { site, about } from "@/content/site";
 import { projects } from "@/content/projects";
 import { publicFileExists } from "@/lib/media";
 import ProjectCard from "@/components/ProjectCard";
-import DealGrid from "@/components/canvas/DealGrid";
+import HomeStage from "@/components/canvas/HomeStage";
 
 export default function Home() {
   const hasPhoto = publicFileExists(site.photo);
   return (
     <>
-      <section className="qh">
+      <HomeStage
+        hero={
+            <section className="qh">
         <div className="qh-av rise">
           {hasPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -31,13 +33,12 @@ export default function Home() {
         </div>
         <p className="qh-hint rise rise-3">Press <kbd>C</kbd> to leave me a comment anywhere</p>
       </section>
-
-      <div id="works" />
-      <DealGrid>
+        }
+      >
         {projects.map((p) => (
           <ProjectCard key={p.slug} p={p} />
         ))}
-      </DealGrid>
+      </HomeStage>
     </>
   );
 }
