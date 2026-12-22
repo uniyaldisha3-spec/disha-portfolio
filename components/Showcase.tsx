@@ -1,7 +1,6 @@
 /* The visual side of a case study: big stages, faces, speech bubbles and rules.
    Colours and faces are set in content/showcase.ts. */
 import { asset } from "./proto/asset";
-import { site } from "@/content/site";
 import { showcase } from "@/content/showcase";
 import { Head } from "./People";
 import ZoomImg from "./ZoomImg";
@@ -11,7 +10,7 @@ type N = any;
 const src = (slug: string, id: string) => asset(`work/${slug}/s/${id}.webp`);
 
 export function Who({ name }: { name: string }) {
-  return name === "disha" ? <img className="sc-who" src={asset(site.photo.replace(/^\//, ""))} alt="" /> : <span className="sc-who"><Head img={name} /></span>;
+  return <span className="sc-who"><Head img={name} /></span>;
 }
 
 export type Decision = { eyebrow?: string; title: string; parts: Record<string, string>; items: N[] };
