@@ -8,7 +8,7 @@ import { hasProto } from "./proto/has";
 export default function ProjectCard({ p }: { p: Project }) {
   const { video, image } = coverMedia(p.slug);
   return (
-    <Link href={`/work/${p.slug}`} className="card">
+    <Link href={`/work/${p.slug}`} data-case={p.slug} className="card">
       <h2 className="card-label"><b>{p.name}</b> {p.category}</h2>
       <div className="card-media">
         <div className="inner">

@@ -3,6 +3,8 @@
 import { Fragment } from "react";
 import { asset } from "./proto/asset";
 import ZoomImg from "./ZoomImg";
+import { showcase } from "@/content/showcase";
+import { DecisionStage, Rules, Voices, Who, readDecisions } from "./Showcase";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -38,18 +40,13 @@ function Shots({ slug, items, single }: { slug: string; items: N[]; single?: boo
   );
 }
 
-/* Key figures in the context rows (22%, 3 of 14, ₹4,057 crore…) are set in ink so they stand out */
+/* Key figures in the context rows (22%, 3 of 14, ₹4,057 crore…) are lifted out and set large */
 const FIG = /(₹[\d,.]+(?:\s(?:crore|lakh))?|\d+(?:\.\d+)?%|\b\d+ of \d+\b|\b(?:two|five|ten|fifteen|twenty|thirty) minutes\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b)/;
-function figures(t: string) {
-  const parts = t.split(FIG);
-  return parts.length === 1 ? t : parts.map((x, i) => (i % 2 ? <strong className="cb-fig" key={i}>{x}</strong> : x));
-}
-
 function isText(n: N) {
   return typeof n.t === "string";
 }
 
-function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
+function Node({ n, slug }: { n: N; slug: string }) {
   switch (n.r) {
     case "h2":
       return <h2 className="cb-h2">{n.t}</h2>;
@@ -73,11 +70,11 @@ function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
       return <p className="cb-note">{n.t}</p>;
     case "p":
       return (
-        <p className={`cb-p${n.m ? " m" : ""}${n.lg ? " lg" : ""}`}>
+        <p className={`cb-p${n.m ? " m" : ""}${n.lg ? " lg" : ""}${/^The real gap/.test(n.t) ? " cb-gap" : ""}`}>
           {n.t.split("\n").map((l: string, i: number) => (
             <Fragment key={i}>
               {i > 0 && <br />}
-              {hi ? figures(l) : l}
+              {l}
             </Fragment>
           ))}
         </p>
@@ -159,7 +156,8 @@ function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
         <div className={`cb-row${cells ? " cells" : ""}`} data-cols={cols(n.kids.length)} style={{ ["--cols" as string]: cols(n.kids.length) }}>
           {n.kids.map((k: N, i: number) => (
             <div className="cb-stack" key={i}>
-              <Node n={k} slug={slug} hi={cells} />
+              {cells && k.r === "p" && k.t.split(" ").length < 26 && FIG.test(k.t) && <p className="cb-big">{k.t.match(FIG)![0].replace(/^[a-z]/, (x: string) => x.toUpperCase())}</p>}
+              <Node n={k} slug={slug} />
             </div>
           ))}
         </div>
@@ -211,16 +209,34 @@ function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
   }
 }
 
+/* Rows that have a visual version: quotes become voices, principles become rules */
+function Block({ n, slug, id }: { n: N; slug: string; id: string }) {
+  if (n.decision) return <DecisionStage slug={slug} d={n.decision} />;
+  const row = n.r === "card" && n.kids.length === 1 && n.kids[0].r === "row" ? n.kids[0] : n;
+  if (row.r === "row" && row.kids.every((k: N) => k.kids)) {
+    const has = (k: N) => k.kids.some((x: N) => x.r === "quote" || /^“/.test(x.t ?? ""));
+    if (row.kids.length === 2 && row.kids.every((k: N) => k.r === "card" && has(k))) return <Voices slug={slug} kids={row.kids.map((k: N) => ({ ...k, kids: k.kids }))} />;
+    if (showcase[slug].rules.includes(id) && n.kids.length !== 2) return <Rules kids={row.kids} />;
+  }
+  if (n.r === "card" && showcase[slug].rules.includes(id) && n.kids[1]?.r === "row") return <div className="sc"><header className="sc-head"><h3>{n.kids[0].t}</h3></header><Rules kids={n.kids[1].kids} /></div>;
+  if (n.r === "card" && n.kids[0].r === "shots") return <DecisionStage slug={slug} d={{ title: "", parts: {}, items: n.kids[0].items }} />;
+  return <Node n={n} slug={slug} />;
+}
+
 export default function CaseBody({ slug, sections }: { slug: string; sections: N[] }) {
   return (
     <>
-      {sections.map((s: N) => (
-        <section className="cb" key={s.id} aria-label={s.name.replace(/^[\d\w]+ · /, "")}>
-          {s.kids.map((k: N, i: number) => (
-            <Node n={k} slug={slug} key={i} />
-          ))}
-        </section>
-      ))}
+      {sections.map((s: N) => {
+        const kids = readDecisions(s.kids), who = showcase[slug].faces[s.id], first = kids.findIndex((k) => k.decision), chapter = !!who || (first > 0 && kids.length > 2);
+        return (
+          <section className={`cb${chapter ? " cb-chapter" : ""}`} id={`c${s.id.replace(":", "-")}`} key={s.id} aria-label={s.name.replace(/^[\d\w]+ · /, "")}>
+            {who && <Who name={who} />}
+            {kids.map((k: N, i: number) => (
+              <Block n={k} slug={slug} id={s.id} key={i} />
+            ))}
+          </section>
+        );
+      })}
     </>
   );
 }

@@ -2,48 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { site, about } from "@/content/site";
 import { asset } from "./proto/asset";
+import { useMusic } from "@/lib/music";
 
-function useNow() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    setNow(new Date());
-    const t = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  return now;
-}
-
-/* Real objects (cut-outs from product photos) on a glass-and-steel wall shelf.
-   Positions are in a 900 × 900 scene. */
+/* Real objects (cut-outs from product photos) on one long glass shelf that scrolls sideways.
+   Positions are in a 1840 × 350 scene; the shelf itself is at y = 300. */
 const img = (n: string) => asset(`shelf/${n}.webp`);
-
-function Clock() {
-  const now = useNow();
-  let h = 0, m = 0, s = 0, label = "";
-  if (now) {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: site.timeZone, hour: "numeric", minute: "numeric", second: "numeric", hour12: false,
-    }).formatToParts(now);
-    const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
-    h = get("hour"); m = get("minute"); s = get("second");
-    label = new Intl.DateTimeFormat("en-US", { timeZone: site.timeZone, hour: "numeric", minute: "2-digit" }).format(now);
-  }
-  return (
-    <div className="so so-clock" role="img" aria-label={label ? `My local time is ${label} in ${site.cityLabel}` : "Clock"} style={{ left: 375, top: 6 }}>
-      <div className="face">
-        <img src={img("clock")} alt="" />
-        <svg viewBox="0 0 100 100" aria-hidden>
-          <line x1="50" y1="53" x2="50" y2="29" stroke="#f4efe9" strokeWidth="1.7" strokeLinecap="round" transform={`rotate(${(h % 12) * 30 + m * 0.5} 50 50)`} />
-          <line x1="50" y1="55" x2="50" y2="15" stroke="#f4efe9" strokeWidth="1.2" strokeLinecap="round" transform={`rotate(${m * 6 + s * 0.1} 50 50)`} />
-          <line className="sec" x1="50" y1="57" x2="50" y2="13" stroke="#f4efe9" strokeWidth=".6" strokeLinecap="round" transform={`rotate(${s * 6} 50 50)`} />
-          <circle cx="50" cy="50" r="1.9" fill="#f4efe9" />
-        </svg>
-      </div>
-      <span className="clock-label"><span aria-hidden>{site.flag}</span> {label || "—"}</span>
-    </div>
-  );
-}
-
 
 // tiny synthesized sounds (no audio files); browsers only allow them after the visitor's first click
 let ctx: AudioContext | null = null;
@@ -71,7 +34,7 @@ function Lamp() {
   const [on, setOn] = useState(true);
   const [pull, setPull] = useState(0);
   return (
-    <button className={`so so-lamp${on ? " on" : ""}`} aria-pressed={on} aria-label={on ? "Turn the lamp off" : "Turn the lamp on"} onClick={() => { setOn(!on); setPull((p) => p + 1); sfx("click"); }} style={{ left: 132, top: 330, width: 96, height: 190 }}>
+    <button className={`so so-lamp${on ? " on" : ""}`} aria-pressed={on} aria-label={on ? "Turn the lamp off" : "Turn the lamp on"} onClick={() => { setOn(!on); setPull((p) => p + 1); sfx("click"); }} style={{ left: 120, top: 110, width: 96, height: 190 }}>
       <span className="tip">{on ? "Lights off" : "Lights on"}</span>
       <span className="glow" aria-hidden />
       <img src={img("lamp")} alt="" />
@@ -84,11 +47,11 @@ function Books() {
   // positions inside the 260 × 148 group, measured from the photo; How Design sits behind Eames
   const books = [
     { n: "book-design", by: "Charlotte & Peter Fiell", txt: "An A to Z of the designers, movements and objects that shaped the last century of design.", l: 0, t: 39, w: 80, h: 103, tilt: -5 },
-    { n: "book-how", by: "Sarah Hyndman", txt: "How colour, shape, type and packaging quietly change what we feel and choose.", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
+    { n: "book-how", by: "Sean Adams", txt: "How colour, shape, type and packaging quietly change what we feel and choose.", l: 86, t: 26, w: 96, h: 120, tilt: -2 },
     { n: "book-eames", by: "Gloria Koenig", txt: "The work of Charles and Ray Eames, from moulded plywood chairs to films and their own house.", l: 180, t: 20, w: 82, h: 127, tilt: 4 },
   ];
   return (
-    <div className="so so-books" style={{ left: 330, top: 372, width: 260, height: 148 }}>
+    <div className="so so-books" style={{ left: 330, top: 152, width: 260, height: 148 }}>
       {about.shelf.books.slice(0, 3).map((b, i) => (
         <div key={b.title} tabIndex={0} className="book"
           style={{ left: books[i].l, top: books[i].t, width: books[i].w, height: books[i].h, ["--tilt" as string]: `${books[i].tilt}deg`, zIndex: i + 1 }}
@@ -101,83 +64,63 @@ function Books() {
   );
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const POSTS = [40, 646, 960, 1140, 1500, 1820];
 
-// Eagles "Hotel California": Apple's official 30-second preview, looked up in the visitor's browser
-function usePreview() {
-  const a = useRef<HTMLAudioElement | null>(null);
-  const fade = useRef<number>(0);
-  const [playing, setPlaying] = useState(false);
-  const [unlocked, setUnlocked] = useState(false);
+/* Trackpads, touch and the arrow keys scroll the shelf natively; this adds dragging with a mouse and two buttons. */
+function useShelfScroll() {
+  const el = useRef<HTMLDivElement>(null);
+  const [end, setEnd] = useState({ l: true, r: false });
   useEffect(() => {
-    const u = () => setUnlocked(true);
-    window.addEventListener("pointerdown", u, { once: true });
-    window.addEventListener("keydown", u, { once: true });
-    return () => { window.removeEventListener("pointerdown", u); window.removeEventListener("keydown", u); };
+    const n = el.current!; let down = false, moved = false, x = 0, from = 0;
+    const edge = () => setEnd((p) => { const l = n.scrollLeft < 4, r = n.scrollLeft > n.scrollWidth - n.clientWidth - 4; return p.l === l && p.r === r ? p : { l, r }; });
+    const pd = (e: PointerEvent) => { if (e.pointerType !== "mouse" || e.button) return; down = true; moved = false; x = e.clientX; from = n.scrollLeft; };
+    const pm = (e: PointerEvent) => { if (!down) return; const d = e.clientX - x; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; n.classList.add("dragging"); } n.scrollLeft = from - d; };
+    const pu = () => { down = false; n.classList.remove("dragging"); };
+    const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }; // a drag that ends on the lamp should not switch it
+    const nodrag = (e: Event) => e.preventDefault();
+    edge(); const ro = new ResizeObserver(edge); ro.observe(n);
+    n.addEventListener("scroll", edge, { passive: true }); n.addEventListener("pointerdown", pd); n.addEventListener("click", click, true); n.addEventListener("dragstart", nodrag);
+    window.addEventListener("pointermove", pm); window.addEventListener("pointerup", pu); window.addEventListener("pointercancel", pu);
+    return () => { ro.disconnect(); n.removeEventListener("scroll", edge); n.removeEventListener("pointerdown", pd); n.removeEventListener("click", click, true); n.removeEventListener("dragstart", nodrag); window.removeEventListener("pointermove", pm); window.removeEventListener("pointerup", pu); window.removeEventListener("pointercancel", pu); };
   }, []);
-  useEffect(() => {
-    const w = window as unknown as Record<string, unknown>;
-    w.__pmPreview = (d: { results?: { previewUrl?: string }[] }) => {
-      const url = d.results?.[0]?.previewUrl;
-      if (!url) return;
-      const el = new Audio(url); el.loop = true; el.volume = 0; el.preload = "auto"; a.current = el;
-      el.onplay = () => setPlaying(true); el.onpause = () => setPlaying(false);
-    };
-    const sc = document.createElement("script");
-    sc.src = "https://itunes.apple.com/search?term=eagles+hotel+california&entity=song&limit=1&callback=__pmPreview";
-    document.body.appendChild(sc);
-    return () => { sc.remove(); a.current?.pause(); };
-  }, []);
-  const to = (target: number) => {
-    const el = a.current; if (!el) return;
-    cancelAnimationFrame(fade.current);
-    if (target > 0 && el.paused) el.play().catch(() => {});
-    const step = () => {
-      el.volume = Math.max(0, Math.min(1, el.volume + (target > el.volume ? 0.015 : -0.015)));
-      if (Math.abs(el.volume - target) > 0.015) fade.current = requestAnimationFrame(step);
-      else { el.volume = target; if (target === 0) el.pause(); }
-    };
-    step();
-  };
-  return {
-    playing, unlocked,
-    play: () => { if (unlocked) to(0.22); },
-    stop: () => to(0),
-    toggle: () => { const el = a.current; if (!el) return; if (el.paused || el.volume < 0.1) to(0.22); else to(0); },
-  };
+  const go = (d: number) => el.current?.scrollBy({ left: d * el.current.clientWidth * 0.6, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return { el, end, go };
 }
 
 export default function Shelf({ hasPhoto }: { hasPhoto?: boolean }) {
-  const music = usePreview();
+  const { el, end, go } = useShelfScroll();
+  const music = useMusic();
   const [leaf, setLeaf] = useState(0);
   return (
     <section className="shelf-wrap" aria-label="My shelf — things I like">
-      <div className="scene">
+      <div ref={el} className={`shelf-scroll${end.l ? " at-l" : ""}${end.r ? " at-r" : ""}`} tabIndex={0} role="group" aria-label="Shelf, scrolls sideways"><div className="scene">
         <div className="gs" aria-hidden>
-          {[40, 320, 600, 880].map((x) => <i key={x} className="post" style={{ left: x }} />)}
-          {[300, 520, 740].map((y) => [44, 324, 604].map((x) => <b key={`${x}-${y}`} className="glass" style={{ left: x, top: y, width: 272 }} />))}
+          {POSTS.map((x) => <i key={x} className="post" style={{ left: x }} />)}
+          {POSTS.slice(1).map((x, i) => <b key={x} className="glass" style={{ left: POSTS[i] + 4, top: 300, width: x - POSTS[i] - 8 }} />)}
         </div>
-        <Clock />
         <Lamp />
         <Books />
-        <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" onMouseEnter={() => setLeaf((n) => n + 1)} style={{ left: 650, top: 320, width: 181, height: 200 }}>
+        <div className="so so-plant" tabIndex={0} aria-label="A juniper bonsai" onMouseEnter={() => setLeaf((n) => n + 1)} style={{ left: 712, top: 100, width: 181, height: 200 }}>
           <img src={img("bonsai")} alt="" />
           {leaf > 0 && <i key={leaf} className="leaf" aria-hidden style={{ left: 40 + ((leaf * 37) % 80) }} />}
         </div>
-        <div className="so so-vm" tabIndex={0} aria-label="A Meta Quest 2 headset" style={{ left: 95, top: 639, width: 170, height: 101 }}>
+        <div className="so so-vm" tabIndex={0} aria-label="A Meta Quest 2 headset" style={{ left: 1575, top: 199, width: 170, height: 101 }}>
           <span className="tip">Meta Quest 2</span>
           <img src={img("quest")} alt="" />
           <i className="wake" aria-hidden />
         </div>
-        <div className="so so-record" tabIndex={0} aria-label="Record player, plays Hotel California by the Eagles" onMouseEnter={music.play} onMouseLeave={music.stop} onFocus={music.play} onBlur={music.stop} onClick={music.toggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); music.toggle(); } }} style={{ left: 340, top: 582, width: 240, height: 158 }}>
-          <span className="tip tip-np">{music.playing ? <><span className="eq" aria-hidden><i /><i /><i /><i /></span>Hotel California · Eagles</> : <>Click to play · Hotel California</>}</span>
-          <img src={img("turntable")} alt="" />
+        <div className={`so so-record${music.playing ? " playing" : ""}`} tabIndex={0} role="button" aria-pressed={music.playing} aria-label="Record player, plays a preview of Hotel California by the Eagles" onMouseEnter={music.peek} onMouseLeave={music.unpeek} onClick={music.toggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); music.toggle(); } }} style={{ left: 1200, top: 142, width: 240, height: 158 }}>
+          <span className="tip tip-np">{music.playing ? <><span className="eq" aria-hidden><i /><i /><i /><i /></span>{music.title}</> : music.failed ? <>{site.songBlocked}</> : <>Click to play · {music.title}</>}</span>
+          <img className="in-light" src={img("turntable")} alt="" /><img className="in-dark" src={img("turntable-dark")} alt="" />
           <span className="spin" aria-hidden><span className="disc"><span className="lab" style={{ backgroundImage: `url(${img("label")})` }} /></span></span>
         </div>
-        <div className="so so-bird" tabIndex={0} aria-label="An Eames House Bird" onMouseEnter={() => sfx("chirp")} style={{ left: 705, top: 656, width: 71, height: 84 }}>
+        <div className="so so-bird" tabIndex={0} aria-label="An Eames House Bird" onMouseEnter={() => sfx("chirp")} style={{ left: 1015, top: 216, width: 71, height: 84 }}>
           <img src={img("bird")} alt="" />
         </div>
-      </div>
+      </div></div>
+      {!(end.l && end.r) && <div className="shelf-nav">
+        {[-1, 1].map((d) => <button key={d} type="button" aria-label={d < 0 ? "Scroll the shelf left" : "Scroll the shelf right"} disabled={d < 0 ? end.l : end.r} onClick={() => go(d)}><svg viewBox="0 0 16 16" fill="none" aria-hidden><path d={d < 0 ? "M10 3.500 5.500 8l4.500 4.500" : "M6 3.500 10.500 8 6 12.500"} stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" /></svg></button>)}
+      </div>}
     </section>
   );
 }

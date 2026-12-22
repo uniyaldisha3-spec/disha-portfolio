@@ -13,7 +13,9 @@ import "./proto.css";
 import "./blu.css";
 import "./case.css";
 import "./lumen.css";
-import Nav from "@/components/Nav";
+import "@fontsource-variable/geist";
+import "./canvas.css";
+import Shell from "@/components/Shell";
 import Footer from "@/components/Footer";
 import { site } from "@/content/site";
 
@@ -24,16 +26,20 @@ export const metadata: Metadata = {
   openGraph: { title: `${site.name} — ${site.role}`, description: site.description, type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+/* picks light or dark before the first paint */
+const MODE = `try{document.documentElement.dataset.mode=localStorage.getItem("du-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}`;
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-mode="light" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: MODE }} />
         <a className="skip" href="#main">Skip to content</a>
-        <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <Shell />
       </body>
     </html>
   );

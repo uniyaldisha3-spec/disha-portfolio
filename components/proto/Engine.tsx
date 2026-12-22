@@ -105,9 +105,10 @@ export function useAutoplay(script: () => Step[], reset: () => void, mode: Mode)
     setCamera({ x: 0, y: 0, s: 1 });
     setCursor((c) => ({ ...c, show: false }));
   };
+  const pause = () => { run.current++; setPlaying(false); setCursor((c) => ({ ...c, show: false })); };
   const replay = () => { setPlaying(true); loop(++run.current); };
 
-  return { root, cam, camera, cursor, playing, takeOver, replay };
+  return { root, cam, camera, cursor, playing, takeOver, replay, pause };
 }
 
 export function Cursor({ c }: { c: { x: number; y: number; tap: boolean; show: boolean } }) {
@@ -167,6 +168,7 @@ export function Stage({
     return () => ro.disconnect();
   }, [kind, mode, contain, size[0], size[1]]);
   return (
+    <>
     <div
       ref={box}
       className={`pt-stage ${kind} is-${mode}`}
@@ -183,5 +185,11 @@ export function Stage({
       </div>
       </div>
     </div>
+    {mode === "live" && (
+      <button type="button" className="demo-toggle" onClick={demo.playing ? demo.pause : demo.replay} aria-label={demo.playing ? "Pause the demo" : "Play the demo"} title={demo.playing ? "Pause" : "Play"}>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>{demo.playing ? <path d="M4 3h3v10H4zM9 3h3v10H9z" /> : <path d="M5 3l8 5-8 5z" />}</svg>
+      </button>
+    )}
+    </>
   );
 }
