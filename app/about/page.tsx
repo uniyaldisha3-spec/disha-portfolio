@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { asset } from "@/components/proto/asset";
 import { site, about } from "@/content/site";
+import NowCard from "@/components/canvas/NowCard";
+import Toolkit from "@/components/canvas/Toolkit";
 import Shelf from "@/components/Shelf";
 import { publicFileExists } from "@/lib/media";
 
@@ -24,8 +26,11 @@ export default function About() {
 
       <div className="rise rise-3"><Shelf hasPhoto={publicFileExists(site.photo)} /></div>
 
-      <section className="container" aria-label="Experience">
-        <ul className="xp-list">
+      <section className="container ab-rows" aria-label="Now, toolkit and experience">
+        <div className="ab-row"><h2>Now</h2><NowCard /></div>
+        <div className="ab-row"><h2>My toolkit</h2><Toolkit tools={about.tools} /></div>
+        <div className="ab-row"><h2>Experience</h2>
+        <ul className="xp-list dots">
           {about.experience.map((x) => (
             <li key={x.company + x.title} className="xp">
               <span className="xp-logo" aria-hidden>
@@ -37,12 +42,14 @@ export default function About() {
                 )}
               </span>
               <span>
-                <span className="xp-title">{x.title} at <b>{x.company}</b></span>
-                <span className="xp-meta" style={{ display: "block" }}>{x.place}<span>{x.dates}</span></span>
+                <span className="xp-line"><b>{x.company}</b><i aria-hidden /><span>{x.dates}</span></span>
+                <span className="xp-title">{x.title}</span>
+                <span className="xp-meta">{x.place}</span>
               </span>
             </li>
           ))}
         </ul>
+        </div>
 
         {about.testimonials.length > 0 && (
           <div className="testimonials">

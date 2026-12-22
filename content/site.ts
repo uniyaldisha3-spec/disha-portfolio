@@ -37,6 +37,8 @@ export const about = {
     "I’m drawn to problems where people are stressed, unsure or short on time. I design for the hardest moment first, keep screens calm, and make sure people always stay in control.",
   ],
   // Your experience. Logos live in public/logos/.
+  // Tools shown in the toolkit folder on About
+  tools: ["Figma", "Illustrator", "Photoshop", "After Effects", "Rhino"],
   experience: [
     {
       title: "Product Design Intern",

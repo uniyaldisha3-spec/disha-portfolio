@@ -4,6 +4,7 @@ import { projects } from "@/content/projects";
 import { publicFileExists } from "@/lib/media";
 import ProjectCard from "@/components/ProjectCard";
 import RoleLines from "@/components/RoleLines";
+import DealGrid from "@/components/canvas/DealGrid";
 
 export default function Home() {
   const hasPhoto = publicFileExists(site.photo);
@@ -21,11 +22,13 @@ export default function Home() {
         <RoleLines as="h1" className="rise rise-1" />
       </section>
 
-      <section className="container grid rise rise-2" aria-label="Selected work">
+      <p className="hint-c rise rise-2">Press <kbd>C</kbd> to leave me a comment anywhere</p>
+
+      <DealGrid>
         {projects.map((p) => (
           <ProjectCard key={p.slug} p={p} />
         ))}
-      </section>
+      </DealGrid>
     </>
   );
 }

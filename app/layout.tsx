@@ -13,8 +13,12 @@ import "./proto.css";
 import "./blu.css";
 import "./case.css";
 import "./lumen.css";
+import "./canvas.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ThemePanel from "@/components/canvas/ThemePanel";
+import Presence from "@/components/canvas/Presence";
+import Toolbar from "@/components/canvas/Toolbar";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -28,12 +32,19 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* apply the saved colour theme before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}` }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <Toolbar />
+        <Presence />
+        <ThemePanel />
       </body>
     </html>
   );
