@@ -167,6 +167,7 @@ body:has(> .cv) :is(.case-x, .toc) { visibility: hidden; }
 .kit-item img { width: 100px; margin: -14px 0 0 -19px; max-height: none; } @media (min-width: 561px) { .kit.open .kit-item { transform: translate(calc(var(--x) * 76px), calc(-80px + var(--y) * 5px)) rotate(calc(var(--x) * 5deg)); } } .kit-label { bottom: calc(100% + 22px); } .kit-label.hi { bottom: calc(100% + 50px); } .ab-shelf > h2 { width: fit-content; margin-inline: auto; } .built img { width: 56px; } .built li:has(.cap) { padding: 6px; }
 .xp-logo { font-size: 13px; letter-spacing: -.01em; }
 /* Branding: its own section after Selected work, outside the card fan */
-.branding { padding: 120px 0 40px; } .branding header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-family: var(--display); padding-top: 40px; border-top: 1px solid rgb(var(--ink-rgb) / .08); } .branding h2 { font-size: 23px; font-weight: 500; letter-spacing: -.02em; margin: 0; } .branding header p { font-size: 15px; line-height: 1.45; color: var(--c56); max-width: 330px; margin: 0; } .branding .grid { padding-top: 48px; }
+.branding { padding: 48px 0 40px; } .branding header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-family: var(--display); padding-top: 32px; border-top: 1px solid rgb(var(--ink-rgb) / .08); } .branding h2 { font-size: 23px; font-weight: 500; letter-spacing: -.02em; margin: 0; } .branding header p { font-size: 15px; line-height: 1.45; color: var(--c56); max-width: 330px; margin: 0; } .branding .grid { padding-top: 32px; }
 html[data-stage="hero"] #main > .branding { visibility: hidden; }
-@media (max-width: 860px) { .branding header { display: grid; } .branding { padding-top: 80px; } }
+@media (max-width: 860px) { .branding header { display: grid; } .branding { padding-top: 40px; } }
+html[data-stage] #main > .works:has(~ .branding) { min-height: 0; } .dealing #main > .branding { visibility: hidden; }
