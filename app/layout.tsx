@@ -13,6 +13,7 @@ import "./proto.css";
 import "./blu.css";
 import "./case.css";
 import "./lumen.css";
+import "./moments.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { site } from "@/content/site";
