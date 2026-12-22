@@ -214,13 +214,19 @@ function Node({ n, slug, hi }: { n: N; slug: string; hi?: boolean }) {
 export default function CaseBody({ slug, sections }: { slug: string; sections: N[] }) {
   return (
     <>
-      {sections.map((s: N) => (
-        <section className="cb" key={s.id} aria-label={s.name.replace(/^[\d\w]+ · /, "")}>
-          {s.kids.map((k: N, i: number) => (
-            <Node n={k} slug={slug} key={i} />
-          ))}
-        </section>
-      ))}
+      {sections.map((s: N) => {
+        const label = s.name.replace(/^[\d\w]+ · /, "");
+        return (
+          <section className="qsec" key={s.id} aria-label={label}>
+            <h2 className="qsec-l">{label}</h2>
+            <div className="cb">
+              {s.kids.map((k: N, i: number) => (
+                <Node n={k} slug={slug} key={i} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }

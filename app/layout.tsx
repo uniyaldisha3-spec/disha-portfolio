@@ -14,10 +14,9 @@ import "./blu.css";
 import "./case.css";
 import "./lumen.css";
 import "./canvas.css";
-import Nav from "@/components/Nav";
+import "./q.css";
 import Footer from "@/components/Footer";
 import ThemePanel from "@/components/canvas/ThemePanel";
-import Presence from "@/components/canvas/Presence";
 import Toolbar from "@/components/canvas/Toolbar";
 import { site } from "@/content/site";
 
@@ -39,11 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <Nav />
         <main id="main">{children}</main>
         <Footer />
         <Toolbar />
-        <Presence />
         <ThemePanel />
       </body>
     </html>

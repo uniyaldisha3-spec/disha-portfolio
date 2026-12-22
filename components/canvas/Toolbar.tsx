@@ -2,7 +2,9 @@
 /* A Figma-like toolbar at the bottom: Move (V) and Comment (C). In comment mode a click
    anywhere drops a pin with a note box; sending opens an email to Disha with the page and the note. */
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
 type Pin = { x: number; y: number; text: string; sent?: boolean };
@@ -12,6 +14,9 @@ export default function Toolbar() {
   const [tool, setTool] = useState<"move" | "comment">("move");
   const [pins, setPins] = useState<Pin[]>([]);
   const [draft, setDraft] = useState<Pin | null>(null);
+  const [menu, setMenu] = useState(false);
+  const cur = path.startsWith("/work/") ? projects.find((p) => path.startsWith(`/work/${p.slug}`)) : undefined;
+  useEffect(() => setMenu(false), [path]);
 
   useEffect(() => { try { setPins(JSON.parse(localStorage.getItem(`pins:${path}`) || "[]")); } catch { setPins([]); } setDraft(null); }, [path]);
   const save = (p: Pin[]) => { setPins(p); try { localStorage.setItem(`pins:${path}`, JSON.stringify(p)); } catch {} };
@@ -56,7 +61,30 @@ export default function Toolbar() {
           </div>
         </div>
       )}
-      <div className="tb" role="toolbar" aria-label="Tools">
+      <div className="tb" role="toolbar" aria-label="Navigation and tools">
+        {cur ? (
+          <>
+            <Link href="/#works" className="tb-ic" aria-label="All work" title="All work">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden><path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
+            </Link>
+            <div className="tb-sw">
+              <button type="button" className="tb-cur" onClick={() => setMenu(!menu)} aria-expanded={menu}><span className="tb-dot">{cur.name[0]}</span>{cur.name}<span aria-hidden>{menu ? "▾" : "▴"}</span></button>
+              {menu && (
+                <div className="tb-menu">
+                  {projects.map((p) => <Link key={p.slug} href={`/work/${p.slug}`} className={p.slug === cur.slug ? "on" : ""}><span className="tb-dot">{p.name[0]}</span>{p.name}<small>{p.category}</small></Link>)}
+                </div>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            {[["/", "Home"], ["/#works", "Works"], ["/about", "About"], ["/sketches", "Sketches"]].map(([h, l]) => {
+              const on = h === "/" ? path === "/" : h !== "/#works" && path.startsWith(h);
+              return <Link key={h} href={h} className={`tb-nav${on ? " on" : ""}`}>{l}</Link>;
+            })}
+          </>
+        )}
+        <span className="tb-sep" aria-hidden />
         <button type="button" className={tool === "move" ? "on" : ""} onClick={() => { setTool("move"); setDraft(null); }} aria-pressed={tool === "move"} title="Move (V)">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden><path d="M3 2l9.5 4.6-4.2 1.2L6.5 12z" fill="currentColor" /></svg><kbd>V</kbd>
         </button>

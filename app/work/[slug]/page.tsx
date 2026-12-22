@@ -30,62 +30,57 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const images = body.length ? [] : p.sections.map((s, i) => ({ ...s, img: sectionImage(p.slug, i) })).filter((s) => s.img && !s.inOverview);
   const overview = [...(p.sections.find((x) => x.fallback)?.fallback ?? [p.headline])];
   const links = (p.links ?? []).filter((l) => l.href);
-  const link = links[0];
   const wide = p.slug === "lumen";
 
+  const [lead, ...rest] = overview;
+
   return (
-    <article className="cs" data-bg="#ffffff">
-      <div className="cs-back">
-        <Link href="/">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden><path d="M10 4 6 8l4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          Back to home
-        </Link>
-      </div>
+    <article className="qc">
+      <Link href="/#works" className="qc-x" aria-label="Close and go back to all work">✕</Link>
 
-      <header className="cs-block">
-        <h1 className="cs-title">{p.name}</h1>
-        <p className="cs-meta">
-          <span>{p.client ?? p.kicker}</span>
-          {p.year && <><i aria-hidden /><span>{p.year}</span></>}
-        </p>
-        {link && <a className="cs-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>}
+      <header className="qc-head">
+        <div>
+          <span className="qc-chip rise"><span className="tb-dot">{p.name[0]}</span>{p.name}</span>
+          <h1 className="qc-title rise rise-1">{p.headline}</h1>
+        </div>
+        <p className="qc-lead rise rise-2">{lead}</p>
       </header>
+      <dl className="qc-meta rise rise-2">
+        {p.meta.map((m) => <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+      </dl>
 
-      <section className="cs-overview">
-        <h2>Overview</h2>
-        <div className="body">{overview.map((t, i) => <p key={i}>{t}</p>)}</div>
-      </section>
+      {hasProto(p.slug) && (
+        <div className={`qc-media rise rise-3 ${wide ? "wide" : "phone"}`}>
+          <Proto slug={p.slug} mode="live" />
+        </div>
+      )}
+      {links.length > 0 && (
+        <p className="qc-links">{links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}</p>
+      )}
 
-      <section className="cs-images" aria-label={`${p.name} visuals`}>
-        {hasProto(p.slug) && (
-          <div className={`cs-proto ${wide ? "wide" : "phone"}`}>
-            <Proto slug={p.slug} mode="live" />
-            {links.length > 0 && (
-              <div className="cs-proto-links">
-                {links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label} ↗
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-        {images.length > 0 && (
+      {rest.length > 0 && (
+        <section className="qsec" aria-label="Overview">
+          <h2 className="qsec-l">Overview</h2>
+          <div className="cb">{rest.map((t, i) => <p className="cb-p lg" key={i}>{t}</p>)}</div>
+        </section>
+      )}
+
+      {images.length > 0 && (
+        <section className="cs-images" aria-label={`${p.name} visuals`}>
           <div className="cs-stack" style={p.trim ? ({ ["--w" as string]: `${100 / (1 - 2 * p.trim)}%`, ["--ml" as string]: `${(-100 * p.trim) / (1 - 2 * p.trim)}%` }) : undefined}>
             {images.map((s, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={i} src={s.img!} alt={`${p.name} — ${s.title}`} loading="lazy" decoding="async" />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {body.length > 0 && <CaseBody slug={p.slug} sections={body} />}
 
-      <footer className="cs-foot">
-        <p className="note">All designs on this website were created by {site.name}. Some of the featured works are concept projects.</p>
-        <p className="copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <footer className="qc-foot">
+        <p>All designs on this website were created by {site.name}. Some of the featured works are concept projects.</p>
+        <p>© {new Date().getFullYear()} {site.name}</p>
       </footer>
     </article>
   );

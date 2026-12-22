@@ -38,6 +38,7 @@ export const about = {
   ],
   // Your experience. Logos live in public/logos/.
   // Tools shown in the toolkit folder on About
+  education: [{ school: "Guru Gobind Singh Indraprastha University (USDI)", course: "UI/UX & Product Design", dates: "2023 – Present" }],
   tools: ["Figma", "Illustrator", "Photoshop", "After Effects", "Rhino"],
   experience: [
     {
