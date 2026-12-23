@@ -12,8 +12,6 @@
 
 .bm-about { display: flex; align-items: center; gap: 12px; background: rgb(var(--ink-rgb) / .08); backdrop-filter: blur(12px); border: 0; border-radius: 4px; padding: 8px 8px 8px 12px; cursor: pointer; white-space: nowrap; font: 14px/20px var(--display); color: var(--ink); }
 .bm-about i { font-style: normal; width: 14px; text-align: center; }
-.bm-about.pin { position: fixed; right: var(--m); bottom: 96px; z-index: 30; opacity: 0; pointer-events: none; transition: opacity .2s; }
-.bm-about.pin.on { opacity: 1; pointer-events: auto; }
 .bm-veil { position: fixed; inset: 0; background: rgb(var(--ink-rgb) / .2); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .bm-veil.on { opacity: 1; pointer-events: auto; }
 .bm-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(704px, 100%); background: var(--bg); z-index: 61; overflow: auto; padding: 18px var(--m) 48px; transform: translateX(100%); transition: transform .45s cubic-bezier(.2,.7,.2,1); box-shadow: -1px 0 0 rgb(var(--ink-rgb) / .08); }
