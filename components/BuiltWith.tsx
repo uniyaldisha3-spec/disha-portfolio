@@ -2,7 +2,7 @@ import { about } from "@/content/site";
 import { builtWith } from "@/content/toc";
 import { asset } from "./proto/asset";
 import { Glyphs } from "./Glyphs";
-const extra: Record<string, { icon?: string; color?: string; image?: string }> = { "Meta Horizon": { image: "shelf/horizon.webp" }, "Meta Quest 2": { image: "shelf/quest.webp" } };
+const extra: Record<string, { icon?: string; color?: string; image?: string }> = { "Meta Horizon": { image: "tools/horizon.webp" }, "Meta Quest 2": { image: "shelf/quest.webp" } };
 export default function BuiltWith({ slug }: { slug: string }) {
   return (
     <div className="built"><span>Built with</span><ul>{(builtWith[slug] ?? []).map((n) => { const t = about.toolkit.find((x) => x.name === n) ?? extra[n] ?? {}; return (
