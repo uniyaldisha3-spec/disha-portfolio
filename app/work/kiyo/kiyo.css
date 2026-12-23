@@ -1,0 +1,4 @@
+/* Kiyo: reuses the Baro Masa studio layout (../baro-masa/baro.css).
+   Deck frames keep their own proportions instead of being cropped. */
+.bm-nat img { aspect-ratio: auto; }
+.bm-three.nat img, .bm-pair.nat img { aspect-ratio: auto; }

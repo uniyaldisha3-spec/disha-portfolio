@@ -19,6 +19,12 @@ export const brands: Brand[] = [
     category: "Rum identity & packaging",
     headline: "Identity, packaging and illustration for a sugarcane rum in three regional editions.",
   },
+  {
+    slug: "kiyo",
+    name: "Kiyo",
+    category: "Oolong tea identity & packaging",
+    headline: "Identity and packaging for a modern oolong tea brand in six floral flavours.",
+  },
 ];
 
 export const getBrand = (slug: string) => brands.find((b) => b.slug === slug);
