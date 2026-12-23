@@ -7,4 +7,4 @@ export const toc: Record<string, [string, string][]> = {
   lumen: [["1:9715", "Summary"], ["1:9738", "Problem"], ["1:9751", "Research"], ["1:9784", "System"], ["1:10307", "Headset"], ["1:10337", "Explainer"], ["1:10838", "Doctor’s tablet"], ["1:10968", "Reception"], ["1:11090", "Validation"], ["1:11104", "Learnings"]],
 };
 /* "Built with" row at the end of each case study */
-export const builtWith: Record<string, string[]> = { blu: ["Figma"], saath: ["Figma"], khwaaish: ["Figma"], lumen: ["Figma", "WebXR", "Meta Quest 2"], "baro-masa": ["Illustrator"] };
+export const builtWith: Record<string, string[]> = { blu: ["Figma"], saath: ["Figma"], khwaaish: ["Figma"], lumen: ["Figma", "Meta Horizon", "Meta Quest 2"], "baro-masa": ["Illustrator"] };
