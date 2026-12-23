@@ -46,6 +46,7 @@ export const about = {
   toolkit: [
     { name: "Figma", image: "tools/figma.webp" },
     { name: "Claude", image: "tools/claude.webp" },
+    { name: "Meta Horizon", image: "tools/horizon.webp" },
     { name: "Illustrator", image: "tools/illustrator.webp" },
     { name: "Photoshop", image: "tools/photoshop.webp" },
     { name: "After Effects", image: "tools/aftereffects.webp" },
