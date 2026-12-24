@@ -25,6 +25,16 @@ export default function Dock({ commenting, setCommenting }: { commenting: boolea
     };
     document.addEventListener("click", f, true); return () => document.removeEventListener("click", f, true);
   }, [path, router]);
+  // small screens: the dock steps aside while reading down, and returns on the way up
+  useEffect(() => {
+    const R = document.documentElement, small = matchMedia("(max-width: 860px)"); let last = scrollY;
+    const f = () => {
+      const y = scrollY, end = y + innerHeight > R.scrollHeight - 60; if (Math.abs(y - last) < 8 && !end) return;
+      R.toggleAttribute("data-dock-away", small.matches && y > last && y > 120 && !end); last = y;
+    };
+    R.removeAttribute("data-dock-away"); window.addEventListener("scroll", f, { passive: true });
+    return () => { window.removeEventListener("scroll", f); R.removeAttribute("data-dock-away"); };
+  }, [path]);
   const on = (href: string) => (href === "/works" ? path.startsWith("/work") : path === href);
   return (
     <>
@@ -43,7 +53,7 @@ export default function Dock({ commenting, setCommenting }: { commenting: boolea
         </>
       ) : STOPS.map((s) => (
         <Link key={s.href} href={s.href} aria-current={on(s.href) ? "page" : undefined}
-          onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (path === "/" && s.href === "/") { window.dispatchEvent(new CustomEvent("stage", { detail: "hero" })); return; } travel(path, s.href, (h) => router.push(h)); }}>
+          onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (path === s.href && !document.documentElement.dataset.stage) { scrollTo({ top: 0, behavior: "smooth" }); return; } if (path === "/" && s.href === "/") { window.dispatchEvent(new CustomEvent("stage", { detail: "hero" })); return; } travel(path, s.href, (h) => router.push(h)); }}>
           {s.label}
         </Link>
       ))}

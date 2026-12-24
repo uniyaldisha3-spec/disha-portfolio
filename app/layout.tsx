@@ -15,6 +15,7 @@ import "./case.css";
 import "./lumen.css";
 import "@fontsource-variable/geist";
 import "./canvas.css";
+import "./phone.css";
 import Shell from "@/components/Shell";
 import Footer from "@/components/Footer";
 import { site } from "@/content/site";

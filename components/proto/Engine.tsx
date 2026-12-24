@@ -34,7 +34,8 @@ export function useAutoplay(script: () => Step[], reset: () => void, mode: Mode)
   // Camera: glide in on an element (like a screen recording zooming into a feature)
   const zoomTo = (name: string | undefined, scale: number) => {
     const c = cam.current;
-    if (!c || scale <= 1 || !name) { setCamera({ x: 0, y: 0, s: 1 }); return; }
+    // on a phone the whole demo is already readable size; zooming would only crop it
+    if (!c || scale <= 1 || !name || c.offsetWidth < 560) { setCamera({ x: 0, y: 0, s: 1 }); return; }
     const el = c.querySelector<HTMLElement>(`[data-t="${name}"]`);
     if (!el) return;
     const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect();

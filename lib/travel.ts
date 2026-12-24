@@ -17,6 +17,8 @@ const CASES: Stop[] = projects.map((p) => ({ href: `/work/${p.slug}`, label: p.n
 /* who opens the project in the layers panel */
 const WHO: Record<string, [string, string]> = { "/work/blu": ["Dee", "#c23b88"], "/work/saath": ["Riya", "#7653e8"], "/work/lumen": ["Mr. Victor", "#bd5316"] };
 let busy = false;
+/* phones, tablets and reduced motion: pages just open */
+const plain = () => matchMedia("(prefers-reduced-motion: reduce), (max-width: 860px), (pointer: coarse)").matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const tag = (name: string, cls: string, text = "") => { const e = document.createElement(name); e.className = cls; e.textContent = text; return e; };
 const run = (n: Element, k: Keyframe[], duration: number, easing = "cubic-bezier(.65,0,.2,1)") => n.animate(k, { duration, easing, fill: "forwards" }).finished;
@@ -25,7 +27,7 @@ export async function travel(from: string, to: string, push: (href: string) => v
   if (busy || from === to) return;
   const setOf = (h: string) => (h.startsWith("/work/") ? CASES : STOPS), A = setOf(from), B = setOf(to);
   const a = A.findIndex((s) => s.href === from), b = B.findIndex((s) => s.href === to), main = document.getElementById("main");
-  if (a < 0 || b < 0 || !main || matchMedia("(prefers-reduced-motion: reduce)").matches) return push(to);
+  if (a < 0 || b < 0 || !main || plain()) return push(to);
   busy = true;
   delete document.documentElement.dataset.from;
   const w = window.innerWidth, h = window.innerHeight, gap = w * 0.12, phone = w < 760, small = phone ? 0.5 : 0.28, panel = A === STOPS && B === CASES && !phone;
@@ -99,4 +101,4 @@ export async function travel(from: string, to: string, push: (href: string) => v
   } finally { el.remove(); busy = false; }
 }
 /* fetch the other pages while the browser is idle, so the first move is instant */
-export const warm = () => [...STOPS, ...CASES].forEach((s) => pageHtml(s.href));
+export const warm = () => { if (!plain()) [...STOPS, ...CASES].forEach((s) => pageHtml(s.href)); };

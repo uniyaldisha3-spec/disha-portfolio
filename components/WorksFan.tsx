@@ -20,7 +20,8 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
   const sec = useRef<HTMLElement>(null);
   useIso(() => {
     const S = sec.current!, R = document.documentElement, hero = document.querySelector<HTMLElement>("#main > .intro");
-    if (!hero || innerHeight < 560 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // phones and tablets get a normal page that simply scrolls
+    if (!hero || innerHeight < 560 || matchMedia("(prefers-reduced-motion: reduce), (max-width: 860px), (pointer: coarse)").matches) return;
     const $ = (s: string) => S.querySelector<HTMLElement>(s)!;
     const cards = [...S.querySelectorAll<HTMLElement>(".fan-card")], box = $(".fan-box"), tag = $(".fan-box .cur-tag"), gap = $(".fan-gap"), cur = $(".fan-cur"), keys = $(".fan-keys");
     S.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }); // ready before the cards are dealt

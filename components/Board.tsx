@@ -41,35 +41,29 @@ const PIECES: Piece[] = [
 /* height ÷ width of each piece, used to lay out the phone version */
 const AR: Record<string, number> = {"blu-ask.webp": 0.4911, "blu-breathe.webp": 1.0, "blu-cloud.webp": 0.7127, "blu-face.webp": 0.8735, "blu-how-are-you.webp": 0.288, "blu-icons.webp": 0.2268, "blu-noticed.webp": 0.5027, "blu-previsit.webp": 0.6732, "blu-tabbar.webp": 0.2123, "blu-watch.webp": 1.145, "blu-week.webp": 1.0613, "calendar.webp": 1.1265, "files.webp": 0.4511, "icon-blu.webp": 1.0, "lumen-rail.webp": 5.8, "lumen-session.webp": 1.2727, "lumen-status.webp": 0.1376, "lumen-toolbar.webp": 0.2251, "saath-alert.webp": 0.5622, "saath-fd.webp": 1.0583, "saath-offer-help.webp": 2.0865, "saath-savings.webp": 1.0583, "saath-timeline.webp": 0.9257, "motion.mp4": 0.5917};
 
-/* Phone layout: the same pieces, smaller, scattered in two loose staggered columns
-   (some bleed off the edges), on a 390-wide design scaled to the screen width. */
+/* Phone layout: the same pieces in two tidy columns, nothing cut off at the edges,
+   on a 390-wide design scaled to the screen width. */
 const MW = 390;
 function jit(i: number, a: number, b: number) {
   const t = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
   return a + (b - a) * t;
 }
 function mobileLayout() {
-  const cols = [0, 0];
-  const out: { p: Piece; x: number; y: number; w: number }[] = [];
+  const M = 16, G = 16, CW = (MW - M * 2 - G) / 2, cols = [24, 24];
+  const out: { p: Piece; x: number; y: number; w: number }[] = [], wide: Piece[] = [];
+  const isWide = (p: Piece) => p.kind === "video" || (AR[p.src] ?? 1) < 0.3; // wide strips and the clip take a whole row
+  const row = (p: Piece) => {
+    const w = Math.min(MW - M * 2, p.w), y = Math.max(...cols);
+    out.push({ p, x: (MW - w) / 2, y, w }); cols[0] = cols[1] = y + w * (AR[p.src] ?? 1) + 28;
+  };
   PIECES.forEach((p, i) => {
-    const big = p.kind === "video" || p.src === "blu-icons.webp";
-    let w = big ? 330 : Math.max(64, Math.min(210, p.w * 0.5));
-    if (p.src === "lumen-status.webp") w = 300;
-    const h = w * (AR[p.src] ?? 1);
-    if (big || w > 230) {
-      const y = Math.max(...cols) + 26 + jit(i, 0, 10);
-      const x = (MW - w) / 2 + jit(i + 3, -30, 30);
-      cols[0] = cols[1] = y + h;
-      out.push({ p, x, y, w });
-      return;
-    }
-    const c = cols[0] <= cols[1] ? 0 : 1;
-    const y = cols[c] + 22 + jit(i, 0, 26);
-    const x = c === 0 ? 14 + jit(i + 7, -34, 8) : MW - w - 14 + jit(i + 7, -8, 34);
-    cols[c] = y + h;
-    out.push({ p, x, y, w });
+    if (isWide(p)) { if (i) wide.push(p); else row(p); return; }
+    const ar = AR[p.src] ?? 1, w = Math.min(CW, 300 / ar, p.w * 0.6), c = cols[0] <= cols[1] ? 0 : 1;
+    out.push({ p, x: M + c * (CW + G) + (CW - w) / 2, y: cols[c], w }); cols[c] += w * ar + 28;
+    if (wide.length && Math.abs(cols[0] - cols[1]) < 44) row(wide.shift()!); // only where both columns end level, so there are no holes
   });
-  return { items: out, height: Math.max(...cols) + 60 };
+  wide.forEach(row);
+  return { items: out, height: Math.max(...cols) + 24 };
 }
 const MOBILE = mobileLayout();
 
