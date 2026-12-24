@@ -105,18 +105,18 @@ export default function KhwaaishProto({ mode }: { mode: Mode }) {
             <img src={asset("proto/maggi.webp")} alt="" /><span><b>Maggi Instant Noodles</b><small>4 × 70 g</small></span>
           </div>
           <div className="kh-cmp" data-t="cmp">
-            <div className="best"><span className="kh-app z">Zepto</span><b>₹56 <em>Best price</em></b><small>11 min delivery</small><i>✓</i></div>
-            <div><span className="kh-app m">Instamart</span><b>₹60</b><small>13 min delivery</small></div>
+            <div><span className="kh-app z">Zepto</span><b>₹28</b><small>10 min delivery</small></div>
+            <div className="best"><span className="kh-app m">Instamart</span><b>₹26 <em>Best price</em></b><small>15 min delivery</small><i>✓</i></div>
           </div>
           <div className="kh-table">
-            <span>Delivery fee</span><b className="g">FREE</b><b>FREE</b>
-            <span>Arrives in</span><b className="g">11 min</b><b>13 min</b>
-            <span>Stock</span><b className="g">In stock</b><b>In stock</b>
+            <span>Delivery fee</span><b>FREE</b><b className="g">FREE</b>
+            <span>Arrives in</span><b>10 min</b><b className="g">15 min</b>
+            <span>Stock</span><b>In stock</b><b className="g">In stock</b>
           </div>
-          <p className="kh-verdict">✦ Zepto is ₹4 cheaper and 2 minutes faster.</p>
-          <button data-t="add" className="kh-add wide" onClick={add}>Keep from Zepto · ₹56</button>
+          <p className="kh-verdict">✦ Instamart saves you ₹2 and arrives 5 minutes later.</p>
+          <button data-t="add" className="kh-add wide" onClick={add}>Add from Instamart · ₹26</button>
         </div>
-        <div className={`pt-toast${added ? " show" : ""}`}>Maggi stays with Zepto</div>
+        <div className={`pt-toast${added ? " show" : ""}`}>Maggi added from Instamart</div>
       </Phone>
     </Stage>
   );
