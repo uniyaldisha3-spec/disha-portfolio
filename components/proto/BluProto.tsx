@@ -105,7 +105,9 @@ function TabBar({ items, active = 0 }: { items: string[]; active?: number }) {
   );
 }
 
-const CHIPS = ["Slept a bit more", "Baby settled", "Arjun helped", "Got outside", "Body aches", "Worried"];
+const CHIPS = ["Broken sleep", "Baby unsettled", "Arjun helped", "Got outside", "Body aches", "Worried"];
+// Seven days ending today (Thursday): Friday and Saturday good, the rest low.
+const WEEK = ["F", "S", "S", "M", "T", "W", "T"].map((d, k) => ({ d, c: k < 2 ? "#fff" : "#f0c8e2" }));
 type Screen = "home" | "check" | "saved" | "breathe" | "chat" | "partner";
 const ORDER: Screen[] = ["home", "check", "saved", "breathe", "chat", "partner"];
 
@@ -161,9 +163,9 @@ export default function BluProto({ mode }: { mode: Mode }) {
     { wait: 700 },
     { zoom: 1.6, focus: "ring", wait: 1500 },
     { zoom: 1, t: "checkin", act: () => go("check"), wait: 800 },
-    { zoom: 1.9, focus: "blob", t: "mood-1", act: () => setMood(1), wait: 900 },
-    { zoom: 1.8, focus: "chips", t: "chip-Slept a bit more", act: () => toggle("Slept a bit more"), wait: 350 },
-    { t: "chip-Baby settled", act: () => toggle("Baby settled"), wait: 500 },
+    { zoom: 1.9, focus: "blob", t: "mood-3", act: () => setMood(3), wait: 900 },
+    { zoom: 1.8, focus: "chips", t: "chip-Broken sleep", act: () => toggle("Broken sleep"), wait: 350 },
+    { t: "chip-Baby unsettled", act: () => toggle("Baby unsettled"), wait: 500 },
     { zoom: 1, act: () => setScrollCheck(true), wait: 800 },
     { t: "save", act: save, wait: 900 },
     { zoom: 1.6, focus: "saved-flower", wait: 1300 },
@@ -200,18 +202,18 @@ export default function BluProto({ mode }: { mode: Mode }) {
               <div className="bl-row"><b>Your week</b><span>Mood</span></div>
               <div className="bl-ring" data-t="ring">
                 <svg viewBox="0 0 200 200">
-                  {[[0, 60, "#fff"], [64, 112, "#b5d8f7"], [116, 150, "#fff"], [154, 220, "#f0c8e2"], [224, 352, "#fff"]].map(([a, b, c], k) => {
+                  {WEEK.map((d, k) => [(k * 360) / 7 + 2, ((k + 1) * 360) / 7 - 2, d.c]).map(([a, b, c], k) => {
                     const r = 84, A = ((Number(a) - 90) * Math.PI) / 180, B = ((Number(b) - 90) * Math.PI) / 180;
                     const large = Number(b) - Number(a) > 180 ? 1 : 0;
                     const f = (v: number) => v.toFixed(2);
                     return <path key={k} d={`M${f(100 + r * Math.cos(A))} ${f(100 + r * Math.sin(A))} A${r} ${r} 0 ${large} 1 ${f(100 + r * Math.cos(B))} ${f(100 + r * Math.sin(B))}`} stroke={String(c)} strokeWidth="18" fill="none" />;
                   })}
                 </svg>
-                <span><b>{checked ? 6 : 5}</b><small>of 7 good days</small></span>
+                <span><b>2</b><small>of 7 good days</small></span>
               </div>
               <div className="bl-days">
-                {["M", "T", "W", "T", "F", "S", "S"].map((d, k) => (
-                  <span key={k}><i style={{ background: k === 1 ? "#b5d8f7" : k === 2 ? "#f0c8e2" : "#fff", opacity: k === 6 && !checked ? 0.6 : 1 }} />{d}</span>
+                {WEEK.map((d, k) => (
+                  <span key={k}><i style={{ background: d.c, opacity: k === 6 && !checked ? 0.6 : 1 }} />{d.d}</span>
                 ))}
               </div>
               <div className="bl-row bottom">
@@ -248,7 +250,7 @@ export default function BluProto({ mode }: { mode: Mode }) {
               </div>
               <h4 className="bl-h4">What’s behind it?</h4>
               <div className="bl-chips" data-t="chips">
-                {CHIPS.map((c) => <button key={c} data-t={`chip-${c}`} className={chips.includes(c) ? "on" : ""} onClick={() => toggle(c)}>{c}</button>)}
+                {CHIPS.map((c) => <button key={c} data-t={`chip-${c}`} className={chips.includes(c) ? "on" : ""} style={chips.includes(c) ? { background: m.c, borderColor: m.c } : undefined} onClick={() => toggle(c)}>{c}</button>)}
               </div>
               <div className="bl-voice"><span className="bl-ico">{I.mic}</span><span><b>Add a voice note</b><small>Hold to talk · optional</small></span></div>
               <p className="bl-share"><span className="bl-ico">{I.eye}</span>Dr. Rao sees this · Arjun sees “{m.k}”</p>
@@ -270,7 +272,7 @@ export default function BluProto({ mode }: { mode: Mode }) {
                 <div className="bl-row"><span>Today, 8:00 AM</span><b>Edit</b></div>
                 <div className="bl-chips white">
                   <span className="on-mood" style={{ background: m.c, borderColor: m.c }}>{m.k}</span>
-                  {(chips.length ? chips : ["Slept a bit more"]).map((c) => <span key={c}>{c}</span>)}
+                  {(chips.length ? chips : ["Broken sleep"]).map((c) => <span key={c}>{c}</span>)}
                 </div>
                 <p className="bl-small">Mood · shared with Dr. Rao, Arjun sees “{m.k}”</p>
               </div>
