@@ -148,20 +148,20 @@ export const projects: Project[] = [
   {
     slug: "khwaaish",
     trim: 0.055,
-    client: "Agentic grocery cart · Product Design Intern, Jun – Aug 2026. Designed the cart and checkout, built by the Khwaaish team.", // TODO: add year: "2025"
+    client: "Agentic grocery cart · Product Design Intern, Jun – Aug 2026. Worked on the cart and checkout, built by the Khwaaish team.", // TODO: add year: "2025"
     name: "Khwaaish",
     category: "AI commerce",
     kicker: "Agentic grocery cart · iOS & Android",
     headline: "An AI that shops two apps. A cart you can trust.",
     meta: [
-      { label: "Role", value: "Product Designer Intern" },
+      { label: "Role", value: "Product Design Intern" },
       { label: "Scope", value: "Cart, checkout, reorder" },
       { label: "Platform", value: "iOS & Android" },
       { label: "Timeline", value: "Jun – Aug 2026" },
     ],
     summary: [
       { label: "Context", text: "Khwaaish is an AI shopping agent. You chat what you need and it searches Zepto and Instamart at once, then builds the cheapest, fastest cart it can — even if that means splitting one order across two apps." },
-      { label: "My part", text: "Full ownership of the purchase journey: the questions the agent asks, the cart, the multi-app checkout, price comparison and order history." },
+      { label: "My part", text: "I worked with the team on the purchase journey: the questions the agent asks, the cart, the multi-app checkout, price comparison and order history." },
       { label: "Key idea", text: "The cart stops being a list you built and becomes a decision you approve — so the design shows the agent’s reasoning and keeps the human in control." },
       { label: "Outcome", text: "17% shorter final cart than v2 · 2 taps to answer the agent’s questions · 1 tap to rebuild a past order at today’s best prices." },
     ],
@@ -169,7 +169,7 @@ export const projects: Project[] = [
       { title: "Hero", inOverview: true },
       { title: "Where this began", inOverview: true, fallback: [
         "Khwaaish is an AI shopping agent. You chat what you need and it searches Zepto and Instamart at once, then builds the cheapest, fastest cart it can, even if that means splitting one order across two apps.",
-        "I worked as the Product Designer Intern with full ownership of the purchase journey. The founder gave me complete freedom to shape it.",
+        "I was the Product Design Intern, working with the team on the purchase journey.",
       ] },
       { title: "The shift to agent shopping", fallback: [
         "India’s quick-commerce apps are opening up to AI agents. That creates a new kind of shopper: someone who no longer browses one app, but hands their cart to an agent.",
