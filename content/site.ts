@@ -65,7 +65,7 @@ export const about = {
       place: "Internship",
       dates: "Jun – Aug 2026",
       logo: "logos/khwaaish.png",
-      text: "Worked on the purchase journey for an AI shopping agent: its questions, the cart, multi-app checkout and order history.",
+      text: "Designed the screens for an AI shopping agent’s purchase journey: its questions, the cart, price comparison and order history.",
     },
     {
       title: "Design Research Intern",

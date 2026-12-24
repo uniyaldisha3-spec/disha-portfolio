@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "khwaaish",
     trim: 0.055,
-    client: "Agentic grocery cart · Product Design Intern, Jun – Aug 2026. Worked on the cart and checkout, built by the Khwaaish team.", // TODO: add year: "2025"
+    client: "Agentic grocery cart · Product Design Intern, Jun – Aug 2026. Designed every screen shown here, built by the Khwaaish team.", // TODO: add year: "2025"
     name: "Khwaaish",
     category: "AI commerce",
     kicker: "Agentic grocery cart · iOS & Android",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     ],
     summary: [
       { label: "Context", text: "Khwaaish is an AI shopping agent. You chat what you need and it searches Zepto and Instamart at once, then builds the cheapest, fastest cart it can — even if that means splitting one order across two apps." },
-      { label: "My part", text: "I worked with the team on the purchase journey: the questions the agent asks, the cart, the multi-app checkout, price comparison and order history." },
+      { label: "My part", text: "I designed every screen shown here: the questions the agent asks, the cart, the split across two apps, price comparison and order history." },
       { label: "Key idea", text: "The cart stops being a list you built and becomes a decision you approve — so the design shows the agent’s reasoning and keeps the human in control." },
       { label: "Outcome", text: "17% shorter final cart than v2 · 2 taps to answer the agent’s questions · 1 tap to rebuild a past order at today’s best prices." },
     ],
@@ -169,7 +169,7 @@ export const projects: Project[] = [
       { title: "Hero", inOverview: true },
       { title: "Where this began", inOverview: true, fallback: [
         "Khwaaish is an AI shopping agent. You chat what you need and it searches Zepto and Instamart at once, then builds the cheapest, fastest cart it can, even if that means splitting one order across two apps.",
-        "I was the Product Design Intern, working with the team on the purchase journey.",
+        "I was the Product Design Intern. I designed every screen in this case study: the agent’s questions, the cart, the split across two apps, the price comparison and order history. The team built it.",
       ] },
       { title: "The shift to agent shopping", fallback: [
         "India’s quick-commerce apps are opening up to AI agents. That creates a new kind of shopper: someone who no longer browses one app, but hands their cart to an agent.",
