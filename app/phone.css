@@ -52,3 +52,4 @@
 }
 @media (min-width: 761px) and (pointer: coarse) { .board .wall { margin-bottom: 84px; } }
 @media (max-width: 760px) { [data-mode="dark"] .hive-cell .sk:is([src*="blu-face"], [src*="blu-tabbar"], [src*="blu-icons"], [src*="blu-how"]) { box-shadow: 0 0 0 4px #fff; } }
+@media (max-width: 860px), (pointer: coarse) { #main { overflow-x: clip; } }

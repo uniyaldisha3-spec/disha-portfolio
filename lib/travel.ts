@@ -17,11 +17,12 @@ const CASES: Stop[] = projects.map((p) => ({ href: `/work/${p.slug}`, label: p.n
 /* who opens the project in the layers panel */
 const WHO: Record<string, [string, string]> = { "/work/blu": ["Dee", "#c23b88"], "/work/saath": ["Riya", "#7653e8"], "/work/lumen": ["Mr. Victor", "#bd5316"] };
 let busy = false;
-/* phones, tablets and reduced motion: pages just open */
-const plain = () => matchMedia("(prefers-reduced-motion: reduce), (max-width: 860px), (pointer: coarse)").matches;
+const plain = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* phones and tablets: the same move, but quicker, and only the main pages are loaded ahead */
+const touch = () => matchMedia("(max-width: 860px), (pointer: coarse)").matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const tag = (name: string, cls: string, text = "") => { const e = document.createElement(name); e.className = cls; e.textContent = text; return e; };
-const run = (n: Element, k: Keyframe[], duration: number, easing = "cubic-bezier(.65,0,.2,1)") => n.animate(k, { duration, easing, fill: "forwards" }).finished;
+const run = (n: Element, k: Keyframe[], duration: number, easing = "cubic-bezier(.65,0,.2,1)") => n.animate(k, { duration: touch() ? duration * 0.62 : duration, easing, fill: "forwards" }).finished;
 
 export async function travel(from: string, to: string, push: (href: string) => void) {
   if (busy || from === to) return;
@@ -55,7 +56,7 @@ export async function travel(from: string, to: string, push: (href: string) => v
   here.append(...[...main.children].map((c) => c.cloneNode(true)));
   if (document.documentElement.dataset.stage === "works") here.querySelector(".intro")?.remove(); // home, showing the works
   here.style.transform = `translateY(${-window.scrollY}px)`;
-  const target = fill(B[b]); [...inners.keys()].forEach((s) => { if (s !== A[a] && s !== B[b]) fill(s); });
+  const target = fill(B[b]); [...inners.keys()].forEach((s) => { if (s !== A[a] && s !== B[b] && (!touch() || STOPS.includes(s))) fill(s); });
   const sel = tag("div", "cv-sel"); sel.style.cssText = `width:${w}px;height:${h}px;border-width:${1.6 / small}px;--k:${1 / small}`;
   sel.innerHTML = `<i></i><i></i><i></i><i></i><b style="font-size:${12 / small}px">${w} × ${h}</b>`;
   world.append(sel);
@@ -101,4 +102,4 @@ export async function travel(from: string, to: string, push: (href: string) => v
   } finally { el.remove(); busy = false; }
 }
 /* fetch the other pages while the browser is idle, so the first move is instant */
-export const warm = () => { if (!plain()) [...STOPS, ...CASES].forEach((s) => pageHtml(s.href)); };
+export const warm = () => { if (!plain()) (touch() ? STOPS : [...STOPS, ...CASES]).forEach((s) => pageHtml(s.href)); };
