@@ -136,28 +136,68 @@
     "r": "row",
     "kids": [
      {
-      "r": "p",
-      "t": "36% of older parents in India have at least one child who has moved away, within India or abroad. 35% live as empty nesters.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "36%"
+       },
+       {
+        "r": "p",
+        "t": "of older parents in India have at least one child who has moved away, within India or abroad. 35% live as empty nesters.",
+        "m": true,
+        "sm": true
+       }
+      ]
      },
      {
-      "r": "p",
-      "t": "₹4,057 crore was lost to “digital arrest” scams from 2022 to May 2026. Seniors are the prime targets.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "₹4,057 crore"
+       },
+       {
+        "r": "p",
+        "t": "lost to “digital arrest” scams from 2022 to May 2026. Seniors are the prime targets.",
+        "m": true,
+        "sm": true
+       }
+      ]
      },
      {
-      "r": "p",
-      "t": "Pensions can be held up if the yearly life certificate isn’t in by 30 November.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "30 November"
+       },
+       {
+        "r": "p",
+        "t": "is the deadline for the yearly life certificate. Miss it and the pension can be held up.",
+        "m": true,
+        "sm": true
+       }
+      ]
      },
      {
-      "r": "p",
-      "t": "RBI already lets NRIs share accounts with a resident relative. The access exists; the coordination doesn’t.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "Already allowed"
+       },
+       {
+        "r": "p",
+        "t": "RBI lets NRIs share accounts with a resident relative. The access exists; the coordination doesn’t.",
+        "m": true,
+        "sm": true
+       }
+      ]
      }
     ]
    },

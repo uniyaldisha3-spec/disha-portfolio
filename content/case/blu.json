@@ -136,28 +136,68 @@
     "r": "row",
     "kids": [
      {
-      "r": "p",
-      "t": "22% of mothers in India experience postpartum depression. Most are never diagnosed.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "22%"
+       },
+       {
+        "r": "p",
+        "t": "of mothers in India experience postpartum depression. Most are never diagnosed.",
+        "m": true,
+        "sm": true
+       }
+      ]
      },
      {
-      "r": "p",
-      "t": "Mental health is barely mentioned at discharge, and screening comes late.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "Rarely raised"
+       },
+       {
+        "r": "p",
+        "t": "Mental health is barely mentioned at discharge, and screening comes late.",
+        "m": true,
+        "sm": true
+       }
+      ]
      },
      {
-      "r": "p",
-      "t": "Only 3 of 14 perinatal mental-health apps let mothers share results with anyone.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "3 of 14"
+       },
+       {
+        "r": "p",
+        "t": "perinatal mental-health apps let mothers share results with anyone.",
+        "m": true,
+        "sm": true
+       }
+      ]
      },
      {
-      "r": "p",
-      "t": "Doctors see a mother briefly, every few weeks. The rest is invisible.",
-      "m": true,
-      "sm": true
+      "r": "card",
+      "dark": false,
+      "kids": [
+       {
+        "r": "stat",
+        "t": "Every few weeks"
+       },
+       {
+        "r": "p",
+        "t": "is how often a doctor sees a mother, and only briefly. The rest is invisible.",
+        "m": true,
+        "sm": true
+       }
+      ]
      }
     ]
    },
