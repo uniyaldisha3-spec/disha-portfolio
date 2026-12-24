@@ -146,6 +146,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .cs-proto-links a + a:hover { background: #f2f2f2; }
 .cs-proto-links svg { width: 12px; height: 12px; }
 @media (hover: none) { .cs-proto-links { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } }
+@media (max-width: 640px) { .cs-proto-links { bottom: 16px; } .cs-proto-links a:not(:last-child) { display: none; } .cs-proto-links a { height: 36px; font-size: 13px; } }
 .cs-proto.phone { height: 700px; }
 .cs-foot { padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--bg); flex-wrap: wrap; }
 .cs-foot .note { max-width: 456px; font-size: 13px; line-height: 19.5px; color: var(--c44); }

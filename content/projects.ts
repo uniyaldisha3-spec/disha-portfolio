@@ -41,7 +41,7 @@ export const projects: Project[] = [
   {
     slug: "blu",
     trim: 0.11,
-    client: "Postpartum mental-health support", // TODO: add year: "2025"
+    client: "Postpartum mental-health support · Concept project", // TODO: add year: "2025"
     bg: "#fcfcf9",
     name: "Blu",
     category: "Health",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       { title: "Where this began", inOverview: true, fallback: [
         "About 1 in 5 new mothers in India lives with postpartum depression, and most are never diagnosed. The tools to detect it exist; the signal just never reaches anyone between visits. I reframed the problem from screening to signal routing and designed Blu around it.",
         "I took it from research to a clickable prototype: 51 screens across an iOS app for mothers, a companion app for partners and a responsive web app for clinicians, plus the brand and design system.",
-        "My role: product designer, end to end. Research, UX strategy, UI, branding and prototyping.",
+        "My role: product designer, end to end. Research, UX strategy, UI, branding and prototyping. A concept project; it hasn’t shipped.",
       ] },
       { title: "Summary" },
       { title: "The weeks in between" },
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     ],
     sections: [
       { title: "Where this began", inOverview: true, fallback: [
-        "36% of older parents in India have at least one child who has moved away. Their pension, FDs and insurance keep running in India, while the child who usually sorts them out is a time zone away. Most families find out something went wrong only after a missed renewal or a scam call.",
+        "36% of older parents in India have at least one child who has moved away, within India or abroad. Saath focuses on the ones abroad: the pension, FDs and insurance keep running in India, while the child who usually sorts them out is a time zone away. Most families find out something went wrong only after a missed renewal or a scam call.",
         "I designed Saath as a new product: an app for the parent, a companion app for the NRI child, and a web console for Saath’s money guides, plus the consent model and a safety path for scam calls.",
         "My role: product designer, end to end. Research, UX strategy, UI and prototyping. A self-initiated concept.",
       ] },

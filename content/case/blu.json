@@ -101,7 +101,7 @@
       "kids": [
        {
         "r": "p",
-        "t": "In between, exhaustion looks normal, low days get explained away, and hints to a partner are taken back. By the visit, she has fifteen minutes to remember weeks of feelings.",
+        "t": "In between, exhaustion looks normal, low days get explained away, and hints to a partner are taken back. By the visit, she has a few minutes to remember weeks of feelings.",
         "m": true
        },
        {
@@ -155,7 +155,7 @@
      },
      {
       "r": "p",
-      "t": "Doctors see a mother for fifteen minutes every few weeks. The rest is invisible.",
+      "t": "Doctors see a mother briefly, every few weeks. The rest is invisible.",
       "m": true,
       "sm": true
      }
@@ -221,13 +221,17 @@
        },
        {
         "r": "p",
-        "t": "Partner support is one of the strongest protective factors, yet partners are left out of every app, and reading her journal feels like a betrayal.",
+        "t": "Partner support is one of the strongest protective factors, yet partners are left out of every app I reviewed, and reading her journal feels like a betrayal.",
         "m": true,
         "sm": true
        }
       ]
      }
     ]
+   },
+   {
+    "r": "note",
+    "t": "Quotes are illustrative, written from proto-personas and published research. They are not from interviews."
    },
    {
     "r": "card",
@@ -277,7 +281,7 @@
    },
    {
     "r": "p",
-    "t": "Before any screens, I mapped how one check-in travels through the product. Everything routes through her consent, except a mention of harm, which always reaches a human.",
+    "t": "Before any screens, I mapped how one check-in travels through the product. Everything routes through her consent, except a mention of harm, which always reaches her care team. Her partner is told only if she asks, because home isn’t safe for everyone.",
     "m": true
    },
    {
@@ -404,7 +408,7 @@
          },
          {
           "r": "note",
-          "t": "Logging stops · Tele MANAS 14416 · message doctor · ask partner"
+          "t": "Logging stops · Tele MANAS 14416 · message doctor · partner only if she asks"
          }
         ]
        },
@@ -526,7 +530,7 @@
        },
        {
         "r": "p",
-        "t": "No data shared outside her choices",
+        "t": "No data shared outside her choices, except the harm alert she agreed to at setup",
         "m": true,
         "sm": true
        }
@@ -791,7 +795,7 @@
         },
         {
          "r": "p",
-         "t": "She decides per signal and per person: mood to her doctor, sleep to her partner, journal to no one. Suggested defaults make it quick.",
+         "t": "She decides per signal and per person: symptoms to her doctor only, mood and sleep to her partner too, journal to no one. Suggested defaults make it quick.",
          "m": true,
          "sm": true
         }
@@ -895,7 +899,7 @@
         },
         {
          "r": "p",
-         "t": "If she mentions harm, logging stops and real people appear: Tele MANAS 14416, her doctor and her partner, in calm words.",
+         "t": "If she mentions harm, logging stops and real people appear: Tele MANAS 14416, her doctor and, only if she asks, her partner.",
          "m": true,
          "sm": true
         }
@@ -1292,7 +1296,7 @@
    },
    {
     "r": "p",
-    "t": "Dr. Rao has fifteen minutes per patient and nothing in between. Her dashboard had to answer one question: who needs me first, and why?",
+    "t": "Dr. Rao has a short visit per patient and nothing in between. Her dashboard had to answer one question: who needs me first, and why?",
     "m": true
    },
    {
@@ -1434,7 +1438,7 @@
          },
          {
           "r": "p",
-          "t": "In a fifteen-minute visit, weeks of feelings come down to recall, and she says “I’m fine” again.",
+          "t": "In a short visit, weeks of feelings come down to recall, and she says “I’m fine” again.",
           "m": true,
           "sm": true
          }
@@ -1658,7 +1662,7 @@
   "kids": [
    {
     "r": "h2",
-    "t": "What this project taught me?"
+    "t": "What this project taught me"
    },
    {
     "r": "p",

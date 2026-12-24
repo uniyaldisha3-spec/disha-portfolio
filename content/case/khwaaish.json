@@ -73,7 +73,7 @@
   "kids": [
    {
     "r": "p",
-    "t": "We looked at how people actually shop quick commerce.",
+    "t": "Two patterns we designed for.",
     "m": true,
     "lg": true
    },
@@ -133,6 +133,10 @@
       ]
      }
     ]
+   },
+   {
+    "r": "note",
+    "t": "Quotes are illustrative, not from interviews."
    }
   ]
  },
@@ -818,7 +822,7 @@
   "kids": [
    {
     "r": "h2",
-    "t": "What we’d improve next?"
+    "t": "What we’d improve next"
    },
    {
     "r": "row",
@@ -881,20 +885,20 @@
   "kids": [
    {
     "r": "h2",
-    "t": "What this project taught me?"
+    "t": "What this project taught me"
    },
    {
     "r": "row",
     "kids": [
      {
       "r": "p",
-      "t": "Designing for an agent is designing for delegation. The interface’s main job isn’t helping people find products; it’s helping them check and approve what the agent found.\n\nA small line like “₹12 cheaper here” did more for trust than any animation could.",
+      "t": "Designing for an agent is designing for delegation. The interface’s main job isn’t helping people find products; it’s helping them check and approve what the agent found.\n\nA small line like “₹12 cheaper here” explains a choice better than any animation could.",
       "m": false,
       "lg": true
      },
      {
       "r": "p",
-      "t": "Building the long v2 cart first was worth it. It showed which information earned a place on screen, and made the final version shorter without losing trust.\n\nThe best agent UX doesn’t hide the machine. It shows its reasoning and keeps the human in control.",
+      "t": "Building the long v2 cart first was worth it. It showed which information earned a place on screen, and made the final version shorter without hiding the reasons.\n\nThe best agent UX doesn’t hide the machine. It shows its reasoning and keeps the human in control.",
       "m": false,
       "lg": true
      }

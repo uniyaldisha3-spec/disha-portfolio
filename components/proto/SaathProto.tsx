@@ -29,7 +29,7 @@ export default function SaathProto({ mode }: { mode: Mode }) {
   const [rules, setRules] = useState(0);
   const [tick, setTick] = useState(0);
   const [started, setStarted] = useState(false);
-  const bal = useCount(1434210, screen === "home" ? tick : 0);
+  const bal = useCount(1914210, screen === "home" ? tick : 0);
 
   const reset = useCallback(() => { setScreen("home"); setRules(0); setStarted(false); setTick((t) => t + 1); }, []);
   const openScam = () => { setScreen("scam"); setRules(0); [1, 2, 3].forEach((n) => setTimeout(() => setRules((r) => Math.max(r, n)), 250 * n)); };
@@ -59,7 +59,7 @@ export default function SaathProto({ mode }: { mode: Mode }) {
           </div>
           <div className="sa-black">
             <div className="sa-cards">
-              <div className="sa-card a"><div className="sa-art" /><span className="sa-mini">Savings ··4471</span><b>₹1,84,210</b></div>
+              <div className="sa-card a"><div className="sa-art" /><span className="sa-mini">Savings ··4471</span><b>₹6,64,210</b></div>
               <div className="sa-card b"><div className="sa-art2" /><span className="sa-mini">Fixed deposits · 3</span><b>₹12,50,000</b></div>
             </div>
             <p className="sa-head">Needs you →</p>

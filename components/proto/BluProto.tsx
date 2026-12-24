@@ -369,8 +369,7 @@ export default function BluProto({ mode }: { mode: Mode }) {
                 <div className="sky"><small>Sleep</small><b>4h 10m</b></div>
                 <div className="green"><small>Check-in</small><b>Done</b></div>
               </div>
-              <p className="bl-logged">Logged: {(chips.length ? chips : ["Anxiety", "Fatigue"]).slice(0, 2).map((c) => <span key={c}>{c}</span>)}</p>
-              <p className="bl-small">{I.lock} Dee chooses what you see: mood, sleep, symptoms.</p>
+              <p className="bl-small">{I.lock} Dee chooses what you see: mood and sleep.</p>
             </div>
             <div className="bl-ask" data-t="ask">
               <div className="bl-ask-h"><Flower d={F8} fill="#fff" size={22}><b>D</b></Flower>Dee asked you · 10 min ago</div>

@@ -981,7 +981,7 @@
        },
        {
         "r": "p",
-        "t": "Opening straight on a knee model confused people: they didn’t know whose knee, or which side.",
+        "t": "Opening straight on a knee model gives no context: whose knee is it, and which side?",
         "m": true,
         "sm": true
        }
@@ -1712,7 +1712,7 @@
   "kids": [
    {
     "r": "h2",
-    "t": "What this project taught me?"
+    "t": "What this project taught me"
    },
    {
     "r": "p",

@@ -137,7 +137,7 @@
     "kids": [
      {
       "r": "p",
-      "t": "36% of older parents in India have at least one migrant child, and 35% live as empty nesters.",
+      "t": "36% of older parents in India have at least one child who has moved away, within India or abroad. 35% live as empty nesters.",
       "m": true,
       "sm": true
      },
@@ -228,6 +228,10 @@
       ]
      }
     ]
+   },
+   {
+    "r": "note",
+    "t": "Quotes are illustrative, written from proto-personas and published research. They are not from interviews."
    },
    {
     "r": "card",
@@ -1601,7 +1605,7 @@
         },
         {
          "r": "p",
-         "t": "A one-line headline on white, then a timestamped timeline on black: the debit, Papa opening the call check, his “No, help me”, and Neha’s 1930 call in progress.",
+         "t": "A one-line headline on white, then a timestamped timeline on black: the debit, Papa opening the payment alert, his “No, help me”, and Neha’s 1930 call in progress.",
          "m": true,
          "sm": true
         }
@@ -1977,11 +1981,11 @@
   "kids": [
    {
     "r": "h2",
-    "t": "What this project taught me?"
+    "t": "What this project taught me"
    },
    {
     "r": "p",
-    "t": "Dignity is a design decision. Every version that gave the child more control looked safer on paper and felt worse to parents, so the parent stayed in charge.",
+    "t": "Dignity is a design decision. Every version that gave the child more control looked safer on paper, but took a decision away from the parent, so the parent stayed in charge.",
     "m": true
    },
    {
