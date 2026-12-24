@@ -177,8 +177,6 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .board-intro p { font-size: 16px; line-height: 24px; letter-spacing: .32px; }
 .board-intro .soft { color: var(--c32); }
 .board-hint { margin-top: 10px; color: #c0392b; font-size: 15px; }
-.sketch-scatter { display: none; }
-.mobile-only-intro { display: none; }
 
 @media (max-width: 760px) {
   .container { width: calc(100% - 32px); }
@@ -190,13 +188,6 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
   .cs-block, .cs-overview, .cs-images, .cs-foot { padding-left: 20px; padding-right: 20px; }
   .cs-title { font-size: 30px; line-height: 40px; }
   .cs-proto.phone { height: 620px; }
-}
-@media (max-width: 760px), (pointer: coarse) {
-  .board { display: none; }
-  .sketch-scatter { --u: calc(100vw / 390); display: block; position: relative; overflow: hidden; margin-bottom: 40px; background-image: linear-gradient(rgb(var(--ink-rgb) / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--ink-rgb) / .05) 1px, transparent 1px); background-size: 40px 40px; }
-  .sketch-scatter .sketch { position: absolute; cursor: default; touch-action: auto; }
-  .mobile-only-intro { display: grid; padding: 130px 16px 32px; text-align: center; gap: 14px; font-family: var(--display); }
-  .mobile-only-intro h1 { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 

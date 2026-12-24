@@ -34,11 +34,21 @@
   .cs-proto.phone { height: min(620px, 168vw); }
   .demo-toggle { right: 8px; bottom: 8px; width: 36px; height: 36px; }
 
-  /* sketches */
-  .mobile-only-intro { padding: 84px 20px 20px; }
+  /* sketches: the same board as desktop, filling the screen */
+  .board-intro { padding: 76px 20px 8px; width: 100%; gap: 8px; } .board-intro h1 { font-size: 26px; } .board-intro p { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+  .wall.hive { -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
+  .board .wall { margin-bottom: 104px; } .hive-hint { display: none; }
+  .board::after { content: "Drag to explore · tap to open · hold to move"; position: absolute; inset: auto 0 78px; text-align: center; font-size: 12px; color: var(--c44); pointer-events: none; }
 }
 @media (hover: none) {
   /* a small icon in the corner of wide images; phone screens open on tap without a label over them */
   .cb-zoom-hint { top: auto; bottom: 8px; font-size: 0; gap: 0; padding: 9px; } .cb-zoom-hint svg { width: 14px; height: 14px; }
   .sc-stage:not(.wide) .cb-zoom-hint, .cb-shots:not(.wide):not(.bleed) .cb-zoom-hint { display: none; }
 }
+/* touch screens get the full-height board too */
+@media (max-width: 760px), (pointer: coarse) {
+  .board { height: 100svh; min-height: 560px; display: flex; flex-direction: column; } .board .wall { flex: 1; height: auto; min-height: 0; }
+  .hive-cell { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+}
+@media (min-width: 761px) and (pointer: coarse) { .board .wall { margin-bottom: 84px; } }
+@media (max-width: 760px) { [data-mode="dark"] .hive-cell .sk:is([src*="blu-face"], [src*="blu-tabbar"], [src*="blu-icons"], [src*="blu-how"]) { box-shadow: 0 0 0 4px #fff; } }

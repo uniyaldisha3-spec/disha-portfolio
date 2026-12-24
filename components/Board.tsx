@@ -38,35 +38,13 @@ const PIECES: Piece[] = [
   { src: "blu-noticed.webp", x: 1058, y: 2409, w: 345, kind: "ui", alt: "Blu noticed" },
 ];
 
-/* height ÷ width of each piece, used to lay out the phone version */
+/* height ÷ width of each piece */
 const AR: Record<string, number> = {"blu-ask.webp": 0.4911, "blu-breathe.webp": 1.0, "blu-cloud.webp": 0.7127, "blu-face.webp": 0.8735, "blu-how-are-you.webp": 0.288, "blu-icons.webp": 0.2268, "blu-noticed.webp": 0.5027, "blu-previsit.webp": 0.6732, "blu-tabbar.webp": 0.2123, "blu-watch.webp": 1.145, "blu-week.webp": 1.0613, "calendar.webp": 1.1265, "files.webp": 0.4511, "icon-blu.webp": 1.0, "lumen-rail.webp": 5.8, "lumen-session.webp": 1.2727, "lumen-status.webp": 0.1376, "lumen-toolbar.webp": 0.2251, "saath-alert.webp": 0.5622, "saath-fd.webp": 1.0583, "saath-offer-help.webp": 2.0865, "saath-savings.webp": 1.0583, "saath-timeline.webp": 0.9257, "motion.mp4": 0.5917};
 
-/* Phone layout: the same pieces in two tidy columns, nothing cut off at the edges,
-   on a 390-wide design scaled to the screen width. */
-const MW = 390;
 function jit(i: number, a: number, b: number) {
   const t = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
   return a + (b - a) * t;
 }
-function mobileLayout() {
-  const M = 16, G = 16, CW = (MW - M * 2 - G) / 2, cols = [24, 24];
-  const out: { p: Piece; x: number; y: number; w: number }[] = [], wide: Piece[] = [];
-  const isWide = (p: Piece) => p.kind === "video" || (AR[p.src] ?? 1) < 0.3; // wide strips and the clip take a whole row
-  const row = (p: Piece) => {
-    const w = Math.min(MW - M * 2, p.w), y = Math.max(...cols);
-    out.push({ p, x: (MW - w) / 2, y, w }); cols[0] = cols[1] = y + w * (AR[p.src] ?? 1) + 28;
-  };
-  PIECES.forEach((p, i) => {
-    if (isWide(p)) { if (i) wide.push(p); else row(p); return; }
-    const ar = AR[p.src] ?? 1, w = Math.min(CW, 300 / ar, p.w * 0.6), c = cols[0] <= cols[1] ? 0 : 1;
-    out.push({ p, x: M + c * (CW + G) + (CW - w) / 2, y: cols[c], w }); cols[c] += w * ar + 28;
-    if (wide.length && Math.abs(cols[0] - cols[1]) < 44) row(wide.shift()!); // only where both columns end level, so there are no holes
-  });
-  wide.forEach(row);
-  return { items: out, height: Math.max(...cols) + 24 };
-}
-const MOBILE = mobileLayout();
-
 function pieceNode(p: Piece, w: number | string) {
   return p.kind === "video" ? (
     <video className="sk sk-video" src={asset(`sketches/${p.src}`)} style={{ width: w }} autoPlay muted loop playsInline preload="metadata" aria-label={p.alt} />
@@ -136,13 +114,20 @@ export default function Board({ images, children }: { images?: string[]; childre
   const m = useRef({ x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, W: 1440, H: 600, down: false, moved: false, hold: false, id: "", px: 0, py: 0, lx: 0, ly: 0, lt: 0, ox: 0, oy: 0, off: {} as Record<string, { x: number; y: number }>, idleAt: 0 });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const small = () => m.current.W < Math.max(760, m.current.H * 1.2);
   const geo = () => {
+    // phones and upright tablets: one piece in the middle, its neighbours all around it
+    if (small()) {
+      const B = Math.min(m.current.W * 0.5, m.current.H * 0.38), gx = B * 1.06, gy = B * 0.98;
+      return { B, gx, gy, x0: -(COLS / 2 - 0.4) * gx, x1: ((COLS - 1) / 2 - 0.4) * gx, ly: ((ROWS - 1) / 2 - 0.35) * gy };
+    }
     const B = m.current.H * 0.34, gx = B * 1.2, gy = B * 1.12;
-    return { B, gx, gy, lx: Math.max(0, ((COLS - 0.5) * gx) / 2 - m.current.W * 0.3), ly: Math.max(0, ((ROWS - 1) * gy) / 2 - m.current.H * 0.18) };
+    const lx = Math.max(0, ((COLS - 0.5) * gx) / 2 - m.current.W * 0.3);
+    return { B, gx, gy, x0: -lx, x1: lx, ly: Math.max(0, ((ROWS - 1) * gy) / 2 - m.current.H * 0.18) };
   };
   const clampT = () => {
     const g = geo(), s = m.current;
-    s.tx = Math.max(-g.lx, Math.min(g.lx, s.tx));
+    s.tx = Math.max(g.x0, Math.min(g.x1, s.tx));
     s.ty = Math.max(-g.ly, Math.min(g.ly, s.ty));
   };
   // ease the nearest piece into the centre, like the Watch
@@ -163,6 +148,7 @@ export default function Board({ images, children }: { images?: string[]; childre
     const s = m.current;
     const fit = () => { s.W = el.clientWidth; s.H = el.clientHeight; };
     fit();
+    if (small()) { snap(); s.x = s.tx; s.y = s.ty; } // open with a piece in the centre
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     let raf = 0;
@@ -173,7 +159,7 @@ export default function Board({ images, children }: { images?: string[]; childre
         else if (s.idleAt && performance.now() - s.idleAt > 140) { snap(); s.idleAt = 0; }
       }
       s.x += (s.tx - s.x) * 0.16; s.y += (s.ty - s.y) * 0.16;
-      const g = geo(), cx = s.W / 2, cy = s.H / 2, R = Math.hypot(s.W / 2, s.H / 2) * 0.6;
+      const g = geo(), cx = s.W / 2, cy = s.H / 2, R = Math.hypot(s.W / 2, s.H / 2) * (small() ? 0.92 : 0.6);
       for (const c of CELLS) {
         const node = cells.current[c.p.src];
         if (!node) continue;
@@ -261,15 +247,6 @@ export default function Board({ images, children }: { images?: string[]; childre
           </button>
         </div>
       )}
-
-      {/* Phones: a scattered (not draggable) version of the board */}
-      <div className="sketch-scatter" style={{ height: `calc(var(--u) * ${Math.round(MOBILE.height)})` }}>
-        {MOBILE.items.map(({ p, x, y, w }) => (
-          <div key={p.src} className="sketch" style={{ left: `calc(var(--u) * ${Math.round(x)})`, top: `calc(var(--u) * ${Math.round(y)})` }}>
-            {pieceNode(p, `calc(var(--u) * ${Math.round(w)})`)}
-          </div>
-        ))}
-      </div>
     </>
   );
 }

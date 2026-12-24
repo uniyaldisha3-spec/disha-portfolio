@@ -13,7 +13,6 @@ export default function Sketches() {
   );
   return (
     <>
-      <section className="mobile-only-intro">{intro}</section>
       <Board images={sketchImages()}>
         <div className="board-intro">
           {intro}
