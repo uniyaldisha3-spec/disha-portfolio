@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 /* picks light or dark before the first paint */
-const MODE = `try{document.documentElement.dataset.mode=localStorage.getItem("du-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}`;
+const MODE = `try{document.documentElement.dataset.mode=localStorage.getItem("du-mode")||"light"}catch(e){}`;
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
