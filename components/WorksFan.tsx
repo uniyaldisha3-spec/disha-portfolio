@@ -20,8 +20,7 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
   const sec = useRef<HTMLElement>(null);
   useIso(() => {
     const S = sec.current!, R = document.documentElement, hero = document.querySelector<HTMLElement>("#main > .intro");
-    // phones and tablets get a normal page that simply scrolls
-    if (!hero || innerHeight < 560 || matchMedia("(prefers-reduced-motion: reduce), (max-width: 860px), (pointer: coarse)").matches) return;
+    if (!hero || innerHeight < 560 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const $ = (s: string) => S.querySelector<HTMLElement>(s)!;
     const cards = [...S.querySelectorAll<HTMLElement>(".fan-card")], box = $(".fan-box"), tag = $(".fan-box .cur-tag"), gap = $(".fan-gap"), cur = $(".fan-cur"), keys = $(".fan-keys");
     S.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }); // ready before the cards are dealt
@@ -32,7 +31,7 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
 
     const clean = () => { cards.forEach((e) => { e.style.cssText = ""; }); [box, gap, cur, keys].forEach((e) => { e.style.opacity = "0"; }); document.body.classList.remove("dealing"); };
     const paint = () => {
-      const n = c.length, FW = Math.min(vw - 72, Math.max(600, vw * 0.66), vh * 1.12, 1080), cw = FW * 0.42, cy = vh * 0.44, r = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
+      const n = c.length, FW = Math.min(vw - 72, Math.max(600, vw * 0.66), vh * 1.12, 1080), cw = FW * (vw < 760 ? 0.58 : 0.42), cy = vh * 0.44, r = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
       const spots: { x: number; y: number }[] = [];
       cards.forEach((el, i) => {
         const k = i - (n - 1) / 2, d = out(seg(t, DEAL + i * DEAL_EACH, DEAL + i * DEAL_EACH + DEAL_LEN)), e = inOut(seg(t, LAYOUT + i * 0.05, LAYOUT + i * 0.05 + LAYOUT_LEN));

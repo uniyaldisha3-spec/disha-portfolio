@@ -18,7 +18,6 @@ import "./canvas.css";
 import "./phone.css";
 import Shell from "@/components/Shell";
 import Footer from "@/components/Footer";
-import PhoneMotion from "@/components/PhoneMotion";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: MODE }} />
         <a className="skip" href="#main">Skip to content</a>
         <main id="main">{children}</main>
-        <PhoneMotion />
         <Footer />
         <Shell />
       </body>

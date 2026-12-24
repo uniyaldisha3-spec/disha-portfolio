@@ -3,22 +3,10 @@
   /* controls belong to the top of the page; they never sit on top of what you are reading */
   .mode-btn { position: absolute; top: 18px; right: 16px; box-shadow: none; }
   .case-x { position: absolute !important; top: 18px; left: 16px; box-shadow: none; }
-  .dock { transition: transform .3s cubic-bezier(.3,.7,.2,1); }
-  html[data-dock-away] .dock { transform: translate(-50%, calc(100% + 40px)); }
-  /* made for a mouse and a keyboard */
-  .dock .tool, .dock hr, .rogue-btn { display: none !important; }
   .lightbox { padding: 64px 12px 24px; } .lightbox img { max-height: calc(100svh - 96px); }
-  html[data-dock-away] .dock-menu { opacity: 0; pointer-events: none; }
 }
 @media (max-width: 760px) {
-  /* home: words first, then straight into the work */
-  .intro { height: auto; min-height: 0; padding: 30px 20px 44px; }
-  .intro-text { position: relative; left: auto; top: auto; transform: none; width: auto; pointer-events: auto; }
-  .intro-cta { margin-bottom: 0; }
-  .fo { pointer-events: none; touch-action: auto; }
-  .fo-bird { left: auto; right: 84px; top: 34px; } .fo-quest { right: 18px; top: 116px; }
-  .fo-record, .fo-bonsai { display: none; }
-  .works .grid { padding-top: 0; } .grid { row-gap: 36px; }
+  .grid { row-gap: 36px; }
   .works-page { padding-top: 84px; } .works-page header { gap: 8px; } .works-page .grid { padding-top: 32px; }
   .branding { padding: 56px 0 0; } .branding header { gap: 8px; } .branding .grid { padding-top: 24px; }
   .bigfoot { padding-top: 88px; padding-bottom: 110px; }
@@ -52,4 +40,3 @@
 }
 @media (min-width: 761px) and (pointer: coarse) { .board .wall { margin-bottom: 84px; } }
 @media (max-width: 760px) { [data-mode="dark"] .hive-cell .sk:is([src*="blu-face"], [src*="blu-tabbar"], [src*="blu-icons"], [src*="blu-how"]) { box-shadow: 0 0 0 4px #fff; } }
-@media (max-width: 860px), (pointer: coarse) { #main { overflow-x: clip; } }
