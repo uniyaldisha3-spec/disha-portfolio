@@ -68,7 +68,7 @@
          },
          {
           "r": "p",
-          "t": "An 11-screen prototype across three apps, a consent and escalation model, and a measurement plan, ready to test with five families.",
+          "t": "A 41-screen prototype across three apps, a consent and escalation model, and a measurement plan, ready to test with five families.",
           "m": false,
           "sm": true
          }
@@ -642,7 +642,7 @@
        },
        {
         "r": "p",
-        "t": "“Is this call real?” sits on every screen.",
+        "t": "“Is this call real?” is the first button on Home, one tap away.",
         "m": true,
         "sm": true
        }
@@ -1862,7 +1862,7 @@
        },
        {
         "r": "p",
-        "t": "“Is this call real?” is on every screen. One tap shows three plain checks and calls Riya or Saath while the caller is still on the line.",
+        "t": "“Is this call real?” is the first button on Home. One tap shows three plain checks and calls Riya or Saath while the caller is still on the line.",
         "m": true,
         "sm": true
        }

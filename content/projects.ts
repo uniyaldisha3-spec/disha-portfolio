@@ -113,10 +113,10 @@ export const projects: Project[] = [
       { label: "The problem", text: "Ageing parents in India manage money alone while their NRI children live abroad. Deadlines slip and scams land in the gap between calls." },
       { label: "What I designed", text: "One system, three views. A calm app for the parent; updates reach the child and a Saath money guide only with the parent’s say." },
       { label: "Key decisions", text: "One loud thing per screen · sharing per item · a pause before money moves · a receipt, not an alarm · a risk-ranked guide console" },
-      { label: "Outcome", text: "An 11-screen prototype across three apps, a consent and escalation model, and a measurement plan, ready to test with five families." },
+      { label: "Outcome", text: "A 41-screen prototype across three apps, a consent and escalation model, and a measurement plan, ready to test with five families." },
     ],
     links: [
-      { label: "View Figma prototype", href: "" },
+      { label: "View Figma file & prototype", href: "https://www.figma.com/design/eRKCRwVGjYyuvbkcpDrLoH/Saath-fintech?node-id=10-2" },
       { label: "Open coded version", href: "" },
     ],
     sections: [
