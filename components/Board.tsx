@@ -50,7 +50,7 @@ function pieceNode(p: Piece, w: number | string) {
     <video className="sk sk-video" src={asset(`sketches/${p.src}`)} style={{ width: w }} autoPlay muted loop playsInline preload="metadata" aria-label={p.alt} />
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={`sk sk-${p.kind}`} style={{ width: w, ...(p.r ? { borderRadius: p.r } : {}) }} src={asset(`sketches/${p.src}`)} alt={p.alt} loading="lazy" draggable={false} />
+    <img className={`sk sk-${p.kind}`} style={{ width: w, aspectRatio: `1 / ${AR[p.src] ?? 1}`, ...(p.r ? { borderRadius: p.r } : {}) }} src={asset(`sketches/${p.src}`)} alt={p.alt} draggable={false} />
   );
 }
 
