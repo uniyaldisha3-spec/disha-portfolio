@@ -151,7 +151,7 @@
 .kh-rnd { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid #e7e3dc; display: grid; place-items: center; color: #141414; }
 .pt-ic { flex: none; display: block; }
 .kh-go, .kh-add { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-.kh-ai i { margin-top: 1px; }
+.kh-ai i { margin-top: 1px; flex: none; }
 .kh-ghead .r { display: inline-flex; align-items: center; gap: 3px; }
 .pt-phone.kh .kh-go, .pt-phone.kh .kh-add { color: #fff; font-weight: 600; }
 .kh-cmp .kh-app { justify-self: start; }
