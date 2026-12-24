@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "khwaaish",
     trim: 0.055,
-    client: "Agentic grocery cart", // TODO: add year: "2025"
+    client: "Agentic grocery cart · Product Design Intern, Jun – Aug 2026. Designed the cart and checkout, built by the Khwaaish team.", // TODO: add year: "2025"
     name: "Khwaaish",
     category: "AI commerce",
     kicker: "Agentic grocery cart · iOS & Android",
