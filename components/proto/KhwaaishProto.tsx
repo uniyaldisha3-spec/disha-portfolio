@@ -2,6 +2,7 @@
 import { useCallback, useState } from "react";
 import { Mode, Phone, Stage, useAutoplay } from "./Engine";
 import { asset } from "./asset";
+import { Icon } from "./Icon";
 
 const BRANDS = ["ACT II", "Popz", "4700 BC", "Other brand"];
 const ZEPTO = [
@@ -42,11 +43,16 @@ export default function KhwaaishProto({ mode }: { mode: Mode }) {
     <Stage mode={mode} demo={demo}>
       <div className="pt-bg kh" />
       <Phone className="kh">
-        <div className="kh-bar"><span>≡</span><b className="kh-logo">khwaa<i>*</i>sh</b><span>◯</span></div>
+        <div className="kh-bar">
+          <span className="kh-rnd"><Icon name="menu" size={13} /></span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="kh-logo" src={asset("proto/khwaaish-logo.svg")} alt="Khwaaish" />
+          <span className="kh-rnd"><Icon name="user" size={13} /></span>
+        </div>
 
         <div className={`pt-view top ${screen === "brands" ? "in" : "out-left"}`}>
           <span className="kh-chip">Deliver to Home, Kothrud</span>
-          <p className="kh-ai"><i>✦</i>Address confirmed. Which popcorn brands do you like? I’ll compare them on Zepto and Instamart.</p>
+          <p className="kh-ai"><i><Icon name="agent" size={13} /></i>Address confirmed. Which popcorn brands do you like? I’ll compare them on Zepto and Instamart.</p>
           <div className="kh-q" data-t="brandq">
             <div className="kh-steps"><span>STEP 2 OF 2</span><i /><i /></div>
             <p className="kh-h">Which brands do you like?</p>
@@ -54,31 +60,31 @@ export default function KhwaaishProto({ mode }: { mode: Mode }) {
             <div className="kh-grid">
               {BRANDS.map((b) => (
                 <button key={b} data-t={`b-${b}`} className={sel.includes(b) ? "on" : ""} onClick={() => toggle(b)}>
-                  {b}<span>{sel.includes(b) ? "✓" : ""}</span>
+                  {b}<span>{sel.includes(b) && <Icon name="check" size={9} w={3} />}</span>
                 </button>
               ))}
             </div>
             <div className="kh-row">
               <span className="kh-sel">{sel.length} brand{sel.length === 1 ? "" : "s"} selected</span>
-              <button data-t="continue" className="kh-go" disabled={!sel.length} onClick={go}>Continue →</button>
+              <button data-t="continue" className="kh-go" disabled={!sel.length} onClick={go}>Continue <Icon name="arrow" size={12} /></button>
             </div>
           </div>
-          <div className="kh-ask">+ <span>Ask me anything…</span></div>
+          <div className="kh-ask"><Icon name="plus" size={13} /><span>Ask me anything…</span><Icon name="mic" size={13} /></div>
         </div>
 
         <div className={`pt-view top ${screen === "thinking" ? "in" : screen === "brands" ? "out-right" : "out-left"}`}>
-          <p className="kh-ai"><i>✦</i>Checking Zepto and Instamart for your 5 items…</p>
+          <p className="kh-ai"><i><Icon name="agent" size={13} /></i>Checking Zepto and Instamart for your 5 items…</p>
           <div className="kh-dots"><i /><i /><i /></div>
           <div className="kh-skel"><i /><i /><i /></div>
         </div>
 
         <div className={`pt-view top kh-cart ${screen === "cart" ? "in" : "out-right"}`}>
-          <p className="kh-ai"><i>✦</i>I split your cart across 2 apps. You save ₹27 versus ordering everything from one.</p>
+          <p className="kh-ai"><i><Icon name="agent" size={13} /></i>I split your cart across 2 apps. You save ₹27 versus ordering everything from one.</p>
           <div className="kh-tabs">{["Best value", "Zepto only", "Instamart only"].map((t, i) => (
             <button key={t} className={tab === i ? "on" : ""} onClick={() => setTab(i)}>{t}</button>))}</div>
           {[{ app: "Zepto", cls: "z", items: ZEPTO, time: "11 min", sub: 344, mrp: 406 }, { app: "Instamart", cls: "m", items: INSTA, time: "13 min", sub: 185, mrp: 196 }].map((g) => (
             <div key={g.app} className="kh-group" data-t={g.cls === "z" ? "zgroup" : undefined}>
-              <div className="kh-ghead"><span className={`kh-app ${g.cls}`}>{g.app}</span><small>{g.items.length} items</small><small className="r">◷ {g.time}</small></div>
+              <div className="kh-ghead"><span className={`kh-app ${g.cls}`}>{g.app}</span><small>{g.items.length} items</small><small className="r"><Icon name="clock" size={9} />{g.time}</small></div>
               {g.items.map((it) => (
                 <button key={it.n} className="kh-item" data-t={"t" in it ? it.t : undefined} onClick={() => setSheet(true)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -92,20 +98,20 @@ export default function KhwaaishProto({ mode }: { mode: Mode }) {
           ))}
           <div className="kh-foot" data-t="foot">
             <span><small>Total from 2 apps · 5 items</small><b>₹529</b><em>You save ₹27</em></span>
-            <button className="kh-add">{added ? "Added ✓" : "Add both →"}</button>
+            <button className="kh-add">{added ? <>Added <Icon name="check" size={12} /></> : <>Add both <Icon name="arrow" size={12} /></>}</button>
           </div>
         </div>
 
         <div className={`kh-scrim${sheet ? " show" : ""}`} onClick={() => setSheet(false)} />
         <div className={`kh-sheet${sheet ? " show" : ""}`}>
           <div className="kh-grab" />
-          <div className="kh-row"><span><b>Compare prices</b><small>I checked 2 apps for this item</small></span><button onClick={() => setSheet(false)}>✕</button></div>
+          <div className="kh-row"><span><b>Compare prices</b><small>I checked 2 apps for this item</small></span><button onClick={() => setSheet(false)} aria-label="Close"><Icon name="close" size={11} /></button></div>
           <div className="kh-prod">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("proto/maggi.webp")} alt="" /><span><b>Maggi Instant Noodles</b><small>4 × 70 g</small></span>
           </div>
           <div className="kh-cmp" data-t="cmp">
-            <div className="best"><span className="kh-app z">Zepto</span><b>₹56 <em>Best price</em></b><small>11 min delivery</small><i>✓</i></div>
+            <div className="best"><span className="kh-app z">Zepto</span><b>₹56 <em>Best price</em></b><small>11 min delivery</small><i><Icon name="check" size={9} w={3} /></i></div>
             <div><span className="kh-app m">Instamart</span><b>₹60</b><small>13 min delivery</small></div>
           </div>
           <div className="kh-table">
@@ -113,7 +119,7 @@ export default function KhwaaishProto({ mode }: { mode: Mode }) {
             <span>Arrives in</span><b className="g">11 min</b><b>13 min</b>
             <span>Stock</span><b className="g">In stock</b><b>In stock</b>
           </div>
-          <p className="kh-verdict">✦ Zepto is ₹4 cheaper and 2 minutes faster.</p>
+          <p className="kh-verdict"><Icon name="agent" size={12} />Zepto is ₹4 cheaper and 2 minutes faster.</p>
           <button data-t="add" className="kh-add wide" onClick={add}>Keep from Zepto · ₹56</button>
         </div>
         <div className={`pt-toast${added ? " show" : ""}`}>Maggi stays with Zepto</div>
