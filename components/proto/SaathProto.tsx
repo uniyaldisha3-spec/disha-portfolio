@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Mode, Phone, Stage, useAutoplay } from "./Engine";
+import { Icon } from "./Icon";
 
 const RULES = [
   "Police, CBI or RBI never ask for money on a call",
@@ -48,13 +49,13 @@ export default function SaathProto({ mode }: { mode: Mode }) {
       <Phone className="saath">
         <div className={`pt-view ${screen === "home" ? "in" : "out-left"}`}>
           <div className="sa-white">
-            <div className="sa-top"><span className="sa-av">RV</span><span className="sa-greet">Good evening<br /><b>Ramesh ji.</b></span><span className="sa-icons">◌ ◔ ⊞</span></div>
+            <div className="sa-top"><span className="sa-av">RV</span><span className="sa-greet">Good evening<br /><b>Ramesh ji.</b></span><span className="sa-icons"><Icon name="shield" size={15} w={1.6} /><Icon name="bell" size={15} w={1.6} /><Icon name="apps" size={15} w={1.6} /></span></div>
             <p className="sa-mini">Money in my accounts</p>
             <p className="sa-bal" data-t="bal">{inr(bal)}</p>
             <div className="sa-pills">
-              <button data-t="callcheck" onClick={openScam}>⛉ Call check</button>
-              <button>▤ Pay bill</button>
-              <button className="sq">⊞</button>
+              <button data-t="callcheck" onClick={openScam}><Icon name="shield" size={12} w={1.8} />Call check</button>
+              <button><Icon name="bill" size={12} w={1.8} />Pay bill</button>
+              <button className="sq" aria-label="More"><Icon name="apps" size={12} w={1.8} /></button>
             </div>
           </div>
           <div className="sa-black">
@@ -62,27 +63,27 @@ export default function SaathProto({ mode }: { mode: Mode }) {
               <div className="sa-card a"><div className="sa-art" /><span className="sa-mini">Savings ··4471</span><b>₹6,64,210</b></div>
               <div className="sa-card b"><div className="sa-art2" /><span className="sa-mini">Fixed deposits · 3</span><b>₹12,50,000</b></div>
             </div>
-            <p className="sa-head">Needs you →</p>
+            <p className="sa-head">Needs you <Icon name="arrow" size={12} w={1.7} /></p>
             <div className="sa-task" data-t="task">
-              <span className="sa-doc">▢</span>
+              <span className="sa-doc"><Icon name="doc" size={13} w={1.7} /></span>
               <span><b>Life certificate</b><small>Due 30 Nov · 14 days left</small></span>
-              <button data-t="start" className={started ? "done" : ""} onClick={() => setStarted(true)}>{started ? "Started ✓" : "Start"}</button>
+              <button data-t="start" className={started ? "done" : ""} onClick={() => setStarted(true)}>{started ? <>Started <Icon name="check" size={11} /></> : "Start"}</button>
             </div>
-            <p className="sa-head">Family →</p>
+            <p className="sa-head">Family <Icon name="arrow" size={12} w={1.7} /></p>
             <div className="sa-fam"><span><i>R</i>Riya</span><span><i className="n">N</i>Neha</span></div>
           </div>
         </div>
 
         <div className={`pt-view sa-scam ${screen === "scam" ? "in" : screen === "home" ? "out-right" : "out-left"}`}>
-          <div className="sa-top dark"><span className="sa-x" onClick={() => setScreen("home")}>✕</span><span className="sa-only">Only you can see this</span></div>
+          <div className="sa-top dark"><span className="sa-x" onClick={() => setScreen("home")}><Icon name="close" size={12} /></span><span className="sa-only">Only you can see this</span></div>
           <p className="sa-h">Is this call real?</p>
           <p className="sa-mini">Take your time. A real officer will never rush you.</p>
           <ol data-t="rules">
             {RULES.map((r, i) => <li key={r} className={rules > i ? "in" : ""}><span>{i + 1}</span>{r}</li>)}
           </ol>
-          <p className="sa-head">Talk to someone first →</p>
-          <div className="sa-fam dark"><span><i>R</i>Riya</span><span><i className="n">N</i>Neha</span><span className="red">☏ 1930</span></div>
-          <button data-t="riya" className="sa-call" onClick={() => setScreen("calling")}>☏ Call Riya now</button>
+          <p className="sa-head">Talk to someone first <Icon name="arrow" size={12} w={1.7} /></p>
+          <div className="sa-fam dark"><span><i>R</i>Riya</span><span><i className="n">N</i>Neha</span><span className="red"><Icon name="phone" size={11} />1930</span></div>
+          <button data-t="riya" className="sa-call" onClick={() => setScreen("calling")}><Icon name="phone" size={13} />Call Riya now</button>
         </div>
 
         <div className={`pt-view sa-calling ${screen === "calling" ? "in" : "out-right"}`}>

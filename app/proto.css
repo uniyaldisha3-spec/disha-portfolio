@@ -100,7 +100,12 @@
 .sa-av { width: 30px; height: 30px; border-radius: 50%; background: #f0f0f0; display: grid; place-items: center; font-size: 10px; font-weight: 600; }
 .sa-greet { font-size: 10.5px; line-height: 1.25; color: #444; }
 .sa-greet b { color: #111; font-weight: 500; }
-.sa-icons { margin-left: auto; letter-spacing: 4px; font-size: 13px; }
+.sa-icons { margin-left: auto; display: flex; gap: 9px; }
+.sa-pills button, .sa-call, .sa-task button, .sa-head { display: flex; align-items: center; gap: 5px; }
+.sa-call { justify-content: center; }
+.pt-phone.saath .sa-call { color: #111; }
+.sa-task small { white-space: nowrap; }
+.sa-task button { flex: none; }
 .sa-mini { font-size: 10px; color: #8a8a8a; }
 .sa-bal { font-size: 27px; font-weight: 400; letter-spacing: -.03em; margin: 2px 0 12px; font-variant-numeric: tabular-nums; }
 .sa-pills { display: flex; gap: 6px; }
