@@ -888,7 +888,7 @@
     "kids": [
      {
       "r": "p",
-      "t": "Designing for an agent is designing for delegation. The interface’s main job isn’t helping people find products; it’s helping them check and approve what the agent found.\n\nA small line like “₹12 cheaper here” did more for trust than any animation could.",
+      "t": "Designing for an agent is designing for delegation. The interface’s main job isn’t helping people find products; it’s helping them check and approve what the agent found.\n\nA small line like “₹12 cheaper here” explains a choice better than any animation could.",
       "m": false,
       "lg": true
      },
