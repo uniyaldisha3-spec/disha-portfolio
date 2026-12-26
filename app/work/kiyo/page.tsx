@@ -39,7 +39,6 @@ const pairs = (pre: string, what: string): Item[] =>
 
 const content: Item[] = [
   { k: "loop", id: "ky-tin", src: "anim_tins" },
-  { k: "loop", src: "anim_logo" },
   ...pairs("tin_", "tin"),
   { k: "pair", items: [["flatlay_t", "Kiyo tins seen from above"], ["stacked_t", "Two Kiyo tins stacked"]] },
 
