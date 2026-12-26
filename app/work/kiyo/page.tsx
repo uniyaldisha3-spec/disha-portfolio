@@ -42,7 +42,7 @@ const F = [
 const content: Item[] = [
   { k: "loop", id: "ky-tin", src: "anim_tins", cap: "One tin, six oolongs. Only the seal changes." },
   { k: "quote", t: "Kiyo comes from 浄, meaning pure, clean and sacred. The tin keeps that quiet: brushed silver, an embossed mark and one small seal of colour." },
-  { k: "full", src: "tins_range", alt: "The six Kiyo tins", cap: "The range. The wordmark, the side text and the steeping line are embossed into the metal." },
+  { k: "loop", src: "anim_logo", cap: "The mark: a cup, a terraced field and a bowl, resolved into four letters." },
   { k: "three", nat: true, items: F.slice(0, 3).map(([s, n]) => ({ src: `tin_${s}`, alt: `${n} Oolong tin`, cap: `${n} Oolong` })) },
   { k: "three", nat: true, items: F.slice(3).map(([s, n]) => ({ src: `tin_${s}`, alt: `${n} Oolong tin`, cap: n === "Heritage Roast" ? n : `${n} Oolong` })) },
   { k: "pair", tall: true, items: [
@@ -50,16 +50,10 @@ const content: Item[] = [
     { src: "stacked", alt: "Two Kiyo tins stacked", cap: "The seal bridges the lid and the body. Break it to open the tin." },
   ] },
 
-  { k: "loop", id: "ky-identity", src: "anim_logo", cap: "The mark: a cup, a terraced field and a bowl, resolved into four letters." },
-  { k: "nat", src: "name", alt: "Kiyo means purity", cap: "Kiyo is a Japanese word for spiritual cleanliness and sacred spaces." },
-  { k: "nat", src: "refs", alt: "Gaiwan, terrace and stillness combine into the Kiyo mark", cap: "Cup, terrace and stillness, reduced to one quiet seal." },
-  { k: "nat", src: "wordmark", alt: "The Kiyo wordmark", cap: "The wordmark. Four letters locked into a 2 × 2 block." },
-  { k: "nat", src: "type", alt: "Ubuntu Mono and Outfit type specimens", cap: "Ubuntu Mono for the wordmark and labels, Outfit for running text." },
 
   { k: "loop", id: "ky-colour", src: "anim_colour", cap: "Six oolongs, six colours." },
   { k: "quote", t: "Each oolong gets one bold colour, and that colour lives only on the seal. Everything else stays silver." },
   { k: "flavours" },
-  { k: "nat", src: "icons", alt: "Six flower pictograms, one per flavour", cap: "Each flavour is drawn as its flower." },
 
   { k: "loop", id: "ky-refill", src: "anim_refills", cap: "The refill. One washi pouch, six dyed flaps." },
   { k: "quote", t: "Keep the tin, refill the leaf. The refill is washi paper, its flap dyed the colour of the tea inside." },
