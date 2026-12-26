@@ -1,45 +1,19 @@
-/* Kiyo: reuses the Baro Masa studio layout (../baro-masa/baro.css).
-   Frames keep their own proportions; the flavour picker and the post strip are Kiyo-only. */
-.bm-nat img { aspect-ratio: auto; }
-.bm-three.nat img, .bm-pair.nat img { aspect-ratio: auto; }
-.ky .bm-pair.tall img { aspect-ratio: 3 / 4; }
+/* Kiyo: the Baro Masa studio layout (../baro-masa/baro.css), with every image at its
+   own proportions so nothing is cropped. The social wall is the one Kiyo-only block. */
+.ky .bm-work img { aspect-ratio: auto !important; height: auto; }
+.ky .bm-pair, .ky .bm-three { align-items: start; }
 
-/* images rise in as they scroll into view, where the browser supports it */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ky .bm-work img, .ky .bm-quote p { animation: ky-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-  }
-}
-@keyframes ky-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
-
-/* flavour picker */
-.ky-fl { --c: #24aa5c; display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--gx); align-items: stretch; background: color-mix(in srgb, var(--c) 9%, #f6f6f4); transition: background .6s ease; }
-.ky-fl-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
-.ky-fl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; animation: none !important; }
-.ky-fl-img img.on { opacity: 1; }
-.ky-fl-side { display: flex; flex-direction: column; justify-content: center; padding: 40px 40px 40px 24px; }
-.ky-fl-no { font: 13px/16px ui-monospace, "Ubuntu Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--c56); margin: 0 0 16px; }
-.ky-fl h3 { font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; animation: ky-in .5s ease both; }
-.ky-fl h3 span { display: block; font-size: 22px; font-weight: 400; color: var(--c56); margin-top: 10px; letter-spacing: 0; }
-.ky-fl-notes { font-size: 19px; line-height: 25px; margin: 24px 0 32px; }
-.ky-fl-sw { display: flex; gap: 10px; }
-.ky-fl-sw button { width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; padding: 0; outline-offset: 3px; transition: transform .2s ease, box-shadow .2s ease; }
-.ky-fl-sw button[aria-selected="true"] { transform: scale(1.18); box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 3px var(--ink); }
-.ky-fl-hint { font-size: 13px; color: var(--c56); margin: 14px 0 0; }
-@keyframes ky-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-/* post strip */
-.ky-reel { overflow: hidden; margin: 0 calc(var(--m) * -1); }
-.ky-reel-track { display: flex; gap: var(--gx); width: max-content; animation: ky-drift 60s linear infinite; }
-.ky-reel:hover .ky-reel-track { animation-play-state: paused; }
-.ky-reel img { width: 340px !important; height: auto; aspect-ratio: 4 / 5; animation: none !important; }
-.ky-reel-fig figcaption { margin-top: 4px; }
-@keyframes ky-drift { to { transform: translateX(calc(-50% - var(--gx) / 2)); } }
-@media (prefers-reduced-motion: reduce) { .ky-reel { overflow-x: auto; } .ky-reel-track { animation: none; } }
-
+/* social wall: columns of posts and photos drifting in opposite directions */
+.ky-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gx); height: min(90vh, 920px); overflow: hidden; background: #111; }
+.ky-col { overflow: hidden; }
+.ky-col-track { display: flex; flex-direction: column; gap: var(--gx); animation: ky-up var(--d, 50s) linear infinite; }
+.ky-col.down .ky-col-track { animation-name: ky-down; }
+.ky-wall:hover .ky-col-track { animation-play-state: paused; }
+.ky .ky-wall img { width: 100%; height: auto; display: block; }
+@keyframes ky-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - var(--gx) / 2)); } }
+@keyframes ky-down { from { transform: translateY(calc(-50% - var(--gx) / 2)); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ky-col-track { animation: none; } }
 @media (max-width: 760px) {
-  .ky-fl { grid-template-columns: 1fr; }
-  .ky-fl-side { padding: 20px 16px 28px; }
-  .ky-fl h3 { font-size: 36px; }
-  .ky-reel img { width: 240px !important; }
+  .ky-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 110vw; }
+  .ky-col:nth-child(n+3) { display: none; }
 }

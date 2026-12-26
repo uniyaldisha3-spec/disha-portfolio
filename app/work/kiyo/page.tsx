@@ -7,14 +7,13 @@ import CaseNav from "@/components/CaseNav";
 import BuiltWith from "@/components/BuiltWith";
 import CoverVideo from "@/components/CoverVideo";
 import BaroAbout from "@/components/BaroAbout";
-import KiyoFlavours from "@/components/KiyoFlavours";
-import KiyoReel from "@/components/KiyoReel";
+import KiyoWall from "@/components/KiyoWall";
 import "../baro-masa/baro.css";
 import "./kiyo.css";
 
 /* Kiyo: oolong tea identity and packaging, in the Baro Masa studio layout.
-   Each chapter opens with a loop; the colour chapter has a flavour picker and the
-   social posts run as a strip. Media lives in public/work/kiyo/. */
+   Each chapter opens with a loop; the social posts end the page as a moving wall.
+   Media lives in public/work/kiyo/. */
 
 const P = "/work/kiyo/";
 const p = getBrand("kiyo")!;
@@ -29,56 +28,66 @@ type Img = { src: string; alt: string; cap?: string };
 type Item =
   | { k: "loop"; id?: string; src: string; cap: string }
   | { k: "quote"; t: string }
-  | { k: "flavours" }
-  | { k: "reel"; id?: string; cap: string }
-  | ({ k: "full" | "full43" | "nat"; id?: string } & Img)
-  | { k: "pair" | "three"; tall?: boolean; nat?: boolean; items: Img[]; cap?: string };
+  | { k: "wall"; id?: string; cap: string }
+  | ({ k: "nat"; id?: string } & Img)
+  | { k: "pair" | "three"; items: Img[]; cap?: string };
 
 const F = [
   ["lily", "Lily"], ["jas", "Jasmine"], ["osm", "Osmanthus"],
   ["sak", "Sakura"], ["bpea", "Butterfly Pea"], ["roast", "Heritage Roast"],
 ] as const;
+const three = (pre: string, a: number, b: number, cap?: (n: string) => string) =>
+  ({ k: "three" as const, items: F.slice(a, b).map(([s, n]) => ({ src: `${pre}${s}`, alt: n, cap: cap?.(n) })) });
 
+/* Every chapter keeps one rhythm: loop, quote, then the work at its own proportions.
+   Images only sit side by side when they share a shape, so nothing is cropped. */
 const content: Item[] = [
   { k: "loop", id: "ky-tin", src: "anim_tins", cap: "One tin, six oolongs. Only the seal changes." },
   { k: "quote", t: "Kiyo comes from 浄, meaning pure, clean and sacred. The tin keeps that quiet: brushed silver, an embossed mark and one small seal of colour." },
   { k: "loop", src: "anim_logo", cap: "The mark: a cup, a terraced field and a bowl, resolved into four letters." },
-  { k: "three", nat: true, items: F.slice(0, 3).map(([s, n]) => ({ src: `tin_${s}`, alt: `${n} Oolong tin`, cap: `${n} Oolong` })) },
-  { k: "three", nat: true, items: F.slice(3).map(([s, n]) => ({ src: `tin_${s}`, alt: `${n} Oolong tin`, cap: n === "Heritage Roast" ? n : `${n} Oolong` })) },
-  { k: "pair", tall: true, items: [
+  three("tin_", 0, 3, (n) => `${n} Oolong`),
+  three("tin_", 3, 6, (n) => (n === "Heritage Roast" ? n : `${n} Oolong`)),
+  { k: "pair", items: [
     { src: "flatlay", alt: "Kiyo tins packed tightly, seen from above", cap: "Seen from above, the seals do the sorting." },
     { src: "stacked", alt: "Two Kiyo tins stacked", cap: "The seal bridges the lid and the body. Break it to open the tin." },
   ] },
 
-
   { k: "loop", id: "ky-colour", src: "anim_colour", cap: "Six oolongs, six colours." },
   { k: "quote", t: "Each oolong gets one bold colour, and that colour lives only on the seal. Everything else stays silver." },
-  { k: "flavours" },
+  { k: "nat", src: "page_range", alt: "The six tins with an introduction to oolong", cap: "What’s an oolong? The range on one page." },
+  three("page_", 0, 3),
+  { ...three("page_", 3, 6), cap: "One page per flavour: the name in English and Chinese, the tasting notes and the steeping line." },
 
   { k: "loop", id: "ky-refill", src: "anim_refills", cap: "The refill. One washi pouch, six dyed flaps." },
   { k: "quote", t: "Keep the tin, refill the leaf. The refill is washi paper, its flap dyed the colour of the tea inside." },
-  { k: "full", src: "refills_range", alt: "The six refill pouches", cap: "No seal on the refill. The flap carries the colour." },
-
-  { k: "full", id: "ky-flavours", src: "page_range", alt: "The six tins with an introduction to oolong", cap: "What’s an oolong? The range, explained in one page." },
-  { k: "three", nat: true, items: F.slice(0, 3).map(([s, n]) => ({ src: `page_${s}`, alt: `${n} flavour page` })) },
-  { k: "three", nat: true, items: F.slice(3).map(([s, n]) => ({ src: `page_${s}`, alt: `${n} flavour page` })), cap: "One page per flavour: the name in English and Chinese, the tasting notes and the steeping line." },
+  three("refill_", 0, 3),
+  { ...three("refill_", 3, 6), cap: "No seal on the refill. The flap carries the colour." },
 
   { k: "loop", id: "ky-gift", src: "anim_gift", cap: "The gift box, in the colour of the flavour." },
   { k: "quote", t: "The gift box holds the tin, a free refill and samples of the other five flavours. The brand leads on the front; the flavour names the box." },
-  { k: "three", nat: true, items: F.slice(0, 3).map(([s, n]) => ({ src: `gift_${s}`, alt: `${n} gift box` })) },
-  { k: "three", nat: true, items: F.slice(3).map(([s, n]) => ({ src: `gift_${s}`, alt: `${n} gift box` })) },
+  three("gift_", 0, 3),
+  three("gift_", 3, 6),
 
-  { k: "full43", id: "ky-samples", src: "tasting_set", alt: "The limited tasting set, drawer open", cap: "The limited tasting set. Six miniature tins in a blind-embossed drawer." },
-  { k: "pair", nat: true, items: [
+  { k: "loop", id: "ky-samples", src: "anim_samples", cap: "The samples. A limited tasting set, and sachets with every order." },
+  { k: "quote", t: "Samples come two ways: a limited set of six miniature tins, and five small washi sachets with every order." },
+  { k: "pair", items: [
     { src: "tasting_close", alt: "Close-up of the miniature tins", cap: "Every Kiyo oolong, in miniature." },
     { src: "post_9", alt: "The tasting set post" },
   ] },
-  { k: "pair", nat: true, items: [
+  { k: "pair", items: [
+    { src: "tasting_set", alt: "The limited tasting set, drawer open", cap: "The limited tasting set. Six miniature tins in a blind-embossed drawer." },
     { src: "sachets", alt: "Five small washi tasting sachets", cap: "Tasting sachets. Five grams, one pot." },
-    { src: "samples_box", alt: "The tasting samples box", cap: "The samples box that comes with every order." },
   ] },
+  { k: "nat", src: "samples_box", alt: "The tasting samples box", cap: "The samples box that comes with every order." },
 
-  { k: "reel", id: "ky-social", cap: "Social. Each post takes the voice of a menu card: one drink, one flavour, one quiet frame." },
+  { k: "wall", id: "ky-social", cap: "Social. Each post reads like a menu card: one drink, one flavour, one quiet frame." },
+];
+
+const WALL = [
+  ["post_1", "tasting_close", "post_5", "gift_lily"],
+  ["post_2", "stacked", "post_6", "page_bpea"],
+  ["post_3", "post_7", "refill_sak", "post_9"],
+  ["post_4", "flatlay", "post_8", "gift_osm"],
 ];
 
 const Pic = ({ src, alt }: { src: string; alt: string }) => (
@@ -97,12 +106,10 @@ function Block({ it }: { it: Item }) {
       );
     case "quote":
       return <blockquote className="bm-quote"><p>“{it.t}”</p></blockquote>;
-    case "flavours":
-      return <KiyoFlavours base={P} />;
-    case "reel":
+    case "wall":
       return (
-        <figure className="bm-fig bm-loop ky-reel-fig" id={it.id ? `c${it.id}` : undefined}>
-          <KiyoReel base={P} n={9} />
+        <figure className="bm-fig bm-loop" id={it.id ? `c${it.id}` : undefined}>
+          <KiyoWall base={P} cols={WALL} />
           <figcaption>{it.cap}</figcaption>
         </figure>
       );
@@ -110,7 +117,7 @@ function Block({ it }: { it: Item }) {
     case "three":
       return (
         <div className="bm-group">
-          <div className={`bm-${it.k}${it.tall ? " tall" : ""}${it.nat ? " nat" : ""}`}>
+          <div className={`bm-${it.k} nat`}>
             {it.items.map((x) => (
               <figure className="bm-fig" key={x.src}><Pic src={x.src} alt={x.alt} />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>
             ))}
