@@ -11,9 +11,10 @@ import KiyoWall from "@/components/KiyoWall";
 import "../baro-masa/baro.css";
 import "./kiyo.css";
 
-/* Kiyo: oolong tea identity and packaging, in the Baro Masa studio layout.
-   Each chapter opens with a loop; the social posts end the page as a moving wall.
-   Media lives in public/work/kiyo/. */
+/* Kiyo: oolong tea identity and packaging, presented like Pentagram's Kyong Park Prize:
+   every frame is a prepared board on one warm white ground (objects laid out on it),
+   full-width 16:9 or a pair of portraits, no captions. Boards are built in
+   kiyo/kp/boards.py; media lives in public/work/kiyo/. */
 
 const P = "/work/kiyo/";
 const p = getBrand("kiyo")!;
@@ -24,37 +25,30 @@ export const metadata: Metadata = {
   openGraph: { title: p.name, images: [`${P}cover.webp`] },
 };
 
-/* LenLen's rhythm (wide frame, then smaller groups, no captions), but every image is shown
-   whole at its own proportions: nothing cropped, nothing enlarged past what it needs.
-   Sets of six sit three to a row so a whole range reads at a glance. */
 type Item =
   | { k: "loop"; id?: string; src: string }
   | { k: "wide"; src: string; alt: string }
-  | { k: "pair" | "row"; items: [string, string][] };
+  | { k: "pair"; items: [string, string][] }
+  | { k: "wall"; id?: string };
 
-const F = [["lily", "Lily"], ["jas", "Jasmine"], ["osm", "Osmanthus"], ["sak", "Sakura"], ["bpea", "Butterfly Pea"], ["roast", "Heritage Roast"]] as const;
-const rows = (pre: string, what: string): Item[] =>
-  [0, 3].map((i) => ({ k: "row", items: F.slice(i, i + 3).map(([s, n]) => [`${pre}${s}`, `${n} ${what}`] as [string, string]) }));
-
-const content: (Item | { k: "wall"; id?: string })[] = [
+const content: Item[] = [
   { k: "loop", id: "ky-tin", src: "anim_tins" },
-  ...rows("tin_", "tin"),
-  { k: "pair", items: [["flatlay", "Kiyo tins seen from above"], ["stacked", "Two Kiyo tins stacked"]] },
+  { k: "wide", src: "kp_tins", alt: "The six Kiyo tins in a row" },
+  { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
+  { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
+  { k: "wide", src: "kp_seals", alt: "The six seals" },
+  { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
 
-  { k: "loop", id: "ky-colour", src: "anim_colour" },
-  { k: "wide", src: "page_range", alt: "The six Kiyo tins" },
-  ...rows("page_", "flavour page"),
 
   { k: "loop", id: "ky-refill", src: "anim_refills" },
-  { k: "wide", src: "refills_range", alt: "The six washi refills" },
-  ...rows("refill_", "refill"),
+  { k: "wide", src: "kp_refills", alt: "The six washi refills" },
 
   { k: "loop", id: "ky-gift", src: "anim_gift" },
-  ...rows("gift_", "gift box"),
+  { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
 
   { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "pair", items: [["tasting_close", "Close-up of the miniature tins"], ["samples_box", "The tasting samples box"]] },
-  { k: "wide", src: "sachets", alt: "Five washi tasting sachets" },
+  { k: "pair", items: [["kp_close", "The miniature tins"], ["kp_sachets", "The tasting sachets"]] },
+  { k: "wide", src: "kp_samples", alt: "The tasting samples box" },
 
   { k: "wall", id: "ky-social" },
 ];
@@ -71,7 +65,7 @@ const Pic = ({ src, alt }: { src: string; alt: string }) => (
   <img src={`${P}${src}.webp`} alt={alt} loading="lazy" decoding="async" />
 );
 
-function Block({ it }: { it: (typeof content)[number] }) {
+function Block({ it }: { it: Item }) {
   switch (it.k) {
     case "loop":
       return (
@@ -82,9 +76,8 @@ function Block({ it }: { it: (typeof content)[number] }) {
     case "wide":
       return <figure className="bm-fig ky-wide"><Pic src={it.src} alt={it.alt} /></figure>;
     case "pair":
-    case "row":
       return (
-        <div className={`ky-${it.k}`}>
+        <div className="ky-pair">
           {it.items.map(([src, alt]) => <figure className="bm-fig" key={src}><Pic src={src} alt={alt} /></figure>)}
         </div>
       );
