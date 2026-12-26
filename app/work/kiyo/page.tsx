@@ -53,7 +53,6 @@ const content: (Item | { k: "wall"; id?: string })[] = [
   ...rows("gift_", "gift box"),
 
   { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "wide", src: "tasting_set", alt: "The limited tasting set, drawer open" },
   { k: "pair", items: [["tasting_close", "Close-up of the miniature tins"], ["samples_box", "The tasting samples box"]] },
   { k: "wide", src: "sachets", alt: "Five washi tasting sachets" },
 
