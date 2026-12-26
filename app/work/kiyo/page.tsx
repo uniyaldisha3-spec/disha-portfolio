@@ -24,39 +24,38 @@ export const metadata: Metadata = {
   openGraph: { title: p.name, images: [`${P}cover.webp`] },
 };
 
-/* Pentagram's LenLen format: only two frames. A full-width 16:9 (a loop or a still)
-   and a pair of 4:5 portraits. Every still was prepared at its frame's ratio
-   (wide = *_w, tall = *_t) so the product is never cut. No captions. */
+/* LenLen's rhythm (wide frame, then smaller groups, no captions), but every image is shown
+   whole at its own proportions: nothing cropped, nothing enlarged past what it needs.
+   Sets of six sit three to a row so a whole range reads at a glance. */
 type Item =
   | { k: "loop"; id?: string; src: string }
   | { k: "wide"; src: string; alt: string }
-  | { k: "pair"; items: [string, string][] }
-  | { k: "wall"; id?: string };
+  | { k: "pair" | "row"; items: [string, string][] };
 
 const F = [["lily", "Lily"], ["jas", "Jasmine"], ["osm", "Osmanthus"], ["sak", "Sakura"], ["bpea", "Butterfly Pea"], ["roast", "Heritage Roast"]] as const;
-const pairs = (pre: string, what: string): Item[] =>
-  [0, 2, 4].map((i) => ({ k: "pair", items: F.slice(i, i + 2).map(([s, n]) => [`${pre}${s}_t`, `${n} ${what}`] as [string, string]) }));
+const rows = (pre: string, what: string): Item[] =>
+  [0, 3].map((i) => ({ k: "row", items: F.slice(i, i + 3).map(([s, n]) => [`${pre}${s}`, `${n} ${what}`] as [string, string]) }));
 
-const content: Item[] = [
+const content: (Item | { k: "wall"; id?: string })[] = [
   { k: "loop", id: "ky-tin", src: "anim_tins" },
-  ...pairs("tin_", "tin"),
-  { k: "pair", items: [["flatlay_t", "Kiyo tins seen from above"], ["stacked_t", "Two Kiyo tins stacked"]] },
+  ...rows("tin_", "tin"),
+  { k: "pair", items: [["flatlay", "Kiyo tins seen from above"], ["stacked", "Two Kiyo tins stacked"]] },
 
   { k: "loop", id: "ky-colour", src: "anim_colour" },
-  { k: "wide", src: "page_range_w", alt: "The six Kiyo tins" },
-  ...pairs("page_", "flavour page"),
+  { k: "wide", src: "page_range", alt: "The six Kiyo tins" },
+  ...rows("page_", "flavour page"),
 
   { k: "loop", id: "ky-refill", src: "anim_refills" },
-  { k: "wide", src: "refills_range_w", alt: "The six washi refills" },
-  ...pairs("refill_", "refill"),
+  { k: "wide", src: "refills_range", alt: "The six washi refills" },
+  ...rows("refill_", "refill"),
 
   { k: "loop", id: "ky-gift", src: "anim_gift" },
-  ...pairs("gift_", "gift box"),
+  ...rows("gift_", "gift box"),
 
   { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "wide", src: "tasting_set_w", alt: "The limited tasting set, drawer open" },
-  { k: "pair", items: [["tasting_close", "Close-up of the miniature tins"], ["sachets_t", "Five washi tasting sachets"]] },
-  { k: "wide", src: "samples_box_w", alt: "The tasting samples box" },
+  { k: "wide", src: "tasting_set", alt: "The limited tasting set, drawer open" },
+  { k: "pair", items: [["tasting_close", "Close-up of the miniature tins"], ["samples_box", "The tasting samples box"]] },
+  { k: "wide", src: "sachets", alt: "Five washi tasting sachets" },
 
   { k: "wall", id: "ky-social" },
 ];
@@ -73,7 +72,7 @@ const Pic = ({ src, alt }: { src: string; alt: string }) => (
   <img src={`${P}${src}.webp`} alt={alt} loading="lazy" decoding="async" />
 );
 
-function Block({ it }: { it: Item }) {
+function Block({ it }: { it: (typeof content)[number] }) {
   switch (it.k) {
     case "loop":
       return (
@@ -84,8 +83,9 @@ function Block({ it }: { it: Item }) {
     case "wide":
       return <figure className="bm-fig ky-wide"><Pic src={it.src} alt={it.alt} /></figure>;
     case "pair":
+    case "row":
       return (
-        <div className="ky-pair">
+        <div className={`ky-${it.k}`}>
           {it.items.map(([src, alt]) => <figure className="bm-fig" key={src}><Pic src={src} alt={alt} /></figure>)}
         </div>
       );

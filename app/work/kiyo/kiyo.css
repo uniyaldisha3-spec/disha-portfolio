@@ -1,9 +1,12 @@
 /* Kiyo: Baro Masa header and panel, Pentagram LenLen image frames, plus the social wall. */
-/* LenLen frames: full-width 16:9, or two 4:5 portraits side by side */
-.ky .ky-wide img, .ky .ky-wide video { width: 100%; aspect-ratio: 16 / 9 !important; height: auto; object-fit: cover; display: block; }
-.ky .ky-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gx); }
-.ky .ky-pair img { width: 100%; aspect-ratio: 4 / 5 !important; height: auto; object-fit: cover; display: block; }
-@media (max-width: 760px) { .ky .ky-pair { grid-template-columns: 1fr; } }
+/* whole images, never cropped: wide frames at their own ratio, pairs and rows of three */
+.ky .bm-work img, .ky .bm-work video { aspect-ratio: auto !important; height: auto; object-fit: contain; }
+.ky .ky-wide img, .ky .ky-wide video { width: 100%; display: block; }
+.ky .ky-pair, .ky .ky-row { display: grid; gap: var(--gx); align-items: center; }
+.ky .ky-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ky .ky-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ky .ky-pair img, .ky .ky-row img { width: 100%; display: block; }
+@media (max-width: 760px) { .ky .ky-pair { grid-template-columns: 1fr; } .ky .ky-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* social wall: columns of posts and photos drifting in opposite directions */
 .ky-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gx); height: min(90vh, 920px); overflow: hidden; background: #111; }
