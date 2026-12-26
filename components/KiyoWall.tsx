@@ -2,7 +2,7 @@
    Hovering pauses it; reduced-motion users get a still wall. */
 export default function KiyoWall({ base, cols }: { base: string; cols: string[][] }) {
   return (
-    <div className="ky-wall" aria-label="Kiyo social posts and photos">
+    <div className="ky-wall" aria-label="Kiyo social posts">
       {cols.map((c, i) => (
         <div className={`ky-col${i % 2 ? " down" : ""}`} key={i} style={{ ["--d" as string]: `${44 + i * 9}s` }}>
           <div className="ky-col-track">
