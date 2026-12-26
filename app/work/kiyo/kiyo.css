@@ -1,7 +1,9 @@
-/* Kiyo: the Baro Masa studio layout (../baro-masa/baro.css), with every image at its
-   own proportions so nothing is cropped. The social wall is the one Kiyo-only block. */
-.ky .bm-work img { aspect-ratio: auto !important; height: auto; }
-.ky .bm-pair, .ky .bm-three { align-items: start; }
+/* Kiyo: Baro Masa header and panel, Pentagram LenLen image frames, plus the social wall. */
+/* LenLen frames: full-width 16:9, or two 4:5 portraits side by side */
+.ky .ky-wide img, .ky .ky-wide video { width: 100%; aspect-ratio: 16 / 9 !important; height: auto; object-fit: cover; display: block; }
+.ky .ky-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gx); }
+.ky .ky-pair img { width: 100%; aspect-ratio: 4 / 5 !important; height: auto; object-fit: cover; display: block; }
+@media (max-width: 760px) { .ky .ky-pair { grid-template-columns: 1fr; } }
 
 /* social wall: columns of posts and photos drifting in opposite directions */
 .ky-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gx); height: min(90vh, 920px); overflow: hidden; background: #111; }

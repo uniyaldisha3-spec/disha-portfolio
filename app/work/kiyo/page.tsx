@@ -24,52 +24,40 @@ export const metadata: Metadata = {
   openGraph: { title: p.name, images: [`${P}cover.webp`] },
 };
 
-type Img = { src: string; alt: string; cap?: string };
+/* Pentagram's LenLen format: only two frames. A full-width 16:9 (a loop or a still)
+   and a pair of 4:5 portraits. Every still was prepared at its frame's ratio
+   (wide = *_w, tall = *_t) so the product is never cut. No captions. */
 type Item =
-  | { k: "loop"; id?: string; src: string; cap?: string }
-  | { k: "quote"; t: string }
-  | { k: "wall"; id?: string; cap?: string }
-  | ({ k: "nat"; id?: string } & Img)
-  | { k: "pair" | "three"; items: Img[]; cap?: string };
+  | { k: "loop"; id?: string; src: string }
+  | { k: "wide"; src: string; alt: string }
+  | { k: "pair"; items: [string, string][] }
+  | { k: "wall"; id?: string };
 
-const F = [
-  ["lily", "Lily"], ["jas", "Jasmine"], ["osm", "Osmanthus"],
-  ["sak", "Sakura"], ["bpea", "Butterfly Pea"], ["roast", "Heritage Roast"],
-] as const;
-const three = (pre: string, a: number, b: number, cap?: (n: string) => string) =>
-  ({ k: "three" as const, items: F.slice(a, b).map(([s, n]) => ({ src: `${pre}${s}`, alt: n, cap: cap?.(n) })) });
+const F = [["lily", "Lily"], ["jas", "Jasmine"], ["osm", "Osmanthus"], ["sak", "Sakura"], ["bpea", "Butterfly Pea"], ["roast", "Heritage Roast"]] as const;
+const pairs = (pre: string, what: string): Item[] =>
+  [0, 2, 4].map((i) => ({ k: "pair", items: F.slice(i, i + 2).map(([s, n]) => [`${pre}${s}_t`, `${n} ${what}`] as [string, string]) }));
 
-/* Mostly visual: each chapter is a loop, then the work at its own proportions. */
 const content: Item[] = [
   { k: "loop", id: "ky-tin", src: "anim_tins" },
   { k: "loop", src: "anim_logo" },
-  three("tin_", 0, 3),
-  three("tin_", 3, 6),
-  { k: "pair", items: [
-    { src: "flatlay", alt: "Kiyo tins packed tightly, seen from above" },
-    { src: "stacked", alt: "Two Kiyo tins stacked" },
-  ] },
+  ...pairs("tin_", "tin"),
+  { k: "pair", items: [["flatlay_t", "Kiyo tins seen from above"], ["stacked_t", "Two Kiyo tins stacked"]] },
 
   { k: "loop", id: "ky-colour", src: "anim_colour" },
-  { k: "nat", src: "page_range", alt: "The six Kiyo tins" },
-  three("page_", 0, 3),
-  three("page_", 3, 6),
+  { k: "wide", src: "page_range_w", alt: "The six Kiyo tins" },
+  ...pairs("page_", "flavour page"),
 
   { k: "loop", id: "ky-refill", src: "anim_refills" },
-  three("refill_", 0, 3),
-  three("refill_", 3, 6),
+  { k: "wide", src: "refills_range_w", alt: "The six washi refills" },
+  ...pairs("refill_", "refill"),
 
   { k: "loop", id: "ky-gift", src: "anim_gift" },
-  three("gift_", 0, 3),
-  three("gift_", 3, 6),
+  ...pairs("gift_", "gift box"),
 
   { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "nat", src: "tasting_close", alt: "Close-up of the miniature tins" },
-  { k: "pair", items: [
-    { src: "tasting_set", alt: "The limited tasting set, drawer open" },
-    { src: "sachets", alt: "Five small washi tasting sachets" },
-  ] },
-  { k: "nat", src: "samples_box", alt: "The tasting samples box" },
+  { k: "wide", src: "tasting_set_w", alt: "The limited tasting set, drawer open" },
+  { k: "pair", items: [["tasting_close", "Close-up of the miniature tins"], ["sachets_t", "Five washi tasting sachets"]] },
+  { k: "wide", src: "samples_box_w", alt: "The tasting samples box" },
 
   { k: "wall", id: "ky-social" },
 ];
@@ -90,36 +78,22 @@ function Block({ it }: { it: Item }) {
   switch (it.k) {
     case "loop":
       return (
-        <figure className="bm-fig bm-loop" id={it.id ? `c${it.id}` : undefined}>
+        <figure className="bm-fig ky-wide bm-loop" id={it.id ? `c${it.id}` : undefined}>
           <CoverVideo src={`${P}${it.src}.mp4`} poster={`${P}${it.src}.webp`} />
-          {it.cap && <figcaption>{it.cap}</figcaption>}
         </figure>
       );
-    case "quote":
-      return <blockquote className="bm-quote"><p>“{it.t}”</p></blockquote>;
+    case "wide":
+      return <figure className="bm-fig ky-wide"><Pic src={it.src} alt={it.alt} /></figure>;
+    case "pair":
+      return (
+        <div className="ky-pair">
+          {it.items.map(([src, alt]) => <figure className="bm-fig" key={src}><Pic src={src} alt={alt} /></figure>)}
+        </div>
+      );
     case "wall":
       return (
         <figure className="bm-fig bm-loop" id={it.id ? `c${it.id}` : undefined}>
           <KiyoWall base={P} cols={WALL} />
-          {it.cap && <figcaption>{it.cap}</figcaption>}
-        </figure>
-      );
-    case "pair":
-    case "three":
-      return (
-        <div className="bm-group">
-          <div className={`bm-${it.k} nat`}>
-            {it.items.map((x) => (
-              <figure className="bm-fig" key={x.src}><Pic src={x.src} alt={x.alt} />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>
-            ))}
-          </div>
-          {it.cap && <p className="bm-cap">{it.cap}</p>}
-        </div>
-      );
-    default:
-      return (
-        <figure className={`bm-fig bm-${it.k}${it.id ? " bm-loop" : ""}`} id={it.id ? `c${it.id}` : undefined}>
-          <Pic src={it.src} alt={it.alt} />{it.cap && <figcaption>{it.cap}</figcaption>}
         </figure>
       );
   }
