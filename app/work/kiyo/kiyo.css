@@ -20,3 +20,7 @@
   .ky-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 110vw; }
   .ky-col:nth-child(n+3) { display: none; }
 }
+
+/* same column as the other case studies (.cs: 800px), so the portfolio keeps one width */
+.bm.ky { width: min(800px, 100%); margin: 0 auto; }
+.ky .ky-wall { height: min(80vh, 640px); }
