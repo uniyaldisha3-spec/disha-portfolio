@@ -2,7 +2,7 @@
 /* Home has two stages, like slides: the intro, and the works.
    One scroll down slides the intro away, then plays a short timed sequence: cards are dealt into a
    fan, a cursor selects each one, frames them, presses Shift A, and they snap into the grid.
-   Scrolling up at the top brings the intro back. The card sequence plays once per visit. Anyone can start it with
+   Scrolling up at the top brings the intro back. The card sequence plays once per visit; after it, home is an ordinary scrolling page. Anyone can start it with
    window.dispatchEvent(new CustomEvent("stage", { detail: "works" | "hero" })).
    With reduced motion, or on very short screens, it is just a normal page. */
 import { Children, useEffect, useLayoutEffect, useRef } from "react";
@@ -62,8 +62,16 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     const frame = (now: number) => {
       t += Math.min(0.05, (now - prev) / 1000) * rate; prev = now;
       if (t > LAYOUT + LAYOUT_LEN + 0.2) R.classList.remove("stage-lock");
-      if (t >= END) { clean(); return; }
+      if (t >= END) { clean(); free(); return; }
       paint(); raf = requestAnimationFrame(frame);
+    };
+    // after the sequence, home is an ordinary page: intro, works, footer, free scrolling both ways
+    let freed = false;
+    const free = () => {
+      if (freed) return; freed = true;
+      const a = cards[0]?.getBoundingClientRect().top ?? 0;
+      delete R.dataset.stage; R.classList.remove("stage-lock", "stage-sliding"); window.dispatchEvent(new Event("stagechange"));
+      if (cards[0]) scrollTo(0, cards[0].getBoundingClientRect().top + scrollY - a);
     };
     const set = (s: "hero" | "works") => { stage = s; R.dataset.stage = s; window.dispatchEvent(new Event("stagechange")); };
     const stop = () => { cancelAnimationFrame(raf); slide.forEach((a) => a.cancel()); slide = []; clean(); };
@@ -100,7 +108,7 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     const up = () => { if (stage === "works" && scrollY <= 1 && !R.classList.contains("stage-lock")) back(); };
     const busy = (e: Event) => !!(e.target as Element).closest?.(".note-pop,.notes,.dock-menu") || document.body.classList.contains("rogue") || !!document.querySelector(".cv");
     const wheel = (e: WheelEvent) => {
-      if (busy(e) || e.ctrlKey) return;
+      if (freed || busy(e) || e.ctrlKey) return;
       const now = performance.now(), fresh = now - lastWheel > 180; lastWheel = now; if (fresh) { sum = 0; moved = lastY; } sum += e.deltaY;
       if (now < until) return;
       if (scrollY > 1) atTop = 0; else if (e.deltaY < 0) atTop += e.deltaY;
@@ -109,21 +117,27 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     };
     let ty = 0, top = false;
     const ts = (e: TouchEvent) => { ty = e.touches[0].clientY; top = scrollY <= 1; };
-    const tm = (e: TouchEvent) => { if (busy(e) || (e.target as Element).closest?.(".fo") || performance.now() < until) return; if (!top && scrollY <= 1) { top = true; ty = e.touches[0].clientY; } const d = ty - e.touches[0].clientY; if (d > 36) { if (stage === "hero") down(); } else if (d < -60 && top) up(); };
+    const tm = (e: TouchEvent) => { if (freed || busy(e) || (e.target as Element).closest?.(".fo") || performance.now() < until) return; if (!top && scrollY <= 1) { top = true; ty = e.touches[0].clientY; } const d = ty - e.touches[0].clientY; if (d > 36) { if (stage === "hero") down(); } else if (d < -60 && top) up(); };
     const key = (e: KeyboardEvent) => {
-      if (busy(e) || (e.target as Element).closest?.("input,textarea,button,a,[role=button]") && e.key === " " || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (freed || busy(e) || (e.target as Element).closest?.("input,textarea,button,a,[role=button]") && e.key === " " || e.metaKey || e.ctrlKey || e.altKey) return;
       if (["ArrowDown", "PageDown", "End", " "].includes(e.key) && stage === "hero") { e.preventDefault(); works(); }
       if (["ArrowUp", "PageUp", "Home"].includes(e.key) && scrollY <= 1) up();
     };
-    const ask = (e: Event) => ((e as CustomEvent).detail === "works" ? works() : back());
-    const cta = (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.defaultPrevented) return; if ((e.target as Element).closest?.('.intro-cta a[href="#works"]')) { e.preventDefault(); works(); } };
+    const ask = (e: Event) => {
+      const w = (e as CustomEvent).detail === "works";
+      if (freed) { scrollTo({ top: w ? S.offsetTop : 0, behavior: "smooth" }); return; }
+      if (w) works(); else back();
+    };
+    const cta = (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.defaultPrevented) return; if ((e.target as Element).closest?.('.intro-cta a[href="#works"]')) { e.preventDefault(); if (freed) scrollTo({ top: S.offsetTop, behavior: "smooth" }); else works(); } };
     const size = () => { measure(); if (document.body.classList.contains("dealing")) paint(); };
     const W = window;
     W.addEventListener("wheel", wheel, { passive: true }); W.addEventListener("touchstart", ts, { passive: true }); W.addEventListener("touchmove", tm, { passive: true }); W.addEventListener("keydown", key); W.addEventListener("scroll", scrolled, { passive: true }); W.addEventListener("stage", ask); W.addEventListener("resize", size); document.addEventListener("click", cta);
 
     // coming back from a case study lands on the works; everything else starts at the intro
     const fromCase = R.dataset.from === "case" && !document.querySelector(".cv");
-    delete R.dataset.from; set("hero"); if (fromCase) works(false);
+    delete R.dataset.from;
+    if (played()) { freed = true; if (fromCase) requestAnimationFrame(() => scrollTo(0, S.offsetTop)); }
+    else { set("hero"); if (fromCase) works(false); }
     return () => {
       stop(); delete R.dataset.stage; R.classList.remove("stage-lock"); W.dispatchEvent(new Event("stagechange"));
       W.removeEventListener("wheel", wheel); W.removeEventListener("touchstart", ts); W.removeEventListener("touchmove", tm); W.removeEventListener("keydown", key); W.removeEventListener("scroll", scrolled); W.removeEventListener("stage", ask); W.removeEventListener("resize", size); document.removeEventListener("click", cta);
