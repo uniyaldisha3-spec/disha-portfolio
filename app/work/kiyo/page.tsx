@@ -37,7 +37,7 @@ const content: Item[] = [
   { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
   { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
   { k: "wide", src: "kp_seals", alt: "The six seals" },
-  { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_refill_lily", "The Lily refill"]] },
+  { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
 
 
   { k: "loop", id: "ky-refill", src: "anim_refills" },
