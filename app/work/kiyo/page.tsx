@@ -62,6 +62,7 @@ const content: Item[] = [
   { k: "wide", src: "kp_tubes_shoot", alt: "The six tasting sample tubes" },
   { k: "wide", src: "kp_tubes_row", alt: "The sample tubes in a row" },
   { k: "wide", src: "kp_tubes_art", alt: "The six sample tube labels, laid flat" },
+  { k: "loop", id: "ky-count", src: "anim_count" },
 
   { k: "quote", t: "Restrained visuals, considered typography and a quiet design language position Kiyo as more than a beverage: a mindful, almost ritualistic experience." },
   { k: "wall", id: "ky-social" },
