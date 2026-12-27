@@ -55,3 +55,8 @@
 
 /* the chapter list would sit over the full-width images here */
 body:has(.bm) .toc { display: none; }
+
+/* statements at the same size as the other case studies, so they don't outweigh the images */
+.bm .bm-quote { padding: 40px 0; }
+.bm .bm-quote p { font-size: 19px; line-height: 1.35; text-indent: -.4em; }
+@media (max-width: 760px) { .bm .bm-quote { grid-template-columns: 1fr; padding: 24px 0; } .bm .bm-quote p { grid-column: 1; font-size: 17px; } }

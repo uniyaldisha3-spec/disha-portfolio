@@ -119,7 +119,7 @@ export default function Kiyo() {
         <div className="row">
           <div>
             <p>{p.headline} A passion project.</p>
-            <div className="bm-tags">{["Passion project", "Food & Drink", "Packaging", "Brand Identity"].map((t) => <span key={t}>{t}</span>)}</div>
+            <div className="bm-tags">{["Food & Drink", "Packaging", "Brand Identity"].map((t) => <span key={t}>{t}</span>)}</div>
           </div>
           <BaroAbout>
             <div className="txt">

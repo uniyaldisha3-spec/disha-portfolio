@@ -128,7 +128,7 @@ export default function BaroMasa() {
         <div className="row">
           <div>
             <p>{p.headline} A passion project and redesign.</p>
-            <div className="bm-tags">{["Passion project", "Redesign", "Food & Drink", "Packaging", "Brand Identity", "Illustration"].map((t) => <span key={t}>{t}</span>)}</div>
+            <div className="bm-tags">{["Redesign", "Food & Drink", "Packaging", "Brand Identity", "Illustration"].map((t) => <span key={t}>{t}</span>)}</div>
           </div>
           <BaroAbout>
             <div className="txt">
