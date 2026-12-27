@@ -7,6 +7,8 @@ export default function CoverVideo({ src, poster }: { src: string; poster?: stri
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    // Safari only autoplays when the muted attribute is really on the element
+    v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
       ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
@@ -16,6 +18,6 @@ export default function CoverVideo({ src, poster }: { src: string; poster?: stri
     return () => io.disconnect();
   }, []);
   return (
-    <video ref={ref} src={src} poster={poster ?? undefined} muted loop playsInline preload="none" aria-hidden />
+    <video ref={ref} src={src} poster={poster ?? undefined} muted loop playsInline preload="metadata" aria-hidden />
   );
 }

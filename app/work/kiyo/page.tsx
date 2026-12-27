@@ -36,25 +36,37 @@ type Item =
   | { k: "screen"; src: string; alt: string; w: number; h: number }
   | { k: "vid"; src: string; w: number; h: number };
 
-/* The same screens and animations as the Behance post (Figma page "kiyo — QUNLE layout"),
-   in the same order, edge to edge, each at its own proportions; no explanation pages. */
+/* Pages are the same screens and animations as the Behance post (Figma page "kiyo — QUNLE layout"),
+   in its order, each at its own proportions; the website's text stays in place between them. */
 const S = "s/";
 const content: Item[] = [
   { k: "vid", src: "anim_wall", w: 16, h: 9 },
+  { k: "quote", t: "Kiyo is a contemporary oolong tea brand that goes beyond the traditional tea experience. The challenge was to balance heritage with innovation, and to turn that into an identity and a packaging system that feels both timeless and fresh." },
+  { k: "quote", t: "Kiyo comes from 浄, a Japanese word for spiritual cleanliness: pure, clean, sacred. The brand frames tea as a small, clean space in the day, a pause of clarity poured one cup at a time." },
   { k: "screen", src: S + "03", alt: "Kiyo, 浄: six hand-rolled oolongs from Taiwan in one steel tin", w: 1440, h: 1024 },
   { k: "screen", src: S + "04", alt: "The six tins", w: 1440, h: 669 },
+  { k: "quote", t: "Instead of the illustrated florals common in the category, Kiyo is reduced to brushed steel and type. Everything is embossed into the tin, and the only colour is a paper seal you break the first time you open it. Six oolongs, six colours, numbered 01 to 06." },
   { k: "screen", src: S + "06", alt: "Embossing and the Lily seal, close up", w: 1440, h: 1920 },
   { k: "screen", src: S + "08", alt: "The six seals", w: 1440, h: 810 },
   { k: "vid", src: "anim_count", w: 16, h: 9 },
   { k: "vid", src: "anim_tins", w: 16, h: 9 },
   { k: "screen", src: S + "11", alt: "Kiyo tins from above", w: 1440, h: 1911 },
   { k: "screen", src: S + "12", alt: "Two tins stacked", w: 1440, h: 1667 },
+  { k: "cards" },
+
+  { k: "quote", t: "The tin is kept and the tea is refilled. Each washi refill carries its flavour’s colour on the flap, so the tin can last for years." },
   { k: "screen", src: S + "14", alt: "The Lily washi refill", w: 1440, h: 1402 },
   { k: "screen", src: S + "15", alt: "The six washi refills", w: 1440, h: 935 },
+
+  { k: "quote", t: "Tasting samples come in slim white tubes, one per flavour, numbered like the seals and sealed the same way." },
   { k: "screen", src: S + "17", alt: "The six tasting tubes", w: 1440, h: 1080 },
   { k: "screen", src: S + "18", alt: "Tasting tubes, shot", w: 1440, h: 1080 },
+
+  { k: "quote", t: "The gift box takes the colour of its flavour and holds the tin, a refill and a taste of the other oolongs." },
   { k: "screen", src: S + "20", alt: "The Lily gift box", w: 1440, h: 1440 },
   { k: "screen", src: S + "21", alt: "The six gift boxes", w: 1440, h: 810 },
+
+  { k: "quote", t: "Restrained visuals, considered typography and a quiet design language position Kiyo as more than a beverage: a mindful, almost ritualistic experience." },
   { k: "vid", src: S + "23", w: 5, h: 4 },
 ];
 
@@ -143,7 +155,7 @@ export default function Kiyo() {
         </div>
       </header>
 
-      <div className="bm-work ky-screens">
+      <div className="bm-work">
         {content.map((it, i) => <Block key={i} it={it} />)}
       </div>
 
