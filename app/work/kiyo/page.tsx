@@ -8,6 +8,7 @@ import BuiltWith from "@/components/BuiltWith";
 import CoverVideo from "@/components/CoverVideo";
 import BaroAbout from "@/components/BaroAbout";
 import KiyoWall from "@/components/KiyoWall";
+import KiyoCards from "@/components/KiyoCards";
 import "../baro-masa/baro.css";
 import "./kiyo.css";
 
@@ -93,18 +94,9 @@ function Block({ it }: { it: Item }) {
           {it.items.map(([src, alt]) => <figure className="bm-fig" key={src}><Pic src={src} alt={alt} /></figure>)}
         </div>
       );
-    case "cards": {
-      const ks = ["lily", "jas", "osm", "sak", "bpea", "roast"];
-      return (
-        <figure className="ky-cards" aria-label="The six flavour cards">
-          <div className="ky-cards-track">
-            {[...ks, ...ks].map((k, i) => (
-              <img key={i} src={`${P}card_${k}.webp`} alt={i < 6 ? `The ${k} flavour card` : ""} aria-hidden={i >= 6} loading="lazy" />
-            ))}
-          </div>
-        </figure>
-      );
-    }
+    case "cards":
+      return <KiyoCards base={P} keys={["lily", "jas", "osm", "sak", "bpea", "roast"]}
+        names={["Lily", "Jasmine", "Osmanthus", "Sakura", "Butterfly Pea", "Heritage Roast"]} />;
     case "quote":
       return <blockquote className="bm-quote ky-quote"><p>“{it.t}”</p></blockquote>;
     case "wall":
