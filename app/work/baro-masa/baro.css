@@ -60,3 +60,6 @@ body:has(.bm) .toc { display: none; }
 .bm .bm-quote { padding: 40px 0; }
 .bm .bm-quote p { font-size: 19px; line-height: 1.35; text-indent: -.4em; }
 @media (max-width: 760px) { .bm .bm-quote { grid-template-columns: 1fr; padding: 24px 0; } .bm .bm-quote p { grid-column: 1; font-size: 17px; } }
+
+/* one even gap everywhere, same as the other branding case study */
+.bm .bm-work > * { margin-top: 0 !important; margin-bottom: 0 !important; }
