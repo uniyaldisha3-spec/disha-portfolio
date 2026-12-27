@@ -43,7 +43,7 @@ const content: Item[] = [
   { k: "vid", src: "anim_wall", w: 16, h: 9 },
   { k: "quote", t: "Kiyo is a contemporary oolong tea brand that goes beyond the traditional tea experience. The challenge was to balance heritage with innovation, and to turn that into an identity and a packaging system that feels both timeless and fresh." },
   { k: "quote", t: "Kiyo comes from 浄, a Japanese word for spiritual cleanliness: pure, clean, sacred. The brand frames tea as a small, clean space in the day, a pause of clarity poured one cup at a time." },
-  { k: "screen", src: S + "03", alt: "Two Kiyo tins stacked: Butterfly Pea on Lily", w: 1440, h: 1024 },
+  { k: "screen", src: S + "03", alt: "Kiyo, 浄: six hand-rolled oolongs from Taiwan in one steel tin", w: 1440, h: 1024 },
   { k: "screen", src: S + "04", alt: "The six tins", w: 1440, h: 669 },
   { k: "quote", t: "Instead of the illustrated florals common in the category, Kiyo is reduced to brushed steel and type. Everything is embossed into the tin, and the only colour is a paper seal you break the first time you open it. Six oolongs, six colours, numbered 01 to 06." },
   { k: "screen", src: S + "06", alt: "Embossing and the Lily seal, close up", w: 1440, h: 1920 },
