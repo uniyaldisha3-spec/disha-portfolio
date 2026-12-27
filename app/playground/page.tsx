@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Playground" };
 export default function Playground() {
   const intro = (
     <>
-      <h1 className="serif">Welcome to my design sketches!</h1>
-      <p>Don’t be misled by the word ‘sketch’, most of the designs here belong to projects I’ve been working on. <span className="soft">Enjoy browsing!</span></p>
+      <h1 className="serif">Welcome to my playground!</h1>
+      <p>Explorations, experiments and work in progress, most of it from projects I’ve been working on. <span className="soft">Enjoy browsing!</span></p>
     </>
   );
   return (
