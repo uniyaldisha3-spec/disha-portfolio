@@ -68,13 +68,17 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     const set = (s: "hero" | "works") => { stage = s; R.dataset.stage = s; window.dispatchEvent(new Event("stagechange")); };
     const stop = () => { cancelAnimationFrame(raf); slide.forEach((a) => a.cancel()); slide = []; clean(); };
     const played = () => { try { return sessionStorage.getItem("du-fan") === "1"; } catch { return false; } };
-    const ease = { duration: 560, easing: "cubic-bezier(.7,0,.25,1)" };
+    const ease = { duration: 620, easing: "cubic-bezier(.65,0,.35,1)" };
+    // both stages move together, like turning a page; the footer stays hidden while they move
+    const sliding = () => { R.classList.add("stage-sliding"); setTimeout(() => R.classList.remove("stage-sliding"), ease.duration + 40); };
 
     const works = (play = true) => {
       if (stage === "works") return;
-      stop(); set("works"); scrollTo(0, 0); until = performance.now() + 900; measure();
+      stop(); set("works"); scrollTo(0, 0); until = performance.now() + ease.duration; measure();
       if (!play) return;
+      sliding();
       slide = [hero.animate([{ transform: "none", visibility: "visible" }, { transform: "translateY(-100%)", visibility: "visible" }], ease)];
+      if (played()) slide.push(S.animate([{ transform: "translateY(100vh)" }, { transform: "none" }], ease));
       // the card sequence plays once per visit; after that the intro just slides away
       if (played()) return;
       try { sessionStorage.setItem("du-fan", "1"); } catch { /* private window */ }
@@ -83,9 +87,9 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     };
     const back = () => {
       if (stage === "hero") return;
-      stop(); R.classList.remove("stage-lock"); scrollTo(0, 0); until = performance.now() + 900;
-      const ghost = S.animate([{ opacity: 1, transform: "none", visibility: "visible" }, { opacity: 0, transform: "translateY(90px)", visibility: "visible" }], { duration: 380, easing: "ease-in" });
-      slide = [ghost, hero.animate([{ transform: "translateY(-100%)" }, { transform: "none" }], { ...ease, delay: 120, fill: "backwards" })];
+      stop(); R.classList.remove("stage-lock"); scrollTo(0, 0); until = performance.now() + ease.duration; sliding();
+      slide = [S.animate([{ transform: "none", visibility: "visible" }, { transform: "translateY(100vh)", visibility: "visible" }], ease),
+        hero.animate([{ transform: "translateY(-100%)" }, { transform: "none" }], ease)];
       set("hero");
     };
 

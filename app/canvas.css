@@ -171,3 +171,6 @@ body:has(> .cv) :is(.case-x, .toc) { visibility: hidden; }
 html[data-stage="hero"] #main > .branding { visibility: hidden; }
 @media (max-width: 860px) { .branding header { display: grid; } .branding { padding-top: 40px; } }
 html[data-stage] #main > .works:has(~ .branding) { min-height: 0; } .dealing #main > .branding { visibility: hidden; }
+
+/* stage change: nothing but the two sliding stages on screen */
+html.stage-sliding .bigfoot, html.stage-sliding .branding { visibility: hidden; } html.stage-sliding { overflow: hidden; }
