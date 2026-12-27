@@ -174,3 +174,9 @@ html[data-stage] #main > .works:has(~ .branding) { min-height: 0; } .dealing #ma
 
 /* stage change: nothing but the two sliding stages on screen */
 html.stage-sliding .bigfoot, html.stage-sliding .branding { visibility: hidden; } html.stage-sliding { overflow: hidden; }
+/* branding-first version */
+.branding.first header { border-top: 0; padding-top: 0; }
+.works-page.bf { padding-top: 62px; } .works-page.bf .grid { padding-top: 32px; }
+.branding .grid h2.card-label { font-size: 14px; line-height: 18px; letter-spacing: 0.12px; font-weight: 400; margin: 0; }
+.branding.first { padding-bottom: 24px; } .branding.cases { padding-top: 48px; }
+html { scroll-behavior: smooth; }

@@ -3,7 +3,7 @@ import { site, about } from "@/content/site";
 import { projects } from "@/content/projects";
 import ProjectCard from "@/components/ProjectCard";
 import HeroObjects from "@/components/HeroObjects";
-import WorksFan from "@/components/WorksFan";
+import Branding, { CaseStudies } from "@/components/Branding";
 import { Cap } from "@/components/Things";
 import Sel from "@/components/Sel";
 
@@ -19,10 +19,11 @@ export default function Home() {
           {site.currentCompany && <p className="intro-now">Currently <span className="now-chip"><i />{site.currentCompany.toLowerCase()}</span></p>}
           <p className="intro-say" data-by="0" data-note="Six weeks in, 3 am. Yes please.">{about.line}</p>
           {about.short.map((t) => <p key={t} className="intro-p">{t.split(/\[(.+?)\]/).map((x, i) => (i % 2 ? <span key={i} className="pop-word" tabIndex={0}>{x}<span className="pop-thing toss" aria-hidden><Cap /></span></span> : x))}</p>)}
-          <div className="intro-cta"><a className="btn" href={`mailto:${site.email}`}>Get in touch</a><a className="btn hot" href="#works" data-by="1" data-tag="Button" data-panel="color" data-note="Same blue as the links.">Works</a></div>
+          <div className="intro-cta"><a className="btn" href={`mailto:${site.email}`}>Get in touch</a><a className="btn hot" href="#branding" data-by="1" data-tag="Button" data-panel="color" data-note="Same blue as the links.">Works</a></div>
         </div>
       </section>
-      <WorksFan>{projects.map((p) => <ProjectCard key={p.slug} p={p} />)}</WorksFan>
+      <Branding first />
+      <CaseStudies>{projects.map((p) => <ProjectCard key={p.slug} p={p} />)}</CaseStudies>
     </>
   );
 }
