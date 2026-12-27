@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { projects } from "@/content/projects";
-import { getBrand } from "@/content/branding";
+import { brands, getBrand } from "@/content/branding";
 import { site } from "@/content/site";
-import ProjectCard from "@/components/ProjectCard";
+import { BrandCard } from "@/components/Branding";
 import CaseNav from "@/components/CaseNav";
 import BuiltWith from "@/components/BuiltWith";
 import CoverVideo from "@/components/CoverVideo";
@@ -110,7 +109,7 @@ function Block({ it }: { it: Item }) {
 }
 
 export default function Kiyo() {
-  const next = projects[0];
+  const next = brands[(brands.findIndex((b) => b.slug === p.slug) + 1) % brands.length];
   return (
     <article className="bm ky" data-bg="#ffffff">
       <CaseNav slug={p.slug} />
@@ -147,7 +146,7 @@ export default function Kiyo() {
         <section className="cs-next" aria-label="Next case study">
           <BuiltWith slug={p.slug} />
           <h2>Next case study</h2>
-          <ProjectCard p={next} />
+          <BrandCard b={next} />
         </section>
         <footer className="cs-foot">
           <p className="note">All designs on this website were created by {site.name}. Some of the featured works are concept projects.</p>
