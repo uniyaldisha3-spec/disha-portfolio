@@ -47,39 +47,16 @@ const content: Item[] = [
   { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
 
   { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "wide", src: "kp_tubes_shoot", alt: "The six tasting sample tubes" },
-  { k: "pair", items: [["kp_close", "The limited tasting set, close up"], ["kp_tubes_close", "Sample tubes, close up"]] },
-  { k: "wide", src: "kp_tubes_row", alt: "The sample tubes in a row" },
-
-  { k: "wall"; id?: string };
-
-const content: Item[] = [
-  { k: "loop", id: "ky-tin", src: "anim_tins" },
-  { k: "wide", src: "kp_tins", alt: "The six Kiyo tins in a row" },
-  { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
-  { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
-  { k: "wide", src: "kp_seals", alt: "The six seals" },
-  { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
-
-
-  { k: "loop", id: "ky-refill", src: "anim_refills" },
-  { k: "wide", src: "kp_refills", alt: "The six washi refills" },
-
-  { k: "loop", id: "ky-gift", src: "anim_gift" },
-  { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
-
-  { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "pair", items: [["kp_close", "The miniature tins"], ["kp_sachets", "The tasting sachets"]] },
-  { k: "wide", src: "kp_samples", alt: "The tasting samples box" },
+  { k: "pair", items: [["kp_tubes_close", "Sample tubes, close up"], ["kp_tubes_close2", "Sample tubes in a row, close up"]] },
 
   { k: "wall", id: "ky-social" },
 ];
 
 const WALL = [
-  ["post_1", "post_5", "post_9"],
+  ["post_1", "post_5", "post_7"],
   ["post_2", "post_6", "post_3"],
   ["post_7", "post_4", "post_1"],
-  ["post_8", "post_3", "post_5"],
+  ["post_6", "post_3", "post_5"],
 ];
 
 const Pic = ({ src, alt }: { src: string; alt: string }) => (
@@ -129,7 +106,7 @@ export default function Kiyo() {
               <p>This is a passion project, not a client commission.</p>
               <p>Kiyo reimagines traditional Taiwanese oolong through a modern lens: six hand-rolled oolongs, each rested with a flower, from a light, floral lily to a slow, charcoal-roasted heritage roast.</p>
               <p>The identity steps away from the illustrations and floral motifs common in the category. The tin is brushed silver with the wordmark, side text and steeping line embossed into the metal. The only colour is a small break seal over the lid seam, one bold colour per flavour, so the range reads at a glance on the shelf.</p>
-              <p>The same colours carry through the system. The washi paper refill has its flap dyed in the flavour colour. The gift box takes the colour of the flavour, with the brand on the front and the flavour named on the sleeve, and holds the tin, a free refill and samples of the other five. A limited tasting set gathers all six in miniature tins.</p>
+              <p>The same colours carry through the system. The washi paper refill has its flap dyed in the flavour colour. The gift box takes the colour of the flavour, with the brand on the front and the flavour named on the sleeve, and holds the tin, a free refill and samples of the other five. Tasting samples come in slim white tubes, one per flavour, numbered like the seals and sealed the same way.</p>
             </div>
             <dl>
               <div><dt>Discipline</dt><dd>Brand Identity<br />Packaging<br />Art Direction</dd></div>
