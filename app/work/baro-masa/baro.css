@@ -63,3 +63,7 @@ body:has(.bm) .toc { display: none; }
 
 /* one even gap everywhere, same as the other branding case study */
 .bm .bm-work > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+/* About button sits on the same line as the tags, at the same height */
+.bm-top .bm-about { padding: 4px 6px 4px 8px; gap: 8px; font-size: 13px; line-height: 16px; background: rgb(var(--ink-rgb) / .07); }
+.bm-top .bm-about i { width: 12px; }
