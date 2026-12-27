@@ -44,7 +44,8 @@ const content: Item[] = [
   { k: "wide", src: "kp_seals", alt: "The six seals" },
   { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
   { k: "wide", src: "kp_cards", alt: "The six flavour cards" },
-  { k: "wide", src: "kp_cards_close", alt: "Lily and Butterfly Pea flavour cards" },
+  { k: "wide", src: "kp_card_lily", alt: "The Lily flavour card" },
+  { k: "wide", src: "kp_card_bpea", alt: "The Butterfly Pea flavour card" },
 
 
   { k: "quote", t: "The tin is kept and the tea is refilled. Each washi refill carries its flavour’s colour on the flap, so the tin can last for years." },
