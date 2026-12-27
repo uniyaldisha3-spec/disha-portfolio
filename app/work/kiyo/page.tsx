@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 type Item =
   | { k: "loop"; id?: string; src: string }
-  | { k: "wide"; src: string; alt: string }
+  | { k: "wide"; id?: string; src: string; alt: string }
   | { k: "pair"; items: [string, string][] }
   | { k: "wall"; id?: string };
 
@@ -46,8 +46,8 @@ const content: Item[] = [
   { k: "loop", id: "ky-gift", src: "anim_gift" },
   { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
 
-  { k: "loop", id: "ky-samples", src: "anim_samples" },
-  { k: "pair", items: [["kp_tubes_close", "Sample tubes, close up"], ["kp_tubes_close2", "Sample tubes in a row, close up"]] },
+  { k: "wide", id: "ky-samples", src: "kp_tubes_shoot", alt: "The six tasting sample tubes" },
+  { k: "wide", src: "kp_tubes_row", alt: "The sample tubes in a row" },
 
   { k: "wall", id: "ky-social" },
 ];
@@ -73,7 +73,7 @@ function Block({ it }: { it: Item }) {
         </figure>
       );
     case "wide":
-      return <figure className="bm-fig ky-wide"><Pic src={it.src} alt={it.alt} /></figure>;
+      return <figure className="bm-fig ky-wide" id={it.id ? `c${it.id}` : undefined}><Pic src={it.src} alt={it.alt} /></figure>;
     case "pair":
       return (
         <div className="ky-pair">
