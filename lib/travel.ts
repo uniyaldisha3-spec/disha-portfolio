@@ -9,7 +9,7 @@ import { pageHtml } from "./pageHtml";
 type Stop = { href: string; label: string };
 export const STOPS: Stop[] = [
   { href: "/", label: "Home" },
-  { href: "/works", label: "Works" },
+  { href: "/product", label: "Product" },
   { href: "/branding", label: "Branding" },
   { href: "/about", label: "About" },
   { href: "/playground", label: "Playground" },

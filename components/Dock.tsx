@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { projects } from "@/content/projects";
+import { getBrand } from "@/content/branding";
 import { asset } from "./proto/asset";
 import { STOPS, travel, warm } from "@/lib/travel";
 
@@ -25,7 +26,8 @@ export default function Dock() {
     };
     document.addEventListener("click", f, true); return () => document.removeEventListener("click", f, true);
   }, [path, router]);
-  const on = (href: string) => (href === "/works" ? path.startsWith("/work") : path === href);
+  const brand = path.startsWith("/work/") && !!getBrand(path.slice(6));
+  const on = (href: string) => (href === "/product" ? path === href || (path.startsWith("/work/") && !brand) : href === "/branding" ? path === href || brand : path === href);
   return (
     <>
     {cur && menu && (
@@ -38,7 +40,7 @@ export default function Dock() {
     <nav className="dock" aria-label="Main">
       {cur ? (
         <>
-          <Link href="/works" className="dock-all" aria-label="All works" title="All works"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.700" aria-hidden><rect x="2" y="2" width="5.500" height="5.500" rx="1.500" /><rect x="10.500" y="2" width="5.500" height="5.500" rx="1.500" /><rect x="2" y="10.500" width="5.500" height="5.500" rx="1.500" /><rect x="10.500" y="10.500" width="5.500" height="5.500" rx="1.500" /></svg></Link>
+          <Link href="/product" className="dock-all" aria-label="All product work" title="All product work"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.700" aria-hidden><rect x="2" y="2" width="5.500" height="5.500" rx="1.500" /><rect x="10.500" y="2" width="5.500" height="5.500" rx="1.500" /><rect x="2" y="10.500" width="5.500" height="5.500" rx="1.500" /><rect x="10.500" y="10.500" width="5.500" height="5.500" rx="1.500" /></svg></Link>
           <button className="dock-sw" aria-expanded={menu} onClick={() => setMenu(!menu)}>{cur.name}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.800" aria-hidden><path d="M5 11l4-4 4 4" /></svg></button>
         </>
       ) : STOPS.map((s) => (
