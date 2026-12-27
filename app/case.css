@@ -186,3 +186,6 @@
 .sc-rules { margin: 28px 0 0; font-family: var(--display); } .sc-rules > div { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid rgb(var(--ink-rgb) / .12); } .sc-rules > div:last-child { border-bottom: 1px solid rgb(var(--ink-rgb) / .12); }
 .sc-rules dt { font-size: clamp(24px, 2.7vw, 36px); line-height: 1.15; letter-spacing: -.035em; font-weight: 500; color: var(--ink); } .sc-rules dd { margin: 0; font-size: 16.5px; line-height: 1.5; color: rgb(var(--ink-rgb) / .64); text-wrap: pretty; }
 @media (max-width: 760px) { .sc-rules > div { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; } }
+/* reasoning panel: take the column's width (a centred grid item shrinks to its content and ran off small screens) */
+.sc-more > div { width: 100%; box-sizing: border-box; }
+@media (max-width: 760px) { .sc-more > div { grid-template-columns: 1fr; gap: 20px; padding: 22px 4px 0; } }
