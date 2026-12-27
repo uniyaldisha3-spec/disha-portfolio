@@ -50,6 +50,7 @@ const content: Item[] = [
   { k: "loop", id: "ky-samples", src: "anim_samples" },
   { k: "wide", src: "kp_tubes_shoot", alt: "The six tasting sample tubes" },
   { k: "wide", src: "kp_tubes_row", alt: "The sample tubes in a row" },
+  { k: "wide", src: "kp_tubes_art", alt: "The six sample tube labels, laid flat" },
 
   { k: "wall", id: "ky-social" },
 ];
