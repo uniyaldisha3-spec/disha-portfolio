@@ -14,16 +14,16 @@ export type Brand = {
 
 export const brands: Brand[] = [
   {
-    slug: "baro-masa",
-    name: "Baro Masa",
-    category: "Rum identity & packaging",
-    headline: "Identity, packaging and illustration for a sugarcane rum in three regional editions.",
-  },
-  {
     slug: "kiyo",
     name: "Kiyo",
     category: "Oolong tea identity & packaging",
     headline: "Identity and packaging for a modern oolong tea brand in six floral flavours.",
+  },
+  {
+    slug: "baro-masa",
+    name: "Baro Masa",
+    category: "Rum identity & packaging",
+    headline: "Identity, packaging and illustration for a sugarcane rum in three regional editions.",
   },
 ];
 
