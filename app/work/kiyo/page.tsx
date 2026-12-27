@@ -47,6 +47,28 @@ const content: Item[] = [
   { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
 
   { k: "loop", id: "ky-samples", src: "anim_samples" },
+  { k: "wide", src: "kp_tubes_shoot", alt: "The six tasting sample tubes" },
+  { k: "pair", items: [["kp_close", "The limited tasting set, close up"], ["kp_tubes_close", "Sample tubes, close up"]] },
+  { k: "wide", src: "kp_tubes_row", alt: "The sample tubes in a row" },
+
+  { k: "wall"; id?: string };
+
+const content: Item[] = [
+  { k: "loop", id: "ky-tin", src: "anim_tins" },
+  { k: "wide", src: "kp_tins", alt: "The six Kiyo tins in a row" },
+  { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
+  { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
+  { k: "wide", src: "kp_seals", alt: "The six seals" },
+  { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
+
+
+  { k: "loop", id: "ky-refill", src: "anim_refills" },
+  { k: "wide", src: "kp_refills", alt: "The six washi refills" },
+
+  { k: "loop", id: "ky-gift", src: "anim_gift" },
+  { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
+
+  { k: "loop", id: "ky-samples", src: "anim_samples" },
   { k: "pair", items: [["kp_close", "The miniature tins"], ["kp_sachets", "The tasting sachets"]] },
   { k: "wide", src: "kp_samples", alt: "The tasting samples box" },
 
