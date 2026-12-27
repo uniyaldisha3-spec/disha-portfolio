@@ -316,6 +316,6 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .so-books .book { cursor: default; }
 
 /* Figma-style arrow cursor everywhere (drag areas keep their grab hands, text fields keep the text cursor) */
-:root { --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5v15.2l4.1-3.9 2.7 6 2.6-1.1-2.7-5.9h5.6z' fill='%23000' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto; }
+:root { --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%' y='-30%' width='160%' height='160%'%3E%3CfeDropShadow dx='0' dy='0.8' stdDeviation='0.8' flood-opacity='0.3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M4 3.6 L19.2 11.8 L11 14.1 L7.4 20.4 Z' fill='%23333' stroke='%23fff' stroke-width='2' stroke-linejoin='round' filter='url(%23s)'/%3E%3C/svg%3E") 4 4, auto; }
 html, a, button, [role="button"], label, summary, select { cursor: var(--cur); }
 input, textarea, [contenteditable="true"] { cursor: text; }
