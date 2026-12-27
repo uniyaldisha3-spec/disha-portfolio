@@ -44,7 +44,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.32; -webkit-font-smoothing: antialiased; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
 h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 :focus-visible { outline: 2px solid #2189ff; outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: 12px; top: -48px; z-index: 100; background: var(--inv); color: #fff; padding: 8px 12px; border-radius: 6px; }
@@ -201,7 +201,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .gs .glass { position: absolute; height: 9px; border-radius: 1px;
   background: linear-gradient(rgba(236,244,241,.55), rgba(196,214,207,.5)); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(120,150,140,.45), 0 10px 14px -8px rgba(60,70,65,.22); }
 .gs .glass::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 26px; background: linear-gradient(rgba(140,160,150,.08), transparent); }
-.so { position: absolute; display: block; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .45s var(--ease); transform-origin: 50% 100%; }
+.so { position: absolute; display: block; padding: 0; border: 0; background: none; cursor: var(--cur); transition: transform .45s var(--ease); transform-origin: 50% 100%; }
 .so > img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 6px 8px rgba(40,30,20,.14)); }
 .so .tip {
   position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 4px); z-index: 5;
@@ -267,7 +267,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .hive-cell { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; opacity: 0; }
 .hive-cell .sk { display: block; width: 100%; height: auto; pointer-events: none; }
 .hive-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; color: var(--c44); pointer-events: none; }
-.hive-cell { cursor: pointer; }
+.hive-cell { cursor: var(--cur); }
 .hive-cell.held { cursor: grabbing; filter: drop-shadow(0 18px 30px rgba(0,0,0,.18)); }
 .hive-open { width: min(80vw, 720px); max-height: calc(100vh - 120px); display: grid; place-items: center; cursor: default; }
 .hive-open .sk { width: auto !important; max-width: 100%; max-height: calc(100vh - 120px); height: auto; border-radius: 12px; }
@@ -281,7 +281,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 @keyframes vinyl { to { transform: rotate(360deg); } }
 
 /* now-playing bars */
-.so-record { cursor: pointer; }
+.so-record { cursor: var(--cur); }
 .tip-np { display: inline-flex; align-items: center; gap: 7px; }
 .tip-np .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
 .tip-np .eq i { width: 2px; height: 100%; border-radius: 1px; background: #fa2d48; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
@@ -314,3 +314,8 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
 .tip-book b { display: block; color: #fff; font-weight: 500; }
 .tip-book em { display: block; font-style: normal; color: rgba(255,255,255,.55); margin-bottom: 4px; }
 .so-books .book { cursor: default; }
+
+/* Figma-style arrow cursor everywhere (drag areas keep their grab hands, text fields keep the text cursor) */
+:root { --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5v15.2l4.1-3.9 2.7 6 2.6-1.1-2.7-5.9h5.6z' fill='%23000' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto; }
+html, a, button, [role="button"], label, summary, select { cursor: var(--cur); }
+input, textarea, [contenteditable="true"] { cursor: text; }

@@ -8,7 +8,7 @@ import { STOPS, travel, warm } from "@/lib/travel";
 
 const THUMB: Record<string, string> = { blu: "1-1737", saath: "1-5125", khwaaish: "1-4074", lumen: "1-10347" };
 
-export default function Dock({ commenting, setCommenting }: { commenting: boolean; setCommenting: (v: boolean) => void }) {
+export default function Dock() {
   const path = usePathname(), router = useRouter();
   useEffect(() => { document.documentElement.dataset.path = path; if (path !== "/" && !path.startsWith("/work/")) delete document.documentElement.dataset.from; }, [path]);
   useEffect(() => { const t = setTimeout(warm, 1500); return () => clearTimeout(t); }, []);
@@ -47,13 +47,6 @@ export default function Dock({ commenting, setCommenting }: { commenting: boolea
           {s.label}
         </Link>
       ))}
-      <hr />
-      <button className="tool move" aria-pressed={!commenting} aria-label="Move tool, V" onClick={() => setCommenting(false)}>
-        <svg viewBox="0 0 20 20" aria-hidden><path d="M3 3l14 5.500-6 2.500-2.500 6z" fill="currentColor" /></svg><span>V</span>
-      </button>
-      <button className="tool" aria-pressed={commenting} aria-label="Comment tool, C" onClick={() => setCommenting(!commenting)}>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.800" aria-hidden><path d="M3 17V10a7 7 0 117 7z" /></svg><span>C</span>
-      </button>
     </nav>
     </>
   );

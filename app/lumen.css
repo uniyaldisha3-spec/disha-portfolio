@@ -1,6 +1,6 @@
 /* Lumen headset demo — values from the Figma headset screens (1240 × 698). */
 .lv { position: absolute; inset: 0; font-family: "DM Sans", var(--sans); color: #fff; overflow: hidden; letter-spacing: 0; }
-.lv button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.lv button { font: inherit; color: inherit; border: 0; cursor: var(--cur); }
 .lv-room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lv-shade { position: absolute; inset: 0; background: rgba(13,18,26,.08); }
 

@@ -25,7 +25,7 @@ export default function Shell() {
         <svg viewBox="0 0 18 18" aria-hidden><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" strokeWidth="1.800" /><path d="M9 2a7 7 0 010 14z" fill="currentColor" /></svg>
       </button>
       <Comments on={commenting} setOn={setCommenting} />
-      <Dock commenting={commenting} setCommenting={setCommenting} />
+      <Dock />
     </>
   );
 }
