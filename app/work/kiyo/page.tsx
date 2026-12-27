@@ -42,8 +42,10 @@ const content: Item[] = [
   { k: "loop", src: "anim_tins" },
   { k: "quote", t: "Instead of the illustrated florals common in the category, Kiyo is reduced to brushed steel and type. Everything is embossed into the tin, and the only colour is a paper seal you break the first time you open it. Six oolongs, six colours, numbered 01 to 06." },
   { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
+  { k: "wide", src: "kp_wordmark", alt: "Wordmark construction" },
   { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
   { k: "wide", src: "kp_seals", alt: "The six seals" },
+  { k: "wide", src: "kp_colours", alt: "The seal and the six flavour colours" },
   { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
   { k: "cards" },
 
