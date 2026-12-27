@@ -45,7 +45,6 @@ const content: Item[] = [
   { k: "wide", src: "kp_wordmark", alt: "Wordmark construction" },
   { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
   { k: "wide", src: "kp_seals", alt: "The six seals" },
-  { k: "wide", src: "kp_colours", alt: "The seal and the six flavour colours" },
   { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
   { k: "cards" },
 
