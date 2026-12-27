@@ -32,8 +32,8 @@ type Item =
   | { k: "wall"; id?: string };
 
 const content: Item[] = [
-  { k: "loop", id: "ky-tin", src: "anim_tins" },
-  { k: "wide", src: "kp_tins", alt: "The six Kiyo tins in a row" },
+  { k: "loop", src: "anim_wall" },
+  { k: "wide", id: "ky-tin", src: "kp_tins", alt: "The six Kiyo tins in a row" },
   { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
   { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
   { k: "wide", src: "kp_seals", alt: "The six seals" },
