@@ -29,29 +29,39 @@ type Item =
   | { k: "loop"; id?: string; src: string }
   | { k: "wide"; id?: string; src: string; alt: string }
   | { k: "pair"; items: [string, string][] }
-  | { k: "wall"; id?: string };
+  | { k: "wall"; id?: string }
+  | { k: "quote"; t: string };
 
 const content: Item[] = [
+  { k: "quote", t: "Kiyo is a contemporary oolong tea brand that goes beyond the traditional tea experience. The challenge was to balance heritage with innovation, and to turn that into an identity and a packaging system that feels both timeless and fresh." },
   { k: "loop", src: "anim_wall" },
+  { k: "quote", t: "Kiyo comes from 浄, a Japanese word for spiritual cleanliness: pure, clean, sacred. The brand frames tea as a small, clean space in the day, a pause of clarity poured one cup at a time." },
   { k: "wide", id: "ky-tin", src: "kp_tins", alt: "The six Kiyo tins in a row" },
   { k: "loop", src: "anim_tins" },
+  { k: "quote", t: "Instead of the illustrated florals common in the category, Kiyo is reduced to brushed steel and type. Everything is embossed into the tin, and the only colour is a paper seal you break the first time you open it. Six oolongs, six colours, numbered 01 to 06." },
   { k: "wide", src: "kp_artwork", alt: "The tin artwork: KI YO with its embossed text" },
   { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
   { k: "wide", src: "kp_seals", alt: "The six seals" },
   { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
+  { k: "wide", src: "kp_cards", alt: "The six flavour cards" },
+  { k: "wide", src: "kp_cards_close", alt: "Lily and Butterfly Pea flavour cards" },
 
 
+  { k: "quote", t: "The tin is kept and the tea is refilled. Each washi refill carries its flavour’s colour on the flap, so the tin can last for years." },
   { k: "loop", id: "ky-refill", src: "anim_refills" },
   { k: "wide", src: "kp_refills", alt: "The six washi refills" },
 
+  { k: "quote", t: "The gift box takes the colour of its flavour and holds the tin, a refill and a taste of the other oolongs." },
   { k: "loop", id: "ky-gift", src: "anim_gift" },
   { k: "wide", src: "kp_gift", alt: "The six gift boxes" },
 
+  { k: "quote", t: "Tasting samples come in slim white tubes, one per flavour, numbered like the seals and sealed the same way." },
   { k: "loop", id: "ky-samples", src: "anim_samples" },
   { k: "wide", src: "kp_tubes_shoot", alt: "The six tasting sample tubes" },
   { k: "wide", src: "kp_tubes_row", alt: "The sample tubes in a row" },
   { k: "wide", src: "kp_tubes_art", alt: "The six sample tube labels, laid flat" },
 
+  { k: "quote", t: "Restrained visuals, considered typography and a quiet design language position Kiyo as more than a beverage: a mindful, almost ritualistic experience." },
   { k: "wall", id: "ky-social" },
 ];
 
@@ -83,6 +93,8 @@ function Block({ it }: { it: Item }) {
           {it.items.map(([src, alt]) => <figure className="bm-fig" key={src}><Pic src={src} alt={alt} /></figure>)}
         </div>
       );
+    case "quote":
+      return <blockquote className="bm-quote ky-quote"><p>“{it.t}”</p></blockquote>;
     case "wall":
       return (
         <figure className="bm-fig bm-loop" id={it.id ? `c${it.id}` : undefined}>
@@ -107,9 +119,9 @@ export default function Kiyo() {
           <BaroAbout>
             <div className="txt">
               <p>This is a passion project, not a client commission.</p>
-              <p>Kiyo reimagines traditional Taiwanese oolong through a modern lens: six hand-rolled oolongs, each rested with a flower, from a light, floral lily to a slow, charcoal-roasted heritage roast.</p>
-              <p>The identity steps away from the illustrations and floral motifs common in the category. The tin is brushed silver with the wordmark, side text and steeping line embossed into the metal. The only colour is a small break seal over the lid seam, one bold colour per flavour, so the range reads at a glance on the shelf.</p>
-              <p>The same colours carry through the system. The washi paper refill has its flap dyed in the flavour colour. The gift box takes the colour of the flavour, with the brand on the front and the flavour named on the sleeve, and holds the tin, a free refill and samples of the other five. Tasting samples come in slim white tubes, one per flavour, numbered like the seals and sealed the same way.</p>
+              <p>The opportunity was to shape Kiyo into a contemporary oolong tea brand that goes beyond the traditional tea experience: six hand-rolled Taiwanese oolongs, each rested with a flower, from a light, floral lily to a slow, charcoal-roasted heritage roast. The challenge was to balance heritage with innovation, and to translate that into a cohesive identity and packaging system.</p>
+              <p>The name comes from 浄, a Japanese word for spiritual cleanliness. Kiyo moves away from the illustrative elements and decorative floral motifs common in the category and embraces a minimal language of brushed steel and type. The wordmark, side text and steeping line are embossed into the tin; the only colour is a paper break seal over the lid seam, one colour per flavour, numbered 01 to 06, so the range reads at a glance.</p>
+              <p>The same colours carry through the system. The washi refill has its flap dyed in the flavour colour, so the tin is kept and refilled. The gift box takes the colour of its flavour and holds the tin, a refill and a taste of the other oolongs. Tasting samples come in slim white tubes, numbered like the seals and sealed the same way. Restrained visuals and considered typography position Kiyo as more than a beverage: a mindful, almost ritualistic experience.</p>
             </div>
             <dl>
               <div><dt>Discipline</dt><dd>Brand Identity<br />Packaging<br />Art Direction</dd></div>
