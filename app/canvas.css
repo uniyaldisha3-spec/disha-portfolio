@@ -174,3 +174,5 @@ html[data-stage] #main > .works:has(~ .branding) { min-height: 0; } .dealing #ma
 
 /* stage change: nothing but the two sliding stages on screen */
 html.stage-sliding .bigfoot, html.stage-sliding .branding { visibility: hidden; } html.stage-sliding { overflow: hidden; }
+@media (max-width: 400px) { .dock { font-size: 13px; gap: 0; } .dock :is(a, button) { padding: 0 8.5px; } }
+@media (max-width: 340px) { .dock { font-size: 12.5px; padding: 4px; } .dock :is(a, button) { padding: 0 6.5px; } }
