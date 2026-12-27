@@ -40,3 +40,8 @@
 .ky-cards-track::-webkit-scrollbar { display: none; }
 .ky-cards-track.drag { cursor: grabbing; }
 .ky .ky-cards img { height: calc(min(800px, 100vw) * 0.425); width: auto; aspect-ratio: 1400/706; flex: none; display: block; }
+
+/* Behance-style run of screens: no gaps, each screen at its own proportions */
+.ky .bm-work.ky-screens { gap: 0; }
+.ky .ky-screen { margin: 0 !important; gap: 0; overflow: hidden; }
+.ky .ky-screen img, .ky .ky-screen video { width: 100%; height: 100%; display: block; object-fit: cover; aspect-ratio: auto !important; }
