@@ -36,7 +36,7 @@
 
 /* flavour cards: one frame, a slow strip moving sideways so every card can be read */
 .ky .ky-cards { aspect-ratio: 16/9; background: var(--ky-ground); overflow: hidden; display: flex; align-items: center; margin: 0; }
-.ky-cards-track { display: flex; gap: 32px; padding-left: 32px; width: max-content; animation: ky-side 36s linear infinite; }
+.ky-cards-track { display: flex; gap: 32px; padding-left: 32px; width: max-content; animation: ky-side 24s linear infinite; }
 .ky .ky-cards img { height: min(76%, 340px); height: calc(min(800px, 100vw) * 0.425); width: auto; aspect-ratio: 1400/706; display: block; box-shadow: 0 8px 22px rgba(60,55,45,.13), 0 1px 3px rgba(60,55,45,.08); }
 .ky-cards:hover .ky-cards-track { animation-play-state: paused; }
 @keyframes ky-side { from { transform: translateX(0); } to { transform: translateX(-50%); } }
