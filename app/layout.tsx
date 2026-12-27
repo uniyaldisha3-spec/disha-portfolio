@@ -24,7 +24,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.role}`, template: `%s — ${site.name}` },
   description: site.description,
-  openGraph: { title: `${site.name} — ${site.role}`, description: site.description, type: "website" },
+  openGraph: { title: `${site.name} — ${site.role}`, description: site.description, type: "website", url: "/", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name}, ${site.role}` }] },
+  twitter: { card: "summary_large_image", title: `${site.name} — ${site.role}`, description: site.description, images: ["/og.jpg"] },
 };
 
 /* picks light or dark before the first paint */
