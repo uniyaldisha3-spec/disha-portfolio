@@ -1,6 +1,6 @@
 /* Baro Masa case study: full-width studio layout.
    24px margins, 12px column gap, 24px between rows, 52px title, 32px pull quotes. */
-.bm { --m: 24px; --gx: 12px; --gy: 24px; padding: 60px 0 96px; position: relative; font-family: var(--display); color: var(--ink); }
+.bm { width: min(800px, 100%); margin: 0 auto; --m: 24px; --gx: 12px; --gy: 24px; padding: 60px 0 96px; position: relative; font-family: var(--display); color: var(--ink); }
 .bm-work img, .bm-work video { display: block; width: 100%; height: auto; object-fit: cover; background: var(--surface); }
 
 .bm-top { padding: 64px var(--m) 0; }
