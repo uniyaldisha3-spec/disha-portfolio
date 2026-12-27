@@ -30,7 +30,8 @@ type Item =
   | { k: "wide"; id?: string; src: string; alt: string }
   | { k: "pair"; items: [string, string][] }
   | { k: "wall"; id?: string }
-  | { k: "quote"; t: string };
+  | { k: "quote"; t: string }
+  | { k: "cards" };
 
 const content: Item[] = [
   { k: "quote", t: "Kiyo is a contemporary oolong tea brand that goes beyond the traditional tea experience. The challenge was to balance heritage with innovation, and to turn that into an identity and a packaging system that feels both timeless and fresh." },
@@ -43,9 +44,7 @@ const content: Item[] = [
   { k: "pair", items: [["kp_seal", "The Lily seal"], ["kp_tin", "The Lily tin"]] },
   { k: "wide", src: "kp_seals", alt: "The six seals" },
   { k: "pair", items: [["kp_flatlay", "Kiyo tins from above"], ["kp_stacked", "Two tins stacked"]] },
-  { k: "wide", src: "kp_cards", alt: "The six flavour cards" },
-  { k: "wide", src: "kp_card_lily", alt: "The Lily flavour card" },
-  { k: "wide", src: "kp_card_bpea", alt: "The Butterfly Pea flavour card" },
+  { k: "cards" },
 
 
   { k: "quote", t: "The tin is kept and the tea is refilled. Each washi refill carries its flavour’s colour on the flap, so the tin can last for years." },
@@ -94,6 +93,18 @@ function Block({ it }: { it: Item }) {
           {it.items.map(([src, alt]) => <figure className="bm-fig" key={src}><Pic src={src} alt={alt} /></figure>)}
         </div>
       );
+    case "cards": {
+      const ks = ["lily", "jas", "osm", "sak", "bpea", "roast"];
+      return (
+        <figure className="ky-cards" aria-label="The six flavour cards">
+          <div className="ky-cards-track">
+            {[...ks, ...ks].map((k, i) => (
+              <img key={i} src={`${P}card_${k}.webp`} alt={i < 6 ? `The ${k} flavour card` : ""} aria-hidden={i >= 6} loading="lazy" />
+            ))}
+          </div>
+        </figure>
+      );
+    }
     case "quote":
       return <blockquote className="bm-quote ky-quote"><p>“{it.t}”</p></blockquote>;
     case "wall":
