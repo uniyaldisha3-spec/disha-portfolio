@@ -2,7 +2,7 @@
 /* Home has two stages, like slides: the intro, and the works.
    One scroll down slides the intro away, then plays a short timed sequence: cards are dealt into a
    fan, a cursor selects each one, frames them, presses Shift A, and they snap into the grid.
-   Scrolling up at the top brings the intro back. Anyone can start it with
+   Scrolling up at the top brings the intro back. The card sequence plays once per visit. Anyone can start it with
    window.dispatchEvent(new CustomEvent("stage", { detail: "works" | "hero" })).
    With reduced motion, or on very short screens, it is just a normal page. */
 import { Children, useEffect, useLayoutEffect, useRef } from "react";
@@ -67,14 +67,18 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     };
     const set = (s: "hero" | "works") => { stage = s; R.dataset.stage = s; window.dispatchEvent(new Event("stagechange")); };
     const stop = () => { cancelAnimationFrame(raf); slide.forEach((a) => a.cancel()); slide = []; clean(); };
+    const played = () => { try { return sessionStorage.getItem("du-fan") === "1"; } catch { return false; } };
     const ease = { duration: 560, easing: "cubic-bezier(.7,0,.25,1)" };
 
     const works = (play = true) => {
       if (stage === "works") return;
       stop(); set("works"); scrollTo(0, 0); until = performance.now() + 900; measure();
       if (!play) return;
-      R.classList.add("stage-lock"); document.body.classList.add("dealing");
       slide = [hero.animate([{ transform: "none", visibility: "visible" }, { transform: "translateY(-100%)", visibility: "visible" }], ease)];
+      // the card sequence plays once per visit; after that the intro just slides away
+      if (played()) return;
+      try { sessionStorage.setItem("du-fan", "1"); } catch { /* private window */ }
+      R.classList.add("stage-lock"); document.body.classList.add("dealing");
       t = 0; rate = 1; prev = performance.now(); paint(); raf = requestAnimationFrame(frame);
     };
     const back = () => {
@@ -86,20 +90,22 @@ export default function WorksFan({ children }: { children: React.ReactNode }) {
     };
 
     /* one gesture = one move. A second flick while the cards are being dealt speeds things up. */
-    let lastWheel = 0, sum = 0, moved = 0, lastScroll = 0, lastY = 0; // lastY: where the page was before the current gesture moved it
-    const scrolled = () => { lastScroll = performance.now(); lastY = scrollY; };
+    let lastWheel = 0, sum = 0, moved = 0, lastY = 0, atTop = 0; // lastY: where the page was before the current gesture moved it
+    const scrolled = () => { lastY = scrollY; };
     const down = () => { if (stage === "hero") works(); else if (R.classList.contains("stage-lock") && performance.now() > until) rate = 2.6; };
-    const up = () => { if (stage === "works" && scrollY <= 1 && lastY <= 1 && performance.now() - lastScroll > 260 && !R.classList.contains("stage-lock")) back(); };
+    const up = () => { if (stage === "works" && scrollY <= 1 && !R.classList.contains("stage-lock")) back(); };
     const busy = (e: Event) => !!(e.target as Element).closest?.(".note-pop,.notes,.dock-menu") || document.body.classList.contains("rogue") || !!document.querySelector(".cv");
     const wheel = (e: WheelEvent) => {
       if (busy(e) || e.ctrlKey) return;
       const now = performance.now(), fresh = now - lastWheel > 180; lastWheel = now; if (fresh) { sum = 0; moved = lastY; } sum += e.deltaY;
       if (now < until) return;
-      if (stage === "hero") { if (sum > 8) down(); } else if (sum > 8 && fresh) down(); else if (sum < -8 && moved <= 1) up();
+      if (scrollY > 1) atTop = 0; else if (e.deltaY < 0) atTop += e.deltaY;
+      // back to the intro: an upward flick that starts at the top, or keeps pushing up once the top is reached
+      if (stage === "hero") { if (sum > 8) down(); } else if (sum > 8 && fresh) down(); else if (sum < -8 && (moved <= 1 || atTop < -60)) up();
     };
     let ty = 0, top = false;
     const ts = (e: TouchEvent) => { ty = e.touches[0].clientY; top = scrollY <= 1; };
-    const tm = (e: TouchEvent) => { if (busy(e) || (e.target as Element).closest?.(".fo") || performance.now() < until) return; const d = ty - e.touches[0].clientY; if (d > 36) { if (stage === "hero") down(); } else if (d < -60 && top) up(); };
+    const tm = (e: TouchEvent) => { if (busy(e) || (e.target as Element).closest?.(".fo") || performance.now() < until) return; if (!top && scrollY <= 1) { top = true; ty = e.touches[0].clientY; } const d = ty - e.touches[0].clientY; if (d > 36) { if (stage === "hero") down(); } else if (d < -60 && top) up(); };
     const key = (e: KeyboardEvent) => {
       if (busy(e) || (e.target as Element).closest?.("input,textarea,button,a,[role=button]") && e.key === " " || e.metaKey || e.ctrlKey || e.altKey) return;
       if (["ArrowDown", "PageDown", "End", " "].includes(e.key) && stage === "hero") { e.preventDefault(); works(); }
