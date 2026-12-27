@@ -24,3 +24,7 @@
 /* same column as the other case studies (.cs: 800px), so the portfolio keeps one width */
 .bm.ky { width: min(800px, 100%); margin: 0 auto; }
 .ky .ky-wall { height: min(80vh, 640px); }
+
+/* one even gap everywhere: between every frame, and between the two images of a pair */
+.ky .bm-work > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+.ky .ky-pair { gap: var(--gy); }
