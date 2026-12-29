@@ -12,7 +12,7 @@ const ICON: Record<string, React.ReactNode> = {
 };
 export default function Footer() {
   const path = usePathname(), router = useRouter();
-  if (path.startsWith("/work/") || !["/", "/product", "/branding", "/about"].includes(path)) return null; // case studies have their own footer; the board fills the screen
+  if (path.startsWith("/work/") || !["/", "/product", "/branding", "/about", "/contact"].includes(path)) return null; // case studies have their own footer; the board fills the screen
   const links = [{ label: "Email", href: `mailto:${site.email}` }, ...site.socials];
   return (
     <footer className="bigfoot">

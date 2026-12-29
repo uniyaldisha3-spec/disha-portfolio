@@ -13,6 +13,7 @@ export const STOPS: Stop[] = [
   { href: "/branding", label: "Branding" },
   { href: "/about", label: "About" },
   { href: "/playground", label: "Playground" },
+  { href: "/contact", label: "Contact me" },
 ];
 const CASES: Stop[] = projects.map((p) => ({ href: `/work/${p.slug}`, label: p.name }));
 /* who opens the project in the layers panel */

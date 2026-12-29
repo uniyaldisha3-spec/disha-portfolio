@@ -1,0 +1,41 @@
+/* ── Contact page ── (components/Contact.tsx) */
+.contact { width: min(var(--container), 100% - 40px); min-height: min(100svh, 900px); margin: 0 auto; padding: 110px 0; align-content: center; font-family: var(--display); display: grid; grid-template-columns: minmax(0, 1fr) min(480px, 100%); gap: 48px; align-items: start; text-align: left; }
+.contact-text { display: grid; justify-items: start; gap: 18px; padding-top: 6px; }
+.contact .sel { width: fit-content; margin: 0 0 0 6px; padding: 4px 8px; }
+.contact h1 { font-size: 25px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+.contact-text > p { max-width: 320px; font-size: 16px; line-height: 1.55; color: var(--c56); }
+.contact-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; font-size: 16px; text-align: left; user-select: text; }
+.contact-copy span { padding: 5px 10px; border-radius: 99px; background: var(--surface); font-size: 13px; color: var(--c56); transition: color .2s; }
+.contact-copy:hover span { color: var(--ink); }
+
+.contact-card { display: grid; gap: 18px; padding: 20px; border-radius: 20px; background: var(--raise); box-shadow: var(--lift); }
+.contact-to { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid rgb(var(--ink-rgb) / .1); }
+.contact-to b { display: block; font-size: 16px; font-weight: 500; line-height: 1.4; } .contact-to p span { font-size: 14px; line-height: 1.5; color: var(--c56); }
+.contact-to time { margin-left: auto; padding: 6px 11px; border-radius: 99px; background: var(--surface); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.contact-card fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.contact-card fieldset input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.contact-card fieldset label { position: relative; }
+.contact-card fieldset span { display: flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 99px; background: var(--surface); font-size: 15px; color: var(--c56); transition: background-color .2s, color .2s; }
+.contact-card fieldset label:hover span { color: var(--ink); }
+.contact-card fieldset input:checked + span { background: var(--ink); color: var(--bg); }
+.contact-card fieldset input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.contact-field { display: grid; gap: 7px; cursor: text; } .contact-field > span { font-size: 14px; color: var(--c56); }
+.contact-field :is(input, textarea) { width: 100%; border: 0; border-radius: 12px; padding: 12px 14px; background: var(--surface); color: var(--ink); font: 16px/1.45 var(--display); resize: vertical; outline: 1.5px solid transparent; outline-offset: 0; transition: outline-color .15s; }
+.contact-field input { min-height: 48px; } .contact-field textarea { min-height: 116px; max-height: 320px; }
+.contact-field :is(input, textarea):focus { outline-color: var(--accent); }
+.contact-send { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.contact-send small { max-width: 260px; font-size: 14px; line-height: 1.4; color: var(--c56); }
+.contact-send .btn { flex: none; min-height: 46px; font-size: 18px; }
+[data-mode="dark"] .contact-card :is(time, fieldset span, .contact-field input, .contact-field textarea) { background: rgb(255 255 255 / .07); }
+[data-mode="dark"] .contact-card fieldset input:checked + span { background: var(--ink); }
+
+@media (max-width: 860px) {
+  .contact { grid-template-columns: minmax(0, 480px); justify-content: center; gap: 32px; padding: 84px 0 0; min-height: 0; }
+}
+@media (max-width: 420px) { .contact-card { padding: 16px; } .contact-card fieldset span { padding: 0 13px; font-size: 14px; } }
+
+/* six tabs on a phone: the last one shortens to "Contact" */
+@media (max-width: 560px) { .dock-more { display: none; } .dock { gap: 0; } .dock :is(a, button) { padding: 0 8px; } }
+@media (max-width: 400px) { .dock { font-size: 12.5px; } .dock :is(a, button) { padding: 0 6.5px; } }
+@media (max-width: 380px) { .dock { font-size: 12px; padding: 4px; } .dock :is(a, button) { padding: 0 4.5px; } }
+@media (max-width: 340px) { .dock { font-size: 11px; } .dock :is(a, button) { padding: 0 3.5px; } }

@@ -46,7 +46,7 @@ export default function Dock() {
       ) : STOPS.map((s) => (
         <Link key={s.href} href={s.href} aria-current={on(s.href) ? "page" : undefined}
           onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (path === "/" && s.href === "/") { window.dispatchEvent(new CustomEvent("stage", { detail: "hero" })); return; } travel(path, s.href, (h) => router.push(h)); }}>
-          {s.label}
+          {s.href === "/contact" ? <span>Contact<span className="dock-more"> me</span></span> : s.label}
         </Link>
       ))}
     </nav>
